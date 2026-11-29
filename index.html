@@ -664,6 +664,10 @@
   .part-bar{margin-top:14px; display:flex; flex-direction:column; align-items:flex-start; gap:5px;}
   .part-bar .part-btn{font-size:0.74rem; font-weight:600; padding:4px 11px; border-width:1px; color:var(--muted); border-color:var(--line,#CFD8D4);}
   body.dark .part-bar .part-btn{border-color:#3A4741;}
+  .part-bar .part-btns{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .part-bar .part-btn[hidden]{display:none;}
+  .part-ear .dg-ear-listen{margin:0 0 10px;}
+  .part-ear .part-line{margin-bottom:10px;}
   .part-bar .part-cap{font-family:var(--font-ru); font-size:0.78rem; line-height:1.4; color:var(--muted); margin:0;}
   .part-bar.nudge .part-btn{border-color:var(--tint-color,var(--base)); color:var(--ink); box-shadow:0 0 0 3px color-mix(in srgb, var(--tint-color,var(--base)) 28%, transparent);}
   /* Пропуск в заданиях: видимый перевод вписываемого слова. */
@@ -9416,7 +9420,7 @@
     // Посреди хода не трогаем: перерисовка стёрла бы набранную реплику.
     document.querySelectorAll(".dialogue").forEach(function(d){
       var st = PART.get(d);
-      if(st && (st.phase === "role" || st.phase === "end")) partRender(st);
+      if(st && (st.phase === "role" || st.phase === "end" || st.phase === "ear" || st.phase === "earend")) partRender(st);
     });
     document.querySelectorAll(".qbuild-empty").forEach(function(e){
       e.textContent = L("Нажимай на слова ниже", "Tap the words below");
@@ -10887,6 +10891,7 @@
 
   // Без голоса кнопки получают только реплики с готовым файлом (data-audio).
   function addSpeakButtons(screen){
+    syncListenBtns(screen);
     if(ptVoice || screen.querySelector("[data-audio]"))
       screen.querySelectorAll("[data-listen]").forEach(function(b){ b.hidden = false; });
     if(ptVoice) screen.querySelectorAll(".wordset > div").forEach(function(row){
@@ -12231,6 +12236,43 @@
     return answer.replace(/[.,!?]/g, "").split(/\s+/).filter(Boolean);
   }
 
+  // Движок прохода «На слух», общий для сцен Diálogos (F10) и диалогов тем и
+  // глав (Z7). texts — переводы реплик (русские), i — какая звучит, own —
+  // сколько первых из них «свои» (та же сцена или диалог): отвлекающие берутся
+  // сначала оттуда, и только если их меньше двух — из остальных (соседние
+  // диалоги темы). alt — те же реплики на втором языке: пара, совпадающая
+  // хотя бы в одном из языков, не годится («Добрый день!» дважды). Хранится
+  // номер реплики, а не текст: язык может смениться посреди шага.
+  function earKey(s){
+    return (s || "").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+  }
+  function earOpts(texts, i, own, alt){
+    var seen = {};
+    function keys(k){ return [earKey(texts[k]), alt && alt[k] ? earKey(alt[k]) : ""].filter(Boolean); }
+    keys(i).forEach(function(x){ seen[x] = 1; });
+    function take(from, to){
+      var out = [];
+      for(var k = from; k < to; k++){
+        if(k === i) continue;
+        var ks = keys(k);
+        if(!ks.length || ks.some(function(x){ return seen[x]; })) continue;
+        ks.forEach(function(x){ seen[x] = 1; });
+        out.push({ si:k, ok:false });
+      }
+      return shuffle(out);
+    }
+    var others = take(0, Math.min(own, texts.length)).slice(0, 2);
+    if(others.length < 2) others = others.concat(take(own, texts.length).slice(0, 2 - others.length));
+    return shuffle([{ si:i, ok:true }].concat(others));
+  }
+  // Кнопки прослушивания шага: «ещё раз» и «Медленнее» (rate 0,75 × скорость ученика).
+  function earListenHtml(text, audio, again){
+    var a = ' data-say="'+escapeHtml(text)+'" data-audio="'+escapeHtml(audio || "")+'"';
+    return '<div class="dg-ear-listen">' +
+      '<button type="button" class="speak"'+a+'>🔊 '+again+'</button>' +
+      '<button type="button" class="speak"'+a+' data-rate="0.75">🐢 '+L("Медленнее","Slower")+'</button></div>';
+  }
+
   function dgSay(text, audio){
     return (ptVoice || audio) ? ' <button type="button" class="speak" data-say="'+escapeHtml(text)+'"'+(audio ? ' data-audio="'+escapeHtml(audio)+'"' : "")+' title="Прослушать">🔊</button>' : "";
   }
@@ -12336,10 +12378,7 @@
       ? dgBubble(THEM(), "now", step.npc.pt, step.npc.say, L(step.npc.ru, step.npc.en), true)
       : '<div class="dg-turn now"><div class="dg-who">'+THEM()+'</div><div class="dg-bubble">' +
           '<div class="dg-pt dg-ear-hidden">• • •</div>' +
-          '<div class="dg-ear-listen">' +
-            '<button type="button" class="speak" data-say="'+escapeHtml(step.npc.pt)+'" data-audio="'+escapeHtml(step.npc.audio || "")+'">🔊 '+L("Послушать","Listen")+'</button>' +
-            '<button type="button" class="speak" data-say="'+escapeHtml(step.npc.pt)+'" data-audio="'+escapeHtml(step.npc.audio || "")+'" data-rate="0.75">🐢 '+L("Медленнее","Slower")+'</button>' +
-          '</div></div></div>';
+          earListenHtml(step.npc.pt, step.npc.audio, L("Послушать","Listen")) + '</div></div>';
     var opts = '<div class="dg-opts">' + dgRun.opts.map(function(o, idx){
       var cls = "dg-opt dg-tr";
       if(done){
@@ -12534,15 +12573,8 @@
       // Храним номер шага, а не текст: язык может смениться посреди шага.
       // Одинаковые переводы (повтор реплики) отсеиваем, чтобы верных
       // вариантов не вышло два.
-      var rightTr = step.npc.ru, seen = {};
-      seen[rightTr] = 1;
-      var others = [];
-      sc.steps.forEach(function(s, si){
-        if(si === dgRun.i || seen[s.npc.ru]) return;
-        seen[s.npc.ru] = 1;
-        others.push({ si:si, ok:false });
-      });
-      dgRun.opts = shuffle([{ si:dgRun.i, ok:true }].concat(shuffle(others).slice(0, 2)));
+      dgRun.opts = earOpts(sc.steps.map(function(s){ return s.npc.ru; }), dgRun.i,
+                           sc.steps.length, sc.steps.map(function(s){ return s.npc.en; }));
       return;
     }
     if(!step || dgRun.mode !== "mc") return;
@@ -12804,10 +12836,10 @@
   }
   // Перевод реплики берётся из разметки: ru-translation режется по <br>,
   // «<b>Имя:</b>» в начале отбрасывается. В EN — из data-en, если он есть.
-  function partTranslations(mini){
+  function partTranslations(mini, lang){
     var el = mini.querySelector(".ru-translation");
     if(!el) return [];
-    var html = (LANG === "en") ? el.dataset.en
+    var html = ((lang || LANG) === "en") ? el.dataset.en
              : (el.dataset.ruHtml !== undefined ? el.dataset.ruHtml : el.innerHTML);
     if(!html) return [];
     var tmp = document.createElement("div");
@@ -12818,7 +12850,7 @@
   }
 
   function initPart(dlg){
-    if(PART.has(dlg) || dlg.hasAttribute("data-no-part")) return;
+    if(PART.has(dlg)) return;
     var mini = dlg.closest(".mini-text");
     if(!mini) return;
     var lines = [], roles = [];
@@ -12832,17 +12864,36 @@
     });
     // Монолог (один говорящий) участвовать не в чем — кнопки нет.
     // Два и больше говорящих: ученик выбирает, за кого играет.
-    if(roles.length < 2 || lines.length < 2) return;
+    // В темах 0.1–0.4 (data-no-part) «Участвовать» нет, а «На слух» есть.
+    var canPart = roles.length >= 2 && lines.length >= 2 && !dlg.hasAttribute("data-no-part");
+    var canEar = lines.length >= 3;
+    if(!canPart && !canEar) return;
 
     var bar = partEl("div", "part-bar");
-    var start = partBtn("Участвовать", "start");
-    start.dataset.en = "Take part";
-    if(LANG === "en"){ start.dataset.ruHtml = "Участвовать"; start.textContent = "Take part"; }
-    bar.appendChild(start);
-    var cap = partEl("p", "part-cap", "Когда диалог читается без перевода — попробуй сыграть роль сам.");
-    cap.dataset.en = "When you can read this dialogue without the translation, try playing a role yourself.";
-    if(LANG === "en"){ cap.dataset.ruHtml = cap.textContent; cap.textContent = cap.dataset.en; }
-    bar.appendChild(cap);
+    var row = partEl("div", "part-btns");
+    bar.appendChild(row);
+    if(canPart){
+      var start = partBtn("Участвовать", "start");
+      start.dataset.en = "Take part";
+      if(LANG === "en"){ start.dataset.ruHtml = "Участвовать"; start.textContent = "Take part"; }
+      row.appendChild(start);
+    }
+    var ear = null;
+    if(canEar){
+      // Z7: кнопка есть, только если есть что слушать (голос pt или файл),
+      // как у 🔊; видимость держит syncListenBtn.
+      ear = partBtn("На слух", "earstart");
+      ear.dataset.en = "By ear";
+      if(LANG === "en"){ ear.dataset.ruHtml = "На слух"; ear.textContent = "By ear"; }
+      ear.hidden = true;
+      row.appendChild(ear);
+    }
+    if(canPart){
+      var cap = partEl("p", "part-cap", "Когда диалог читается без перевода — попробуй сыграть роль сам.");
+      cap.dataset.en = "When you can read this dialogue without the translation, try playing a role yourself.";
+      if(LANG === "en"){ cap.dataset.ruHtml = cap.textContent; cap.textContent = cap.dataset.en; }
+      bar.appendChild(cap);
+    }
     var stage = partEl("div", "part-stage");
     stage.hidden = true;
     // Под диалогом и его переводом: читаешь, сверяешься — и только потом играешь.
@@ -12850,7 +12901,157 @@
     (tr || dlg).insertAdjacentElement("afterend", bar);
     bar.insertAdjacentElement("afterend", stage);
     PART.set(dlg, {dlg: dlg, mini: mini, bar: bar, stage: stage, lines: lines, roles: roles,
+                   ear: ear, canPart: canPart, hasAudio: lines.some(function(l){ return l.audio; }),
                    phase: "off", me: null, i: -1, hist: [], stats: null, sub: "write", words: null});
+    syncListenBtn(PART.get(dlg));
+  }
+
+  // «На слух» без голоса pt и без файлов не нужна: слушать нечего.
+  function syncListenBtn(st){
+    if(!st || !st.ear) return;
+    st.ear.hidden = !(ptVoice || st.hasAudio);
+    st.bar.hidden = st.phase !== "off" || (!st.canPart && st.ear.hidden);
+  }
+  function syncListenBtns(screen){
+    screen.querySelectorAll(".dialogue").forEach(function(d){ syncListenBtn(PART.get(d)); });
+  }
+
+  /* Z7: проход «На слух» в диалогах тем и сводных глав. Реплика только
+     звучит; ученик выбирает её смысл из трёх переводов. Выбор вариантов общий
+     с Diálogos (earOpts / earListenHtml). Отвлекающие — переводы других
+     реплик этого диалога, а если их мало, соседних диалогов темы: нового
+     текста нет. Результат — ptListenV1 {экран: {диалог: {ts, firstTry, n}}}. */
+  var LISTEN_KEY = "ptListenV1";
+  function loadListen(){
+    try{ return JSON.parse(localStorage.getItem(LISTEN_KEY) || "{}") || {}; }catch(e){ return {}; }
+  }
+  // Переводы пула: сначала реплики этого диалога, потом соседних диалогов экрана.
+  function earPool(st, lang){
+    var texts = partTranslations(st.mini, lang).slice(0, st.lines.length);
+    var scr = st.dlg.closest(".topic-screen");
+    if(scr) scr.querySelectorAll(".dialogue").forEach(function(d){
+      var o = PART.get(d);
+      if(!o || o === st) return;
+      var t = partTranslations(o.mini, lang);
+      if(t.length === o.lines.length) texts = texts.concat(t);
+    });
+    return texts;
+  }
+  function earPoolLines(st){
+    var scr = st.dlg.closest(".topic-screen"), all = st.lines.slice();
+    if(scr) scr.querySelectorAll(".dialogue").forEach(function(d){
+      var o = PART.get(d);
+      if(o && o !== st) all = all.concat(o.lines);
+    });
+    return all;
+  }
+  function earStart(st){
+    if(partTranslations(st.mini, "ru").length !== st.lines.length) return;
+    st.phase = "ear";
+    st.earRun = {i: 0, first: 0, pick: -1, opts: null};
+    earPrep(st);
+    partRender(st);
+    earPlay(st);
+  }
+  function earPrep(st){
+    st.earRun.pick = -1;
+    st.earRun.opts = earOpts(earPool(st, "ru"), st.earRun.i, st.lines.length, earPool(st, "en"));
+  }
+  function earPlay(st){
+    var ln = st.lines[st.earRun.i];
+    if(ln && (ptVoice || ln.audio)) speak(ln.text, null, ln.audio);
+  }
+  function earPick(st, idx){
+    var r = st.earRun;
+    if(!r || r.pick >= 0 || !r.opts[idx]) return;
+    r.pick = idx;
+    if(r.opts[idx].ok) r.first++;
+    partRender(st);
+    var ln = st.lines[r.i];
+    speak(ln.text, null, ln.audio);
+  }
+  function earNext(st){
+    var r = st.earRun;
+    r.i++;
+    if(r.i >= st.lines.length){
+      earSave(st);
+      st.phase = "earend";
+      partRender(st);
+      return;
+    }
+    earPrep(st);
+    partRender(st);
+    earPlay(st);
+  }
+  function earSave(st){
+    var scr = st.dlg.closest(".topic-screen");
+    var key = scr && (scr.dataset.topic || scr.dataset.rev);
+    if(!key) return;
+    var idx = Array.prototype.indexOf.call(scr.querySelectorAll(".dialogue"), st.dlg);
+    var p = loadListen();
+    if(!p[key]) p[key] = {};
+    p[key][idx] = {ts: Date.now(), firstTry: st.earRun.first, n: st.lines.length};
+    try{ localStorage.setItem(LISTEN_KEY, JSON.stringify(p)); }catch(e){}
+  }
+  function earRender(st, stage){
+    var r = st.earRun, ln = st.lines[r.i], answered = r.pick >= 0;
+    var tr = earPool(st, LANG);
+    var c = partEl("div", "part-card part-ear");
+    var cue = partEl("p", "part-cue");
+    cue.appendChild(partEl("b", "", L("Что сказали?", "What was said?")));
+    cue.appendChild(document.createTextNode(" " + L("Послушай и выбери смысл.", "Listen and pick the meaning.")));
+    c.appendChild(cue);
+    var d = partEl("div", "part-line part-them");
+    if(answered){
+      d.appendChild(partEl("span", "speaker", ln.who + ":"));
+      d.appendChild(document.createTextNode(" " + ln.text));
+      if(tr[r.i]) d.appendChild(partEl("span", "part-tr", tr[r.i]));
+    } else {
+      d.appendChild(partEl("span", "dg-ear-hidden", "• • •"));
+    }
+    c.appendChild(d);
+    var lh = document.createElement("div");
+    lh.innerHTML = earListenHtml(ln.text, ln.audio, L("Ещё раз", "Again"));
+    c.appendChild(lh.firstChild);
+    var opts = partEl("div", "dg-opts part-ear-opts");
+    r.opts.forEach(function(o, k){
+      var b = partEl("button", "dg-opt dg-tr", tr[o.si] || "");
+      b.type = "button"; b.dataset.part = "earpick"; b.dataset.val = k;
+      if(answered){
+        b.disabled = true;
+        if(o.ok) b.classList.add("mc-correct"); else if(k === r.pick) b.classList.add("mc-wrong");
+      }
+      opts.appendChild(b);
+    });
+    c.appendChild(opts);
+    if(answered){
+      var picked = r.opts[r.pick];
+      var fb = partEl("p", "part-msg");
+      if(picked.ok) fb.textContent = L("Верно.", "Right.");
+      else {
+        var other = earPoolLines(st)[picked.si];
+        fb.textContent = L("Это перевод другой реплики", "That is the translation of another line") + (other ? " («" + other.text + "»). " : ". ") +
+          L("Что прозвучало — в строке выше.", "What was actually said is in the line above.");
+      }
+      c.appendChild(fb);
+      var acts = partEl("div", "part-acts");
+      var last = r.i + 1 >= st.lines.length;
+      acts.appendChild(partBtn(last ? L("Закончить", "Finish") : L("Дальше →", "Next →"), "earnext", "go"));
+      c.appendChild(acts);
+    }
+    stage.appendChild(c);
+    partScroll(c);
+  }
+  function earEndRender(st, stage){
+    var r = st.earRun, n = st.lines.length;
+    var sum = partEl("div", "part-card");
+    sum.appendChild(partEl("p", "part-cue", L("Диалог прослушан. С первого раза понято: ", "Dialogue heard. Understood the first time: ") + r.first + L(" из ", " of ") + n + "."));
+    var a = partEl("div", "part-acts");
+    a.appendChild(partBtn(L("Ещё раз", "Again"), "earstart", "go"));
+    a.appendChild(partBtn(L("Закрыть", "Close"), "exit", "quiet"));
+    sum.appendChild(a);
+    stage.appendChild(sum);
+    partScroll(sum);
   }
 
   function partStats(){ return {typed:0, accent:0, bank:0, shown:0}; }
@@ -12939,16 +13140,24 @@
     stage.innerHTML = "";
     var on = st.phase !== "off";
     st.mini.classList.toggle("part-on", on);
-    st.bar.hidden = on;
     stage.hidden = !on;
+    syncListenBtn(st);
+    if(!st.ear) st.bar.hidden = on;
     syncWords(st.dlg.closest(".topic-screen"));
     if(!on) return;
 
     var head = partEl("div", "part-head");
-    head.appendChild(partEl("span", "", L("Участвовать","Take part") +
-      (st.me ? " · " + L("ты — ","you are ") + st.me : "")));
+    if(st.phase === "ear" || st.phase === "earend"){
+      head.appendChild(partEl("span", "", L("На слух", "By ear") +
+        (st.phase === "ear" ? " · " + (st.earRun.i + 1) + " / " + st.lines.length : "")));
+    } else {
+      head.appendChild(partEl("span", "", L("Участвовать","Take part") +
+        (st.me ? " · " + L("ты — ","you are ") + st.me : "")));
+    }
     head.appendChild(partBtn(L("Выйти","Exit"), "exit", "quiet"));
     stage.appendChild(head);
+    if(st.phase === "ear"){ earRender(st, stage); return; }
+    if(st.phase === "earend"){ earEndRender(st, stage); return; }
 
     if(st.phase === "role"){
       var card = partEl("div", "part-card");
@@ -13126,6 +13335,9 @@
     var st = dlg && PART.get(dlg);
     if(!st) return;
     var a = btn.dataset.part;
+    if(a === "earstart"){ earStart(st); return; }
+    if(a === "earpick"){ earPick(st, Number(btn.dataset.val)); return; }
+    if(a === "earnext"){ earNext(st); return; }
     if(a === "start"){ st.phase = "role"; st.me = null; st.hist = []; partRender(st); return; }
     if(a === "role"){ partStartRun(st, btn.dataset.val); return; }
     if(a === "again"){ partStartRun(st, st.me); return; }
@@ -14762,6 +14974,7 @@
       localStorage.removeItem(SIT_KEY);
       localStorage.removeItem(LT_KEY);
       localStorage.removeItem(PART_KEY);
+      localStorage.removeItem(LISTEN_KEY);
       localStorage.removeItem(REV_KEY);
       localStorage.removeItem(PHR_KEY);
     }catch(e){}

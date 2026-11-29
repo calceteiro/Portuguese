@@ -902,6 +902,33 @@ function checkExamples() {
 
 /* ============ ============ */
 
+/* ============ 15. «На слух» в диалогах (Z7): переводов столько же, сколько реплик ============ */
+
+// Проход «На слух» берёт верный вариант из .ru-translation (по <br>), а
+// отвлекающие — переводы других реплик. Съехавший счёт — и вариант не тот,
+// и отвлекающий чужой, а глазами этого не видно.
+function checkListenTranslations() {
+  head('15. «На слух» в диалогах: число переводов = число реплик');
+  const re = /<div class="dialogue"[^>]*>([\s\S]*?)<\/div>\s*<button[^>]*btn-translate[^>]*>[^<]*<\/button>\s*<p class="ru-translation"([^>]*)>([\s\S]*?)<\/p>/g;
+  const total = (html.match(/<div class="dialogue"/g) || []).length;
+  let n = 0, problems = 0;
+  const count = (s) => s.split(/<br\s*\/?>/i).filter((x) => x.replace(/<[^>]+>/g, '').trim()).length;
+  for (const m of html.matchAll(re)) {
+    n++;
+    const lines = (m[1].match(/<p class="dline"/g) || []).length;
+    const ru = count(m[3]);
+    const enAttr = (m[2].match(/data-en="([^"]*)"/) || [])[1];
+    const where = 'диалог №' + n + ' (' + (m[1].match(/<span class="speaker">([^<]*)<\/span>/) || [])[1] + '…)';
+    if (ru !== lines) { bad(where + ': реплик ' + lines + ', русских переводов ' + ru); problems++; }
+    if (enAttr !== undefined) {
+      const en = count(enAttr.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+      if (en !== lines) { bad(where + ': реплик ' + lines + ', английских переводов ' + en); problems++; }
+    }
+  }
+  if (n !== total) { bad('связка диалог → перевод найдена у ' + n + ' из ' + total + ' диалогов'); problems++; }
+  if (!problems) ok(n + ' диалогов: переводов ровно по числу реплик (RU и EN)');
+}
+
 console.log('Проверка index.html');
 checkBalance();
 checkStructure();
@@ -917,6 +944,7 @@ checkLeituras();
 checkRevisoes();
 checkAudio();
 checkExamples();
+checkListenTranslations();
 
 console.log('');
 if (failed) {
