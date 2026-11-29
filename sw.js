@@ -12,13 +12,18 @@
 // меняется сам список STATIC_ASSETS (добавил/переименовал шрифт или иконку)
 // или содержимое одного из статических файлов (например manifest.json) —
 // именно это заставляет сбросить старые статические файлы на activate.
-const CACHE_NAME = 'portuguese-grammar-v2';
+const CACHE_NAME = 'portuguese-grammar-v3';
 
 //  - Озвучка (assets/audio/*.mp3, Z6) — в precache НЕ кладётся: файлов будет
 //    сотни. Кэшируется при первом прослушивании, в отдельный кэш: бамп
 //    CACHE_NAME его не стирает. Заменил файл под тем же именем — бампни
 //    AUDIO_CACHE (или дай новое имя).
 const AUDIO_CACHE = 'portuguese-audio-v1';
+
+//  - Иллюстрации (assets/img/*.webp) — так же: не в precache, cache-first при
+//    первом просмотре, отдельный кэш, который activate не стирает. Заменил
+//    картинку под тем же именем — бампни IMG_CACHE (или дай новое имя).
+const IMG_CACHE = 'portuguese-img-v1';
 
 const HTML_URLS = ['./', './index.html'];
 
@@ -50,7 +55,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME && key !== AUDIO_CACHE).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME && key !== AUDIO_CACHE && key !== IMG_CACHE).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -65,6 +70,20 @@ function isHtmlRequest(request) {
 function isAudioRequest(request) {
   const url = new URL(request.url);
   return url.origin === self.location.origin && /\/assets\/audio\/[^/]+\.mp3$/.test(url.pathname);
+}
+
+function isImgRequest(request) {
+  const url = new URL(request.url);
+  return url.origin === self.location.origin && /\/assets\/img\/[^/]+\.webp$/.test(url.pathname);
+}
+
+async function imgResponse(request) {
+  const cache = await caches.open(IMG_CACHE);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  const res = await fetch(request.url);
+  if (res.ok) await cache.put(request.url, res.clone());
+  return res;
 }
 
 // <audio> просит файл кусками (Range), а Cache API хранит только целые 200.
@@ -102,6 +121,11 @@ self.addEventListener('fetch', (event) => {
 
   if (isAudioRequest(request)) {
     event.respondWith(audioResponse(request).catch(() => Response.error()));
+    return;
+  }
+
+  if (isImgRequest(request)) {
+    event.respondWith(imgResponse(request).catch(() => Response.error()));
     return;
   }
 

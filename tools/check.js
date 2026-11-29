@@ -8,7 +8,7 @@
  * тихие: забытый регистр не роняет страницу, а просто выключает тему; слово
  * без словарной статьи не переводится по тапу, но выглядит как обычное;
  * пропущенная форма в таблице спряжения даёт «undefined» на экране.
- * Глазами это не ловится, поэтому четырнадцать проверок ниже.
+ * Глазами это не ловится, поэтому пятнадцать проверок ниже.
  *
  * Отдельно стоит tools/prevocab.js — та же сверка словаря, но по черновику
  * темы, до вставки в index.html. Поймать там дешевле.
@@ -929,6 +929,38 @@ function checkListenTranslations() {
   if (!problems) ok(n + ' диалогов: переводов ровно по числу реплик (RU и EN)');
 }
 
+/* ============ 15. Иллюстрации: assets/img ↔ <img>, alt, размеры, EN ============ */
+
+function checkImages() {
+  head('16. Иллюстрации: файлы, alt, размеры, EN-подпись');
+  const dir = path.join(path.resolve(__dirname, '..'), 'assets', 'img');
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.webp$/i.test(f)) : [];
+  const used = new Set();
+  let problems = 0, n = 0;
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+    const tag = m[0];
+    const attr = (a) => (tag.match(new RegExp('\\s' + a + '="([^"]*)"')) || [])[1];
+    const refs = [attr('src'), ...(attr('srcset') || '').split(',').map((x) => x.trim().split(/\s+/)[0])]
+      .filter((u) => u && u.startsWith('assets/img/'));
+    if (!refs.length) continue;
+    n++;
+    const what = 'img ' + refs[0];
+    for (const u of refs) {
+      used.add(u.replace('assets/img/', ''));
+      if (!fs.existsSync(path.join(path.resolve(__dirname, '..'), u))) { bad(what + ': нет файла ' + u); problems++; }
+    }
+    if (!attr('alt')) { bad(what + ': нет alt'); problems++; }
+    if (!attr('data-en-alt')) { bad(what + ': нет data-en-alt (английский alt)'); problems++; }
+    if (!/^\d+$/.test(attr('width') || '') || !/^\d+$/.test(attr('height') || '')) { bad(what + ': нет width/height'); problems++; }
+    if (attr('loading') !== 'lazy' || attr('decoding') !== 'async') { bad(what + ': нужны loading="lazy" decoding="async"'); problems++; }
+  }
+  for (const f of files) {
+    if (!used.has(f)) { bad('файл assets/img/' + f + ' нигде не используется'); problems++; }
+  }
+  if (!problems) ok(n + ' картинок, ' + files.length + ' файлов — все на месте, alt и data-en-alt есть, размеры заданы');
+}
+
+
 console.log('Проверка index.html');
 checkBalance();
 checkStructure();
@@ -945,6 +977,7 @@ checkRevisoes();
 checkAudio();
 checkExamples();
 checkListenTranslations();
+checkImages();
 
 console.log('');
 if (failed) {

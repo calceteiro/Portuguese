@@ -329,6 +329,37 @@
     font-size:0.82rem; text-decoration:underline; cursor:pointer;
   }
 
+  /* ---------- Иллюстрации: .scene-img, «O bairro da Ana» ---------- */
+  .scene-img{margin:0 0 14px;}
+  .scene-img img{display:block; width:100%; height:auto; border-radius:14px;}
+  .scene-img figcaption{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.4;}
+  body.dark .scene-img img{filter:brightness(.88); border:1px solid var(--line);}
+  .cast-list{list-style:none; margin:0 0 6px; padding:0;}
+  .cast-list li{padding:9px 0; border-top:1px solid var(--line); font-size:0.92rem; line-height:1.45;}
+  .cast-list li:first-child{border-top:none;}
+  .cast-list .pt{font-weight:700;}
+  .map-hint{color:var(--muted); font-size:0.88rem; margin:0 0 10px;}
+  .bairro-wrap{max-width:560px; margin:0 auto;}
+  .bairro-map{position:relative;}
+  .bairro-map img{display:block; width:100%; height:auto; border-radius:14px;}
+  body.dark .bairro-map img{filter:brightness(.88); border:1px solid var(--line);}
+  .bairro-pins{position:absolute; inset:0;}
+  .place-pin{position:absolute; transform:translate(-50%,-50%); width:36px; height:36px; padding:0; border-radius:50%;
+    border:2px solid #1F3D33; background:rgba(255,255,255,.95); color:#1F3D33; font-size:1.05rem; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,.35);}
+  .place-pin.on{background:#FFD66B; transform:translate(-50%,-50%) scale(1.15); z-index:2;}
+  .place-pin:focus-visible{outline:3px solid #1B66D1; outline-offset:2px;}
+  .place-panel{margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--ink);}
+  .place-panel .place-hint{margin:0; color:var(--muted); font-size:0.9rem;}
+  .place-name{font-weight:800; font-size:1.05rem;}
+  .place-name small{font-weight:600; color:var(--muted); font-size:0.85rem;}
+  .place-note{margin:4px 0 0; font-size:0.88rem; color:var(--muted);}
+  .place-grp{margin:12px 0 2px; font-size:0.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted);}
+  .place-link{display:flex; gap:8px; align-items:baseline; width:100%; min-height:40px; text-align:left; margin-top:6px; padding:9px 12px;
+    background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; font-family:var(--font-ru); font-size:0.92rem; cursor:pointer;}
+  .place-link b{font-family:var(--font-lat); color:var(--base-deep);}
+  body.dark .place-link b{color:var(--base);}
+
   /* ---------- ЭКРАН ТЕМЫ ---------- */
   .topic-screen{max-width:640px; margin:0 auto; padding:0 16px 70px;}
   .topic-topbar{position:sticky; top:0; background:var(--bg); padding:12px 0 8px; z-index:5; display:flex; align-items:center; gap:8px;}
@@ -1193,7 +1224,7 @@
     .topic-screen:not(.has-dlgtab) .pane-next-btn.laptop-only{display:none;}
 
     /* инструменты и экраны без вкладок: только колонка */
-    #screen-frases, #screen-dialogos, #screen-situacoes, #screen-leituras, #screen-vocab, #screen-about,
+    #screen-frases, #screen-dialogos, #screen-situacoes, #screen-leituras, #screen-vocab, #screen-about, #screen-bairro,
     #screen-tool-conjugador, #screen-cheat-sounds{padding-top:12px;}
 
     /* ---------- главная: «Сегодня» ---------- */
@@ -1408,6 +1439,11 @@
         <span class="tool-icon">📖</span>
         <span class="row-title" data-en="Leituras · reading with questions&lt;span class='row-title-ru'&gt;one story in episodes, with comprehension questions after each; an episode opens once you pass its gate topic&lt;/span&gt;">Leituras · чтение с вопросами<span class="row-title-ru">одна история по эпизодам и вопросы на понимание; эпизод открывается после темы-ворот</span></span>
         <span class="row-vocab-due" id="ltBadge"></span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tool-row" data-open="bairro">
+        <span class="tool-icon">🗺</span>
+        <span class="row-title" data-en="O bairro da Ana · Ana's neighbourhood&lt;span class='row-title-ru'&gt;who's who and a map: tap a place to see which topics happen there&lt;/span&gt;">O bairro da Ana · квартал Аны<span class="row-title-ru">кто есть кто и карта: нажми на место — увидишь, в каких темах оно встречается</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="tool-conjugador">
@@ -1778,7 +1814,52 @@
 
     <div class="tip" data-en="&lt;b&gt;How to study.&lt;/b&gt; Fifteen minutes every day beats two hours on a Saturday. Open the dictionary and run through the reviews due &mdash; a word comes back right when it is about to be forgotten. Read the texts aloud: Portuguese on the page and Portuguese by ear are almost two different languages, and only your own voice closes that gap."><b>Как заниматься.</b> Пятнадцать минут каждый день лучше, чем два часа в субботу. Открывай словарь и прогоняй повторения — слово приходит ровно тогда, когда вот-вот забудется. Тексты читай вслух: португальский на письме и на слух — почти разные языки, и разрыв закрывается только собственным голосом.</div>
 
+    <button type="button" class="tool-row" data-open="bairro" style="margin-bottom:14px;">
+      <span class="tool-icon">🗺</span>
+      <span class="row-title" data-en="O bairro da Ana · who&rsquo;s who and the map of the neighbourhood where the texts take place">O bairro da Ana · кто есть кто и карта квартала, где происходят тексты</span>
+      <span class="row-arrow" aria-hidden="true">›</span>
+    </button>
+
     <p class="hero-note" style="color:var(--muted); font-size:0.85rem;" data-en="Code &mdash; MIT, course content &mdash; CC BY-NC-SA 4.0, Golos Text and Manrope fonts &mdash; SIL OFL 1.1.">Код — MIT, учебное содержание — CC BY-NC-SA 4.0, шрифты Golos Text и Manrope — SIL OFL 1.1.</p>
+  </div>
+</div>
+
+<!-- ============ O BAIRRO DA ANA ============ -->
+<div class="screen topic-screen" id="screen-bairro" style="--tint-color:var(--base)">
+  <div class="topic-topbar"><button type="button" class="back-btn" data-back data-en="← All topics">← Все темы</button></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--base)"></span>
+    <h2 data-en="O bairro da Ana · Ana&rsquo;s neighbourhood">O bairro da Ana · квартал Аны</h2>
+  </div>
+  <div class="pane active">
+    <p data-en="The same people and the same neighbourhood run through the whole course. Here they are in one place: first who is who, then a map where every marker shows which topics take place there.">Одни и те же люди и один и тот же квартал проходят через весь курс. Здесь они собраны в одном месте: сначала кто есть кто, потом карта, где каждый значок показывает, в каких темах это место встречается.</p>
+
+    <div class="reading-block">
+      <div class="text-label" data-en="Quem é quem · who&rsquo;s who">Quem é quem · кто есть кто</div>
+      <figure class="scene-img"><img src="assets/img/cast.webp" srcset="assets/img/cast-640.webp 640w, assets/img/cast.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="644" alt="Герои курса: Ана, Жуан, соседи Мария и Паулу с детьми, кот Аны, собака Паулу и официант кафе на площади" data-en-alt="The course characters: Ana, João, the neighbours Maria and Paulo with their children, Ana's cat, Paulo's dog and the waiter at the café on the square"><figcaption data-en="Everyone you will meet in the texts and dialogues.">Все, кого ты встретишь в текстах и диалогах.</figcaption></figure>
+      <ul class="cast-list">
+        <li data-en="&lt;span class='pt'&gt;Ana&lt;/span&gt; — Russian student from Moscow, 25, lives in Lisbon. The heroine of nearly every topic."><span class="pt">Ana</span> — Русская студентка из Москвы, 25 лет, живёт в Лиссабоне. Героиня почти каждой темы.</li>
+        <li data-en="&lt;span class='pt'&gt;o João&lt;/span&gt; — Portuguese, from Lisbon, an engineer, 22. Ana's friend, later her boyfriend."><span class="pt">o João</span> — Португалец из Лиссабона, инженер, 22 года. Друг Аны, потом её парень.</li>
+        <li data-en="&lt;span class='pt'&gt;a senhora Maria&lt;/span&gt; — Ana's neighbour, a doctor at the hospital. Cheerful and hard-working; Ana addresses her as «a senhora»."><span class="pt">a senhora Maria</span> — Соседка Аны, врач в больнице. Весёлая и работящая; Ана говорит ей «a senhora».</li>
+        <li data-en="&lt;span class='pt'&gt;o senhor Paulo&lt;/span&gt; — Maria's husband. Calm, friendly, strong; an old car, a black dog, football at the café on the square."><span class="pt">o senhor Paulo</span> — Муж Марии. Спокойный, приветливый, сильный; старая машина, чёрная собака, футбол в кафе на площади.</li>
+        <li data-en="&lt;span class='pt'&gt;os miúdos&lt;/span&gt; — Maria and Paulo's children, schoolkids."><span class="pt">os miúdos</span> — Дети Марии и Паулу, школьники.</li>
+        <li data-en="&lt;span class='pt'&gt;o gato da Ana&lt;/span&gt; — Black, big, fat, old and always hungry."><span class="pt">o gato da Ana</span> — Чёрный, большой, толстый, старый и всё время голодный.</li>
+        <li data-en="&lt;span class='pt'&gt;o cão do Paulo&lt;/span&gt; — The neighbour's black dog; sleeps by the window."><span class="pt">o cão do Paulo</span> — Чёрная собака соседа; спит у окна.</li>
+        <li data-en="&lt;span class='pt'&gt;o empregado&lt;/span&gt; — The waiter at the café on the square."><span class="pt">o empregado</span> — Официант кафе на площади.</li>
+      </ul>
+    </div>
+
+    <div class="reading-block">
+      <div class="text-label" data-en="O bairro · the neighbourhood">O bairro · квартал</div>
+      <p class="map-hint" data-en="Tap a marker: you will see the place&rsquo;s name and the topics where it appears.">Нажми на значок: увидишь название места и темы, где оно встречается.</p>
+      <div class="bairro-wrap">
+        <div class="bairro-map">
+          <img src="assets/img/bairro.webp" srcset="assets/img/bairro-640.webp 640w, assets/img/bairro.webp 896w" sizes="(min-width:700px) 560px, calc(100vw - 32px)" loading="lazy" decoding="async" width="896" height="1200" alt="Квартал Аны сверху: площадь со станцией и кафе, улица с домами Аны и Марии, церковь на углу, музей у моста, река" data-en-alt="Ana's neighbourhood from above: the square with the station and café, the street with Ana's and Maria's houses, the corner church, the museum by the bridge, the river">
+          <div class="bairro-pins" id="bairroPins"></div>
+        </div>
+        <div class="place-panel" id="bairroPanel" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2926,12 +3007,12 @@
       <div class="text-label" data-en="Diálogo · Na loja — at the shop">Diálogo · Na loja — в магазине</div>
       <div class="mini-text">
         <div class="dialogue">
-          <p class="dline"><span class="speaker">Ana:</span> Boa tarde! Um mapa da cidade, por favor.</p>
-          <p class="dline"><span class="speaker">Empregada:</span> Aqui está o mapa.</p>
-          <p class="dline"><span class="speaker">Ana:</span> E o jornal de hoje?</p>
-          <p class="dline"><span class="speaker">Empregada:</span> O jornal está aqui. É tudo?</p>
-          <p class="dline"><span class="speaker">Ana:</span> É tudo, obrigada.</p>
-          <p class="dline"><span class="speaker">Empregada:</span> Obrigada. Boa tarde!</p>
+          <p class="dline" data-audio="genero-d1-01"><span class="speaker">Ana:</span> Boa tarde! Um mapa da cidade, por favor.</p>
+          <p class="dline" data-audio="genero-d1-02"><span class="speaker">Empregada:</span> Aqui está o mapa.</p>
+          <p class="dline" data-audio="genero-d1-03"><span class="speaker">Ana:</span> E o jornal de hoje?</p>
+          <p class="dline" data-audio="genero-d1-04"><span class="speaker">Empregada:</span> O jornal está aqui. É tudo?</p>
+          <p class="dline" data-audio="genero-d1-05"><span class="speaker">Ana:</span> É tudo, obrigada.</p>
+          <p class="dline" data-audio="genero-d1-06"><span class="speaker">Empregada:</span> Obrigada. Boa tarde!</p>
         </div>
         <button class="btn btn-translate" type="button">Показать перевод</button>
         <p class="ru-translation" data-en="&lt;b&gt;Ana:&lt;/b&gt; Good afternoon! A map of the city, please.&lt;br&gt;&lt;b&gt;Shop assistant:&lt;/b&gt; Here is the map.&lt;br&gt;&lt;b&gt;Ana:&lt;/b&gt; And today&rsquo;s newspaper?&lt;br&gt;&lt;b&gt;Shop assistant:&lt;/b&gt; The newspaper is here. Is that everything?&lt;br&gt;&lt;b&gt;Ana:&lt;/b&gt; That is everything, thank you.&lt;br&gt;&lt;b&gt;Shop assistant:&lt;/b&gt; Thank you. Good afternoon!"><b>Ана:</b> Добрый день! Карту города, пожалуйста.<br><b>Продавщица:</b> Вот карта.<br><b>Ана:</b> А сегодняшняя газета?<br><b>Продавщица:</b> Газета здесь. Это всё?<br><b>Ана:</b> Всё, спасибо.<br><b>Продавщица:</b> Спасибо. Хорошего дня!</p>
@@ -3156,10 +3237,10 @@
       <div class="text-label" data-en="Diálogo · No mercado — at the market">Diálogo · No mercado — на рынке</div>
       <div class="mini-text">
         <div class="dialogue">
-          <p class="dline"><span class="speaker">Ana:</span> Bom dia! Dois pães, por favor.</p>
-          <p class="dline"><span class="speaker">Empregado:</span> Dois pães. Mais?</p>
-          <p class="dline"><span class="speaker">Ana:</span> Sim, as frutas e os ovos.</p>
-          <p class="dline"><span class="speaker">Empregado:</span> As frutas e os ovos. É tudo?</p>
+          <p class="dline" data-audio="plural-d1-01"><span class="speaker">Ana:</span> Bom dia! Dois pães, por favor.</p>
+          <p class="dline" data-audio="plural-d1-02"><span class="speaker">Empregado:</span> Dois pães. Mais?</p>
+          <p class="dline" data-audio="plural-d1-03"><span class="speaker">Ana:</span> Sim, as frutas e os ovos.</p>
+          <p class="dline" data-audio="plural-d1-04"><span class="speaker">Empregado:</span> As frutas e os ovos. É tudo?</p>
           <p class="dline"><span class="speaker">Ana:</span> É tudo. Quanto é?</p>
           <p class="dline"><span class="speaker">Empregado:</span> São setenta cêntimos.</p>
           <p class="dline"><span class="speaker">Ana:</span> Aqui está. Muito obrigada!</p>
@@ -4645,6 +4726,7 @@
     <p class="tap-hint" data-en="Tap any Portuguese word to see its translation.">Нажми на любое португальское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label" data-en="Texto · O jantar — the dinner">Texto · O jantar — ужин</div>
+      <figure class="scene-img"><img src="assets/img/rev12-jantar.webp" srcset="assets/img/rev12-jantar-640.webp 640w, assets/img/rev12-jantar.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="716" alt="Ужин у сеньоры Марии: Ана, Жуан и Мария на кухне у кастрюли с супом, Паулу у двери, собака спит у окна" data-en-alt="Dinner at senhora Maria's: Ana, João and Maria in the kitchen by a pot of soup, Paulo at the door, the dog asleep by the window"><figcaption data-en="Dinner at senhora Maria's: soup, bread, lots of chairs.">Ужин у сеньоры Марии: суп, хлеб, много стульев.</figcaption></figure>
       <div class="mini-text">
         <button type="button" class="btn rev-listen" data-listen hidden>▶ Слушать целиком</button>
         <p class="storytext">Hoje o jantar é em casa da senhora Maria. A casa é perto da praia. É velha, mas é muito bonita: as portas são brancas e as janelas são azuis. Na sala há uma mesa grande e muitas cadeiras.</p>
@@ -9387,6 +9469,8 @@
     // Z5: подписи и колонка слов рисуются кодом и язык сами не меняют.
     renderCrumbs();
     document.querySelectorAll(".topic-screen[data-prepared]").forEach(buildWordsCol);
+    relabelImages();
+    renderBairro();
   }
 
   function setLang(v){
@@ -13681,6 +13765,7 @@
     // и возвращаются «назад» — на тот же шаг, а не на список пакетов.
     if(id === "situacoes"){ renderSituacoes(); }
     if(id === "leituras"){ renderLeituras(); }
+    if(id === "bairro"){ renderBairro(); }
     prepareScreen(el);
     syncWords(el);
     renderSide();
@@ -15454,7 +15539,7 @@
   var sideOpen = {};          // блок → раскрыт ли; пока не трогали — раскрыт блок текущей темы
   var sideLastBlock = null;
   var BLOCK_KEYS = ["base","presente","passado","expansao"];
-  var TOOL_ORDER = ["fila","vocab","frases","dialogos","situacoes","leituras","tool-conjugador","cheat-sounds"];
+  var TOOL_ORDER = ["fila","vocab","frases","dialogos","situacoes","leituras","bairro","tool-conjugador","cheat-sounds"];
 
   function homeRowInfo(row){
     var t = row.querySelector(".row-title"), clone = t.cloneNode(true);
@@ -16046,6 +16131,116 @@
     mqLap.addEventListener("change", function(){
       if(isLaptop()) return;
       document.querySelectorAll(".topic-screen.dlg-only").forEach(function(s){ switchPane(s, "texts"); });
+    });
+  }
+
+  /* ================= BAIRRO: «Quem é quem» и карта квартала =================
+     Экран не тема (не в TOPICS, не в метре): картинка + кнопки-места поверх, в %.
+     Номер и название темы берутся из строк главной; в EN темы, которых ещё нет
+     по-английски (строка disabled), не показываются. */
+  var PLACES = [
+    {id:"hospital", ico:"🏥", x:17, y:11, pt:"o hospital", ru:"больница", en:"the hospital",
+     note:["Здесь работает Мария; сюда попал брат Жуана.","Maria works here; João's brother ended up here."],
+     g:[[null,null,["servsestar","rev12"]]]},
+    {id:"praca", ico:"🚉", x:52, y:16, pt:"a praça", ru:"площадь", en:"the square",
+     note:["Станция, автобус, кафе-пастелария, ресторан, концерт.","The station, the bus, the café-pastelaria, a restaurant, concerts."],
+     g:[[null,null,["nasais","digrafos","rev04","estar","servsestar","pronomes","ter","negacao","rev12","preposicoes","rev16","porpara"]]]},
+    {id:"universidade", ico:"🎓", x:83, y:14, pt:"a universidade", ru:"университет", en:"the university",
+     note:["Аудитория, библиотека, кафе, где Ана работает после занятий.","Lecture room, library, the café where Ana works after class."],
+     g:[[null,null,["acento","rev04","ser","servsestar","numeros","preterito","rev08"]]]},
+    {id:"parque", ico:"🌳", x:17, y:38, pt:"o parque", ru:"парк", en:"the park",
+     note:["Погулять в свободное время.","A walk in spare time."],
+     g:[[null,null,["verbosar"]]]},
+    {id:"rua", ico:"🏠", x:50, y:57, pt:"a rua da Ana", ru:"улица Аны", en:"Ana's street",
+     note:["Синий дом — Аны, жёлтый с садом — Марии.","The blue house is Ana's, the yellow one with the garden is Maria's."],
+     g:[["Дом Аны","Ana's house",["digrafos","rev04","genero","plural","estar","adjetivos","negacao","preposicoes","demonstrativos","verboseir","reflexivos","imperfeito"]],
+        ["Дом Марии","Maria's house",["rev12"]],
+        ["Улица","The street",["nasais","ter","rev16"]]]},
+    {id:"cinema", ico:"🎬", x:77, y:35, pt:"o cinema", ru:"кино", en:"the cinema",
+     note:["Сходить в кино.","Going to the cinema."],
+     g:[[null,null,["irregularesi","irinfinitivo"]]]},
+    {id:"esquina", ico:"⛪", x:34, y:67, pt:"a esquina", ru:"угол улицы", en:"the street corner",
+     note:["Маленькая церковь, рядом кафе, рядом аптека, рядом остановка.","A small church, a café beside it, a pharmacy beside that, a bus stop."],
+     g:[[null,null,["preposicoes","rev16"]]]},
+    {id:"museu", ico:"🏛", x:56, y:70, pt:"o museu", ru:"музей", en:"the museum",
+     note:["Между церковью и метро, у моста.","Between the church and the metro, by the bridge."],
+     g:[[null,null,["preposicoes","rev16","porpara"]]]},
+    {id:"metro", ico:"🚇", x:70, y:73, pt:"o metro", ru:"метро", en:"the metro",
+     note:["Между церковью и супермаркетом.","Between the church and the supermarket."],
+     g:[[null,null,["preposicoes","rev16"]]]},
+    {id:"supermercado", ico:"🛒", x:88, y:66, pt:"o supermercado", ru:"супермаркет", en:"the supermarket",
+     note:["Рядом с домом Аны.","Near Ana's house."],
+     g:[[null,null,["ter","negacao","preposicoes","rev16"]]]},
+    {id:"rio", ico:"🌉", x:40, y:90, pt:"o rio e a ponte", ru:"река и мост", en:"the river and the bridge",
+     note:["Дом Аны стоит у реки; через мост идут к площади.","Ana's house is by the river; the bridge leads to the square."],
+     g:[[null,null,["preposicoes","rev16","porpara"]]]},
+    {id:"praia", ico:"🏖", x:90, y:80, pt:"a praia", ru:"пляж", en:"the beach",
+     note:["Большой дом Жуана у пляжа; ресторан у пляжа.","João's big house by the beach; the beach restaurant."],
+     g:[[null,null,["estar","servsestar","adjetivos","rev08","rev12"]]]},
+    {id:"avos", ico:"🏡", x:8, y:66, pt:"a casa dos avós", ru:"дом бабушки и дедушки", en:"grandparents' house",
+     note:["«Вон там, у реки».","“Over there, by the river.”"],
+     g:[[null,null,["demonstrativos","numeros"]]]}
+  ];
+  var bairroSel = null;
+
+  function bairroLink(id){
+    var row = document.querySelector('#home .topic-row[data-open="' + id + '"]');
+    if(!row || row.disabled || !document.getElementById("screen-" + id)) return "";
+    var r = homeRowInfo(row);
+    return '<button type="button" class="place-link" data-open="' + id + '"><b>' + escapeHtml(r.num) + '</b> ' + escapeHtml(r.title) + '</button>';
+  }
+
+  function renderBairro(){
+    var pins = document.getElementById("bairroPins");
+    if(!pins) return;
+    if(!pins.children.length){
+      PLACES.forEach(function(p){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "place-pin"; b.dataset.place = p.id;
+        b.style.left = p.x + "%"; b.style.top = p.y + "%";
+        b.textContent = p.ico;
+        pins.appendChild(b);
+      });
+    }
+    var cur = null;
+    PLACES.forEach(function(p){
+      var b = pins.querySelector('[data-place="' + p.id + '"]'), name = p.pt + " — " + L(p.ru, p.en);
+      b.setAttribute("aria-label", name); b.title = name;
+      b.setAttribute("aria-pressed", bairroSel === p.id ? "true" : "false");
+      b.classList.toggle("on", bairroSel === p.id);
+      if(bairroSel === p.id) cur = p;
+    });
+    var box = document.getElementById("bairroPanel");
+    if(!cur){
+      box.innerHTML = '<p class="place-hint">' + L("Место не выбрано.", "No place selected.") + '</p>';
+      return;
+    }
+    var body = "";
+    cur.g.forEach(function(g){
+      var links = g[2].map(bairroLink).join("");
+      if(!links) return;
+      if(g[0]) body += '<div class="place-grp">' + L(g[0], g[1]) + '</div>';
+      body += links;
+    });
+    box.innerHTML = '<div class="place-name">' + cur.ico + ' <span class="pt">' + cur.pt + '</span> <small>· ' + L(cur.ru, cur.en) + '</small></div>' +
+      '<p class="place-note">' + L(cur.note[0], cur.note[1]) + '</p>' +
+      (body ? '<div class="place-grp">' + L("Где встречается", "Where it appears") + '</div>' + body
+            : '<p class="place-note">' + L("Эти темы пока доступны только на русском.", "These topics are only available in Russian for now.") + '</p>');
+  }
+
+  document.addEventListener("click", function(e){
+    var pin = e.target.closest(".place-pin");
+    if(!pin) return;
+    bairroSel = (bairroSel === pin.dataset.place) ? null : pin.dataset.place;
+    renderBairro();
+    if(bairroSel) document.getElementById("bairroPanel").scrollIntoView({block:"nearest", behavior:"smooth"});
+  });
+
+  // alt у картинок — атрибут, innerHTML-обмен data-en его не трогает.
+  function relabelImages(){
+    document.querySelectorAll("img[data-en-alt]").forEach(function(im){
+      if(im.dataset.ruAlt === undefined) im.dataset.ruAlt = im.getAttribute("alt");
+      im.setAttribute("alt", LANG === "en" ? im.dataset.enAlt : im.dataset.ruAlt);
     });
   }
 
