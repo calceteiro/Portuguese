@@ -949,8 +949,8 @@ function checkImages() {
       used.add(u.replace('assets/img/', ''));
       if (!fs.existsSync(path.join(path.resolve(__dirname, '..'), u))) { bad(what + ': нет файла ' + u); problems++; }
     }
-    if (!attr('alt')) { bad(what + ': нет alt'); problems++; }
-    if (!attr('data-en-alt')) { bad(what + ': нет data-en-alt (английский alt)'); problems++; }
+    if (attr('alt') === undefined) { bad(what + ': нет alt'); problems++; }
+    if (attr('alt') && !attr('data-en-alt')) { bad(what + ': нет data-en-alt (английский alt)'); problems++; }
     if (!/^\d+$/.test(attr('width') || '') || !/^\d+$/.test(attr('height') || '')) { bad(what + ': нет width/height'); problems++; }
     if (attr('loading') !== 'lazy' || attr('decoding') !== 'async') { bad(what + ': нужны loading="lazy" decoding="async"'); problems++; }
   }

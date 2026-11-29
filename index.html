@@ -334,6 +334,15 @@
   .scene-img img{display:block; width:100%; height:auto; border-radius:14px;}
   .scene-img figcaption{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.4;}
   body.dark .scene-img img{filter:brightness(.88); border:1px solid var(--line);}
+  /* Главная: полоса героев под «Начать здесь» (только пока прогресса нет) и
+     миниатюра сцены цели в «Продолжить». Обрезка — CSS-ом, файл тот же. */
+  .cast-strip{display:block; width:100%; margin:12px 0 14px; padding:0; border:0; background:none; text-align:left; cursor:pointer; color:var(--ink); font-family:var(--font-ru);}
+  .cast-strip img{display:block; width:100%; height:108px; object-fit:cover; object-position:50% 8%; border-radius:14px;}
+  .cast-strip .cast-cap{display:block; font-size:0.84rem; font-weight:600; color:var(--base); margin:6px 2px 0; line-height:1.35;}
+  .go-thumb{flex:none; width:68px; height:68px; object-fit:cover; border-radius:12px; display:block;}
+  .review-item.has-thumb{display:flex; align-items:center; gap:12px;}
+  .review-item.has-thumb .th-text{flex:1; min-width:0;}
+  body.dark .cast-strip img, body.dark .go-thumb{filter:brightness(.88); border:1px solid var(--line);}
   .cast-list{list-style:none; margin:0 0 6px; padding:0;}
   .cast-list li{padding:9px 0; border-top:1px solid var(--line); font-size:0.92rem; line-height:1.45;}
   .cast-list li:first-child{border-top:none;}
@@ -1246,6 +1255,8 @@
     .tcard .stage-steps{margin-top:6px;}
     .tcard .step{margin:14px 0 0; padding:12px 14px; border-radius:12px; background:var(--bg); font-size:0.92rem;}
     .tcard .step b{display:block;}
+    .tcard .thumbrow{display:flex; gap:14px; align-items:center;}
+    .tcard .thumbrow > div{min-width:0;}
     .tcard .go{margin-top:auto; padding-top:16px; display:flex; gap:10px; align-items:center;}
     .tcard .mins{font-family:var(--font-lat); font-weight:800; font-size:0.8rem; color:var(--base);}
     .tcard.rep{border:1.5px dashed var(--line); background:transparent;}
@@ -1367,6 +1378,10 @@
   </figure>
 
   <div class="start-block" id="startBlock" style="display:none;"></div>
+
+  <!-- Новичку: полоса героев под «Начать здесь» (над образцом она сдвинула бы
+       кнопку за первый экран 375×667, см. U11). Прячется вместе с образцом. -->
+  <button type="button" class="cast-strip" id="castStrip" data-open="bairro"><img src="assets/img/cast-640.webp" srcset="assets/img/cast-640.webp 640w, assets/img/cast.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="644" alt="" data-en-alt=""><span class="cast-cap" data-en="You&rsquo;ll live next door to them &mdash; in Ana&rsquo;s neighbourhood &rarr;">Ты будешь жить рядом с ними — в квартале Аны →</span></button>
 
   <p data-en="Reading, ser and estar, verb conjugation and tenses — every topic has a rule, texts to read, and checked exercises.">Чтение, ser и estar, спряжение глаголов и времена — в каждой теме правило, тексты для чтения и задания с проверкой.</p>
   <p class="hero-note" data-en="A course in European Portuguese — the kind spoken in Lisbon. Brazilian differences are flagged with an &lsquo;in Brazil&rsquo; aside, but the base is local throughout: &lt;span class='pt'&gt;tu&lt;/span&gt;, &lt;span class='pt'&gt;estar a fazer&lt;/span&gt;, &lt;span class='pt'&gt;disse-me&lt;/span&gt;, &lt;span class='pt'&gt;autocarro&lt;/span&gt;.">Курс европейского португальского — того, на котором говорят в Лиссабоне. Бразильские отличия отмечаются врезкой «а в Бразилии», но основа везде местная: <span class="pt">tu</span>, <span class="pt">estar a fazer</span>, <span class="pt">disse-me</span>, <span class="pt">autocarro</span>.</p>
@@ -10149,6 +10164,15 @@
     box.style.display = "block";
   }
 
+  // Миниатюра сцены цели: берётся из DOM экрана цели (первый figure.scene-img),
+  // без списка — новые картинки подхватываются сами. Декоративная: смысл в подписи.
+  function sceneThumb(id){
+    var im = document.querySelector("#screen-" + id + " figure.scene-img img");
+    var src = im && im.getAttribute("src");
+    if(!src) return "";
+    return '<img class="go-thumb" src="' + src.replace(/\.webp$/, "-640.webp") + '" alt="" loading="lazy" decoding="async" width="68" height="68">';
+  }
+
   function renderContinueBlock(){
     var box = document.getElementById("continueBlock");
     if(!box) return;
@@ -10157,6 +10181,8 @@
     var title = last ? topicTitleMap()[last] : null;
     var sample = document.getElementById("heroSample");
     if(sample) sample.hidden = !!(last && title && (LANG !== "en" || EN_READY_TOPICS.indexOf(last) !== -1));
+    var strip = document.getElementById("castStrip");
+    if(strip) strip.hidden = sample ? sample.hidden : false;
     if(!last || !title){ box.style.display = "none"; return; }
     // Тот, кто листал курс по-русски, а потом переключился на EN, получал
     // «Continue → 0.7 Ser» — то есть кнопку в тему, которой по-английски
@@ -10164,9 +10190,10 @@
     // В EN продолжаем только по переведённым; иначе место отдаём
     // приглашению начать (renderStartBlock ниже проверяет тот же ключ).
     if(LANG === "en" && EN_READY_TOPICS.indexOf(last) === -1){ box.style.display = "none"; return; }
-    box.innerHTML = '<button type="button" class="review-item" data-open="'+last+'" style="border-color:#DAE1DE;margin:0;">' +
-                    '<span class="review-why">'+L("Продолжить", "Continue")+'</span>' +
-                    '<span class="review-title">'+title+'</span></button>';
+    var th = sceneThumb(last);
+    box.innerHTML = '<button type="button" class="review-item'+(th ? ' has-thumb' : '')+'" data-open="'+last+'" style="border-color:#DAE1DE;margin:0;">' + th +
+                    '<span class="th-text"><span class="review-why">'+L("Продолжить", "Continue")+'</span>' +
+                    '<span class="review-title">'+title+'</span></span></button>';
     // Тема на «Узнаю» или «Собираю» ждёт диалога — ссылка ведёт прямо в него.
     var lastStage = topicStage(last);
     if((lastStage === 1 || lastStage === 2) && topicHasPart(last)){
@@ -15727,14 +15754,14 @@
     }
     rep += '</div>';
 
-    var fin = "", rr = loadRev();
+    var tth = sceneThumb(t), fin = "", rr = loadRev();
     for(var i = 0; i < REVISOES.length; i++){
       var rv = REVISOES[i];
       if(revClosed(rv.id, rr)) continue;
       var left = rv.covers.filter(function(c){ return !isPassed(c, p, pp); });
       var steps = rv.covers.map(function(c){ return '<span class="stage-step' + (isPassed(c, p, pp) ? ' on' : '') + '">' + escapeHtml(topicNum(c)) + '</span>'; }).join("") +
                   '<span class="stage-step">Rev.</span>';
-      fin = '<div class="finish"><span class="fi">🏁</span><div><b>' + L("Ближайший финиш — Глава " + rv.n + " · " + rv.range, "Next finish line — Chapter " + rv.n + " · " + rv.range) + '</b><span class="ft">' +
+      fin = '<div class="finish">' + sceneThumb(rv.id) + '<span class="fi">🏁</span><div><b>' + L("Ближайший финиш — Глава " + rv.n + " · " + rv.range, "Next finish line — Chapter " + rv.n + " · " + rv.range) + '</b><span class="ft">' +
         (left.length ? L("Осталось довести до «Собираю»: " + left.map(topicNum).join(", ") + " — потом сводная глава.", "Left to bring up to “Build”: " + left.map(topicNum).join(", ") + " — then the review chapter.")
                      : L("Все темы главы позади — осталась сама глава.", "All its topics are behind you — only the chapter itself is left.")) + '</span></div>' +
         '<div class="fsteps">' + steps + (left.length ? '' : '<button type="button" class="btn btn-go" data-open="' + rv.id + '">' + L("Открыть главу", "Open the chapter") + '</button>') + '</div></div>';
@@ -15743,8 +15770,8 @@
     wrap.innerHTML = '<div class="today-eyebrow">' + L("Сегодня", "Today") + ' · ' + escapeHtml(day) + '</div>' +
       '<h1>Olá! ' + L("Продолжим с ", "Let's pick up at ") + '<span class="pt">' + escapeHtml(title) + '</span></h1>' +
       '<p class="today-sub">' + L("Занятие на 30–40 минут: повторение → одна тема до ступени «Собираю» → сцена в Diálogos.", "A 30–40 minute session: review → one topic up to “Build” → a scene in Diálogos.") + '</p>' +
-      '<div class="today"><div class="tcard"><span class="lab">' + L("Продолжить", "Continue") + '</span><h2><span class="n">' + escapeHtml(topicNum(t)) + '</span>' +
-      escapeHtml(title.replace(/^\S+\s+/, "")) + '</h2><div class="stage-steps">' + pills + '</div><div class="step">' + step + '</div><div class="go">' + go +
+      '<div class="today"><div class="tcard">' + (tth ? '<div class="thumbrow">' + tth + '<div>' : '') + '<span class="lab">' + L("Продолжить", "Continue") + '</span><h2><span class="n">' + escapeHtml(topicNum(t)) + '</span>' +
+      escapeHtml(title.replace(/^\S+\s+/, "")) + '</h2>' + (tth ? '</div></div>' : '') + '<div class="stage-steps">' + pills + '</div><div class="step">' + step + '</div><div class="go">' + go +
       (mins ? '<span class="mins">' + mins + '</span>' : '') + '</div></div>' + rep + '</div>' + fin;
   }
 
