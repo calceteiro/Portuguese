@@ -780,6 +780,7 @@
   .fila-ans{font-family:var(--font-pt); font-size:1.3rem; font-weight:700; line-height:1.35; margin:2px 0 4px;}
   .fila-meta{font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin:2px 0 0;}
   .fila-tag{display:inline-block; font-family:var(--font-ru); font-size:0.78rem; font-weight:700; padding:2px 9px; border-radius:99px; background:var(--bg); color:var(--muted); margin:0 6px 4px 0;}
+  .fila-step{font-family:var(--font-ru); font-size:0.84rem; font-weight:700; color:var(--muted); margin:0 0 6px;}
   .fila-again{font-family:var(--font-ru); font-size:0.78rem; color:var(--muted); margin:0 0 4px;}
   .fila-box .fila-input{width:100%;}
   .phrase-block .review-item{margin:0; border-color:var(--base); display:flex; align-items:center; gap:10px;}
@@ -9213,11 +9214,11 @@
     <span class="marker" style="background:var(--base)"></span>
     <h2 data-en="Repetição · phrase review">Repetição · повторение фраз</h2>
   </div>
-  <div class="topic-subtitle" data-en="Phrases from the topics you have done, mixed together. You see the meaning and write the Portuguese yourself — recalling it is what makes it stick.">Фразы из пройденных тем вперемешку. Ты видишь смысл и пишешь португальский сам: именно вспоминание, а не узнавание, закрепляет фразу.</div>
+  <div class="topic-subtitle" data-en="Phrases from the topics you have done, mixed together. A new phrase you first build from words; one you already know you write yourself — recalling it is what makes it stick.">Фразы из пройденных тем вперемешку. Новую фразу сначала соберёшь из слов, знакомую напишешь сам: именно вспоминание, а не узнавание, закрепляет фразу.</div>
   <div class="pane active">
     <div class="vocab-stats" id="filaStats"></div>
     <div class="vocab-trainer fila-box" id="filaBox"></div>
-    <div class="tip" data-en="&lt;b&gt;How this works.&lt;/b&gt; A phrase you write yourself moves up a box and comes back later: in a day, in three, in a week, in three weeks. A phrase built from the word bank stays in its box. A phrase you could not recall goes back to box one and returns today. Each session also includes a few phrases you already know well, so it is not all uphill. Nothing is lost for skipping a day."><b>Как это работает.</b> Фраза, которую ты написал сам, уходит в коробку выше и возвращается позже: через день, через три, через неделю, через три недели. Фраза, собранная из банка слов, остаётся в своей коробке. Фраза, которую не вспомнил, возвращается в первую коробку и придёт ещё сегодня. В каждую сессию входят и несколько хорошо знакомых — чтобы не всё было в гору. За пропущенный день ничего не отнимается.</div>
+    <div class="tip" data-en="&lt;b&gt;How this works.&lt;/b&gt; A phrase you build or write correctly moves up a box and comes back later: in a day, in three, in a week, in three weeks. A new phrase starts as a build from its own words; in boxes 1–2 the bank has two extra words; from box 3 you write it yourself, and “I don&#39;t remember” opens the words (the phrase then stays in its box). A phrase you could not recall goes back to box one and returns today. Each session also includes a few phrases you already know well, so it is not all uphill. Nothing is lost for skipping a day."><b>Как это работает.</b> Верно собранная или написанная фраза уходит в коробку выше и возвращается позже: через день, через три, через неделю, через три недели. Новая фраза сначала собирается из её же слов; в коробках 1–2 в банке два лишних слова; с коробки 3 пишешь сам, а «Не помню» откроет слова (тогда фраза остаётся в своей коробке). Фраза, которую не вспомнил, возвращается в первую коробку и придёт ещё сегодня. В каждую сессию входят и несколько хорошо знакомых — чтобы не всё было в гору. За пропущенный день ничего не отнимается.</div>
   </div>
 </div>
 
@@ -14920,17 +14921,31 @@
   var PHR_WHEN = [["",""], ["через 10 минут","in 10 minutes"], ["завтра","tomorrow"], ["через 3 дня","in 3 days"], ["через неделю","in a week"], ["через 3 недели","in 3 weeks"]];
   function phraseWhen(b){ var w = PHR_WHEN[b] || PHR_WHEN[1]; return L(w[0], w[1]); }
 
-  // mode: typed | accent | bank | shown. Возвращает {b0, b1}.
-  function gradePhrase(c, mode){
+  // Лесенка хода карточки (29.11): 1 — первый показ, сборка без лишних слов;
+  // 2 — коробки 1–2, сборка +2 лишних; 3 — коробка ≥3, «Напиши сам».
+  // n — сколько раз фразу показывали; у старых записей {b,d} поля нет:
+  // запись есть и b ≥ 2 или d задан — значит, показана.
+  function phraseShown(s){
+    return !!s && (s.n > 0 || s.b >= 2 || s.d != null);
+  }
+  function phraseStage(key){
+    var s = loadPhr()[key];
+    if(!phraseShown(s)) return 1;
+    return s.b >= PHR_HILL_BOX ? 3 : 2;
+  }
+
+  // mode: typed | accent | bank | shown. stage — ступень карточки. Возвращает {b0, b1}.
+  function gradePhrase(c, mode, stage){
     var st = loadPhr(), now = Date.now(), s = st[c.key], isNew = !s, b0 = s ? s.b : 0;
     var due = isNew || s.d <= now;
     var r = { b: b0 || 0, d: s ? s.d : now };
     if(mode === "shown") r = leitnerStep({ b: 0 }, false);           // не смог — первая коробка
-    else if(mode === "bank"){                                          // собрал — коробка та же
+    else if(mode === "bank" && stage === 3){                           // «Не помню» → банк: коробка та же
       r.b = Math.max(b0, 1);
       if(due) r.d = now + BOX_INTERVAL[r.b];
-    } else if(due) r = leitnerStep({ b: b0 }, true);                   // сам — вверх
+    } else if(due) r = leitnerStep({ b: b0 }, true);                   // сам или сборка на 1–2 ступени — вверх
     // фраза «под гору» с неназревшим сроком и верным ответом ничего не меняет
+    r.n = (s ? (s.n > 0 ? s.n : 1) : 0) + 1;
     st[c.key] = r;
     savePhr(st);
     return { b0: b0, b1: r.b, moved: due || mode === "shown" };
@@ -14973,10 +14988,14 @@
 
     var cur = fila.queue[fila.i], c = cur.c, total = fila.queue.length;
     box.appendChild(filaEl("div", "vocab-progress", (fila.i + 1) + " / " + total));
-    if(cur.again) box.appendChild(filaEl("p", "fila-again", L("Эта фраза вернулась — напиши её ещё раз, уже не считается.", "This phrase is back — write it once more; it no longer counts.")));
+    if(cur.again) box.appendChild(filaEl("p", "fila-again", L("Эта фраза вернулась — ещё раз, уже не считается.", "This phrase is back — once more; it no longer counts.")));
     var card = filaEl("div", "part-card");
+    if(fila.phase === "turn")
+      card.appendChild(filaEl("p", "fila-step", fila.sub === "write"
+        ? L("Напиши сам — «Не помню» откроет слова", "Write it yourself — “I don't remember” opens the words")
+        : L("Собери фразу из слов", "Build the phrase from the words")));
     var cue = filaEl("p", "part-cue");
-    cue.appendChild(filaEl("b", "", L("Напиши по-португальски", "Write it in Portuguese") + ": "));
+    cue.appendChild(filaEl("b", "", (fila.sub === "write" ? L("Напиши по-португальски", "Write it in Portuguese") : L("Собери по-португальски", "Build it in Portuguese")) + ": "));
     cue.appendChild(document.createTextNode(L("«", "“") + c.tr + L("»", "”") + (c.note ? " " + c.note : "")));
     card.appendChild(cue);
 
@@ -14999,11 +15018,12 @@
         try{ inp.focus({preventScroll: true}); }catch(e){}
       } else {
         var bb = filaEl("div", "qbuild"), lw = partWords(c.text);
-        if(!fila.words) fila.words = lw.concat(partExtras(document.getElementById("screen-" + c.screen), lw));
+        // ступень 1 — только слова фразы; дальше +2 лишних
+        if(!fila.words) fila.words = fila.stage === 1 ? lw.slice() : lw.concat(partExtras(document.getElementById("screen-" + c.screen), lw));
         bb.dataset.answer = lw.join(" ");
         bb.dataset.words = fila.words.join("|");
         card.appendChild(bb);
-        card.appendChild(filaEl("p", "part-msg", L("В банке два лишних слова.", "Two of the words in the bank are extra.")));
+        card.appendChild(filaEl("p", "part-msg", fila.words.length > lw.length ? L("В банке два лишних слова.", "Two of the words in the bank are extra.") : ""));
         var a2 = filaEl("div", "part-acts");
         a2.appendChild(filaBtn(L("Проверить", "Check"), "check", "go"));
         a2.appendChild(filaBtn(L("Показать ответ", "Show the answer"), "reveal", "quiet"));
@@ -15031,7 +15051,7 @@
     var scr = document.getElementById("screen-" + c.screen), when = "";
     if(!cur.again && last.moved){
       if(last.mode === "shown") when = L("Вернётся в конце сессии — и через 10 минут.", "It comes back at the end of this session, and in 10 minutes.");
-      else when = (last.b1 > last.b0 && last.mode !== "bank" ? L("Коробка выше — вернётся ", "One box up — back ") : L("Остаётся в своей коробке — вернётся ", "Stays in its box — back ")) + phraseWhen(last.b1) + ".";
+      else when = (last.b1 > last.b0 && !(last.mode === "bank" && last.stage === 3) ?L("Коробка выше — вернётся ", "One box up — back ") : L("Остаётся в своей коробке — вернётся ", "Stays in its box — back ")) + phraseWhen(last.b1) + ".";
     } else if(!cur.again && !last.moved){
       when = L("Знакомая фраза — остаётся в своей коробке.", "A familiar phrase — it stays in its box.");
     } else if(cur.again && last.mode === "shown"){
@@ -15067,7 +15087,7 @@
     } else {
       html = '<p class="vocab-empty">' + L("Готово к повторению: <b>" + n + "</b> " + plural(n, "фраза", "фразы", "фраз") + " · ~5 мин.",
                                            "Ready for review: <b>" + n + "</b> " + (n === 1 ? "phrase" : "phrases") + " · ~5 min.") + '</p>' +
-             '<p class="vocab-empty">' + L("Тебе покажут смысл, а фразу напишешь сам. Не вспоминается — «Не помню» откроет слова.", "You see the meaning and write the phrase yourself. Stuck? “I don't remember” opens the words.") + '</p>' +
+             '<p class="vocab-empty">' + L("Новую фразу сначала соберёшь из слов, знакомую — напишешь сам. Не вспоминается — «Не помню» откроет слова.", "A new phrase you build from words first; a familiar one you write yourself. Stuck? “I don't remember” opens the words.") + '</p>' +
              '<div class="vocab-actions"><button class="btn btn-check" type="button" data-fila="start">' + L("Начать повторение", "Start review") + '</button></div>';
     }
     box.innerHTML = html;
@@ -15108,12 +15128,12 @@
   function filaDone(mode, note){
     var cur = fila.queue[fila.i], c = cur.c, g = { b0: 0, b1: 0, moved: false };
     if(!cur.again){
-      g = gradePhrase(c, mode);
+      g = gradePhrase(c, mode, fila.stage);
       fila.stats[mode]++;
-      if(g.b1 > g.b0 && (mode === "typed" || mode === "accent")) fila.stats.up++;
+      if(g.b1 > g.b0 && (mode === "typed" || mode === "accent" || (mode === "bank" && fila.stage < 3))) fila.stats.up++;
       if(mode === "shown") fila.queue.push({ c: c, again: true });
     }
-    fila.last = { mode: mode, note: note || "", b0: g.b0, b1: g.b1, moved: g.moved };
+    fila.last = { mode: mode, note: note || "", b0: g.b0, b1: g.b1, moved: g.moved, stage: fila.stage };
     fila.phase = "result";
     renderFilaBox();
     renderFilaStats();
@@ -15129,7 +15149,8 @@
       if(!buildValue(bb)){ filaMsg(L("Нажимай на слова ниже.", "Tap the words below.")); return; }
       if(buildOk(bb)){ filaDone("bank"); return; }
       bb.querySelector(".qbuild-line").classList.add("bad");
-      filaMsg(L("Не то. Проверь порядок — и помни, что два слова лишние.", "Not quite. Check the order — and remember two words are extra."));
+      filaMsg(fila.stage === 1 ? L("Не то. Проверь порядок слов.", "Not quite. Check the word order.")
+                               : L("Не то. Проверь порядок — и помни, что два слова лишние.", "Not quite. Check the order — and remember two words are extra."));
       return;
     }
     var inp = box.querySelector(".part-input");
@@ -15148,18 +15169,25 @@
     filaMsg(L("Пока не то. В фразе слов: " + n + ". Попробуй ещё или нажми «Не помню».", "Not yet. The phrase has " + n + " words. Try again or press “I don't remember”."));
   }
 
+  // Ступень текущей карточки считается при её показе, до оценки.
+  function filaStage(){
+    fila.stage = phraseStage(fila.queue[fila.i].c.key);
+    fila.sub = fila.stage === 3 ? "write" : "bank";
+  }
+
   function handleFilaAction(a){
     if(a === "start"){
       var q = buildPhraseSession();
-      fila = q.length ? { queue: q.map(function(c){ return { c: c, again: false }; }), i: 0, phase: "turn", sub: "write", words: null,
+      fila = q.length ? { queue: q.map(function(c){ return { c: c, again: false }; }), i: 0, phase: "turn", sub: "write", words: null, stage: 3,
                           stats: { typed: 0, accent: 0, bank: 0, shown: 0, up: 0 }, last: null } : null;
+      if(fila) filaStage();
       renderFila();
       return;
     }
     if(a === "stop"){ fila = null; renderFila(); renderFilaEntries(); return; }
     if(!fila) return;
     if(a === "check"){ filaCheck(); return; }
-    if(a === "forgot"){ fila.sub = "bank"; renderFilaBox(); return; }
+    if(a === "forgot"){ fila.sub = "bank"; fila.words = null; renderFilaBox(); return; }
     if(a === "reveal"){
       var bb = document.querySelector("#filaBox .qbuild");
       if(bb) revealBuild(bb);
@@ -15168,9 +15196,9 @@
     }
     if(a === "next"){
       fila.i++;
-      fila.sub = "write"; fila.words = null; fila.last = null;
+      fila.words = null; fila.last = null;
       if(fila.i >= fila.queue.length){ fila.phase = "end"; renderFilaEntries(); }
-      else fila.phase = "turn";
+      else { fila.phase = "turn"; filaStage(); }
       renderFilaBox();
       renderFilaStats();
       return;
