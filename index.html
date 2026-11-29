@@ -11423,6 +11423,8 @@
   var DIALOGS = [
     {
       id: "cafe",
+      img: "dlg-cafe",
+      imgAlt: "Утро у стойки пастеларии: бариста ждёт заказа", imgAltEn: "Morning at a pastelaria counter: the barista waits for the order",
       icon: "☕",
       title: "Café · заказать и заплатить",
       titleEn: "Café · order and pay",
@@ -11644,6 +11646,8 @@
     },
     {
       id: "rua",
+      img: "dlg-rua",
+      imgAlt: "Прохожий на площади Rossio оборачивается к тебе", imgAltEn: "A passer-by on Rossio square turns towards you",
       icon: "🧭",
       title: "Na rua · спросить дорогу",
       titleEn: "Na rua · asking the way",
@@ -11814,6 +11818,8 @@
     },
     {
       id: "conhecer",
+      img: "dlg-conhecer",
+      imgAlt: "День рождения: Мигел протягивает руку", imgAltEn: "A birthday party: Miguel holds out his hand",
       icon: "👋",
       title: "Conhecer alguém · знакомство",
       titleEn: "Conhecer alguém · meeting someone",
@@ -11899,6 +11905,8 @@
     },
     {
       id: "farmacia",
+      img: "dlg-farmacia",
+      imgAlt: "Аптека: фармацевт за стойкой", imgAltEn: "A pharmacy: the pharmacist behind the counter",
       icon: "💊",
       title: "Farmácia · аптека",
       titleEn: "Farmácia · the pharmacy",
@@ -11999,6 +12007,8 @@
     },
     {
       id: "restaurante",
+      img: "dlg-restaurante",
+      imgAlt: "Ресторан: официант ведёт к столику на двоих", imgAltEn: "A restaurant: the waiter leads you to a table for two",
       icon: "🍽️",
       title: "Restaurante · обед",
       titleEn: "Restaurante · lunch",
@@ -12099,6 +12109,8 @@
     },
     {
       id: "talho",
+      img: "dlg-talho",
+      imgAlt: "Мясной прилавок в субботнем супермаркете, очередь с номерками", imgAltEn: "The butcher's counter in a supermarket on Saturday, a queue with tickets",
       icon: "🥩",
       title: "Talho · прилавок с номерками",
       titleEn: "Talho · the ticket counter",
@@ -12409,6 +12421,12 @@
     renderDgStage();
   }
 
+  // Картинка сцены/эпизода: alt RU в атрибуте, EN в data-en-alt (подмену делает relabelImages).
+  function sceneImgHtml(o){
+    if(!o.img) return "";
+    return '<figure class="scene-img"><img src="assets/img/'+o.img+'.webp" srcset="assets/img/'+o.img+'-640.webp 640w, assets/img/'+o.img+'.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="716" alt="'+escapeHtml(L(o.imgAlt, o.imgAltEn))+'" data-en-alt="'+escapeHtml(o.imgAltEn)+'" data-ru-alt="'+escapeHtml(o.imgAlt)+'"></figure>';
+  }
+
   function renderDgScenes(){
     var box = document.getElementById("dgScenes");
     if(!box) return;
@@ -12421,6 +12439,7 @@
         '<div class="dg-scene-head"><span class="dg-scene-icon">'+sc.icon+'</span>' +
           '<span class="dg-scene-title">'+escapeHtml(L(sc.title, sc.titleEn))+'</span>' +
           '<span class="dg-step">'+n+L(' реплик', ' lines')+'</span></div>' +
+        sceneImgHtml(sc) +
         '<div class="dg-scene-sub">'+escapeHtml(L(sc.sub, sc.subEn))+'</div>' +
         '<div class="dg-modes">' +
           // Без pt-голоса и без файлов слушать нечего, поэтому кнопки нет совсем.
@@ -14347,6 +14366,7 @@
       // Первая ступень лестницы. Только ser / estar: há и ter — 0.12, preto и
       // minha — после 0.8. Крючок для эпизода 3: кот у открытого окна.
       id: "casa", n: 1, level: "A0", gate: "estar", icon: "🏠",
+      img: "l1-casa", imgAlt: "Спальня Аны: кот на подоконнике открытого окна, Ана с телефоном", imgAltEn: "Ana's bedroom: the cat on the sill of an open window, Ana on the phone",
       title: "A Ana e o gato", titleRu: "Ана и кот", titleEn: "Ana and the cat",
       sub: "Ана дома, кот у окна. Только ser и estar.",
       subEn: "Ana at home, the cat at the window. Only ser and estar.",
@@ -14806,6 +14826,7 @@
     // 2. Текст
     if(ltRun.stage !== "predict"){
       h += '<div class="lt-section">'+L("2 · Текст","2 · Text")+' · '+escapeHtml(L(ep.titleRu, ep.titleEn))+'</div>';
+      h += sceneImgHtml(ep);
       if(ltRun.stage === "read"){
         h += ltTextBlock(ep) +
           '<button type="button" class="btn btn-check lt-peek" data-lt="ask">'+L("Прочитал — к вопросам →","Done reading — to the questions →")+'</button>';

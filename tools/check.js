@@ -941,7 +941,7 @@ function checkImages() {
     const tag = m[0];
     const attr = (a) => (tag.match(new RegExp('\\s' + a + '="([^"]*)"')) || [])[1];
     const refs = [attr('src'), ...(attr('srcset') || '').split(',').map((x) => x.trim().split(/\s+/)[0])]
-      .filter((u) => u && u.startsWith('assets/img/'));
+      .filter((u) => u && u.startsWith('assets/img/') && !u.includes("'+")); // шаблон в JS (sceneImgHtml) проверяется по полям img ниже
     if (!refs.length) continue;
     n++;
     const what = 'img ' + refs[0];
@@ -954,6 +954,23 @@ function checkImages() {
     if (!/^\d+$/.test(attr('width') || '') || !/^\d+$/.test(attr('height') || '')) { bad(what + ': нет width/height'); problems++; }
     if (attr('loading') !== 'lazy' || attr('decoding') !== 'async') { bad(what + ': нужны loading="lazy" decoding="async"'); problems++; }
   }
+  // Поля img в DIALOGS и LEITURAS (картинки рисуются из JS): файл, оба размера, alt RU и EN.
+  const root = path.resolve(__dirname, '..');
+  for (const m of html.matchAll(/^\s+img: "([a-z0-9-]+)",\s*imgAlt: "([^"]*)",\s*imgAltEn: "((?:[^"\\]|\\.)*)"/gm)) {
+    n++;
+    const what = 'поле img ' + m[1];
+    for (const u of [m[1] + '.webp', m[1] + '-640.webp']) {
+      used.add(u);
+      if (!fs.existsSync(path.join(dir, u))) { bad(what + ': нет файла assets/img/' + u); problems++; }
+    }
+    if (!m[2].trim()) { bad(what + ': пустой imgAlt'); problems++; }
+    if (!m[3].trim()) { bad(what + ': пустой imgAltEn'); problems++; }
+    if (/[А-Яа-яЁё]/.test(m[3])) { bad(what + ': кириллица в imgAltEn'); problems++; }
+  }
+  // img без imgAlt/imgAltEn (поле начато, но не доделано)
+  const imgFields = (html.match(/^\s+img: "[a-z0-9-]+",/gm) || []).length;
+  const imgFull = (html.match(/^\s+img: "[a-z0-9-]+",\s*imgAlt: "/gm) || []).length;
+  if (imgFields !== imgFull) { bad('у ' + (imgFields - imgFull) + ' полей img нет imgAlt/imgAltEn'); problems++; }
   for (const f of files) {
     if (!used.has(f)) { bad('файл assets/img/' + f + ' нигде не используется'); problems++; }
   }
