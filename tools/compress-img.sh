@@ -1,8 +1,8 @@
 #!/bin/sh
-# Сжатие иллюстраций: design/illustrations/pilot/<id>.jpg -> assets/img/<id>.webp и <id>-640.webp
-# Запуск из корня репозитория: sh tools/compress-img.sh [id ...]   (без аргументов — все jpg в pilot/)
+# Сжатие иллюстраций: design/illustrations/out/<id>.jpg -> assets/img/<id>.webp и <id>-640.webp
+# Запуск из корня репозитория: sh tools/compress-img.sh [id ...]   (без аргументов — все jpg в out/)
 # Нужен ffmpeg. Ширина 960 (карта bairro — 1080, но не больше исходника), качество 70.
-SRC=design/illustrations/pilot
+SRC=design/illustrations/out
 OUT=assets/img
 mkdir -p "$OUT"
 ids="$@"

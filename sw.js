@@ -23,7 +23,7 @@ const AUDIO_CACHE = 'portuguese-audio-v1';
 //  - Иллюстрации (assets/img/*.webp) — так же: не в precache, cache-first при
 //    первом просмотре, отдельный кэш, который activate не стирает. Заменил
 //    картинку под тем же именем — бампни IMG_CACHE (или дай новое имя).
-const IMG_CACHE = 'portuguese-img-v1';
+const IMG_CACHE = 'portuguese-img-v2';
 
 const HTML_URLS = ['./', './index.html'];
 
