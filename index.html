@@ -748,6 +748,20 @@
   .part-sum{list-style:none; margin:6px 0 10px; padding:0; font-family:var(--font-ru); font-size:0.92rem;}
   .part-sum li{padding:3px 0;}
   .part-sum b{font-size:1.05rem;}
+  /* Z8: «Переделай фразу» — после заданий темы, отдельно от их счёта. */
+  .shift-block{margin-top:26px; padding-top:16px; border-top:1.5px dashed #D2DBD7;}
+  body.dark .shift-block{border-top-color:#2F3A36;}
+  .shift-title{font-family:var(--font-ru); font-size:1.02rem; font-weight:800; margin:0 0 4px;}
+  .shift-intro{font-family:var(--font-ru); font-size:0.84rem; line-height:1.45; color:var(--muted); margin:0 0 6px;}
+  .shift-score{font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--muted); margin:0 0 10px; min-height:0;}
+  .shift-score:empty{display:none;}
+  .shift-card{margin:0 0 10px;}
+  .shift-src{font-family:var(--font-pt); font-size:1.02rem; margin:0; overflow-wrap:anywhere;}
+  .shift-num{font-family:var(--font-ru); font-size:0.8rem; font-weight:800; color:var(--muted); margin-right:6px;}
+  .shift-cue{display:inline-block; font-family:var(--font-ru); font-size:0.82rem; font-weight:800; margin:8px 0 2px;
+    padding:3px 10px; border-radius:999px; background:var(--base-tint); color:var(--ink-fixed);}
+  .shift-tr{font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); margin:2px 0 9px;}
+  .shift-done{margin:0; font-weight:600; overflow-wrap:anywhere;}
 
   .quiz-actions{display:flex; align-items:center; gap:9px; margin-top:14px; flex-wrap:wrap;}
   .btn{
@@ -3516,6 +3530,19 @@
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
+    <div class="shift-block" data-shift="ser">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="A Ana é russa." data-cue="→ я (говорит Ана)" data-cue-en="→ I (Ana speaking)" data-answer="Sou russa.|Eu sou russa." data-tr="Я русская." data-tr-en="I’m Russian." data-conj="ser:presente:eu"></div>
+      <div class="qshift" data-src="O João é português." data-cue="→ мы (Жуан и его брат)" data-cue-en="→ we (João and his brother)" data-answer="Somos portugueses.|Nós somos portugueses." data-tr="Мы португальцы." data-tr-en="We’re Portuguese." data-conj="ser:presente:nós"></div>
+      <div class="qshift" data-src="Sou engenheiro." data-cue="→ ты (вопрос)" data-cue-en="→ you, tu (a question)" data-answer="És engenheiro?|Tu és engenheiro?" data-tr="Ты инженер?" data-tr-en="Are you an engineer?" data-conj="ser:presente:tu"></div>
+      <div class="qshift" data-src="Sou de Lisboa." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="Não sou de Lisboa.|Eu não sou de Lisboa." data-tr="Я не из Лиссабона." data-tr-en="I’m not from Lisbon." data-conj="ser:presente:eu"></div>
+      <div class="qshift" data-src="A mãe é professora." data-cue="→ папа (o pai)" data-cue-en="→ dad (o pai)" data-answer="O pai é professor." data-tr="Папа — преподаватель." data-tr-en="Dad is a teacher." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="O computador é do João." data-cue="→ мн. ч.: компьютеры" data-cue-en="→ plural: computers" data-answer="Os computadores são do João." data-tr="Компьютеры — Жуана." data-tr-en="The computers are João’s." data-conj="ser:presente:eles"></div>
+      <div class="qshift" data-src="Os livros na mesa são da Ana." data-cue="→ ед. ч.: одна книга" data-cue-en="→ singular: one book" data-answer="O livro na mesa é da Ana." data-tr="Книга на столе — Аны." data-tr-en="The book on the table is Ana’s." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="É estudante na universidade." data-cue="→ они" data-cue-en="→ they" data-answer="São estudantes na universidade.|Eles são estudantes na universidade.|Elas são estudantes na universidade." data-tr="Они студенты в университете." data-tr-en="They’re students at the university." data-conj="ser:presente:eles"></div>
+    </div>
     <button type="button" class="next-card" data-open="estar">
       <span class="next-marker"></span>
       <span class="next-text">
@@ -3698,6 +3725,19 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="estar">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="Estou cansada." data-cue="→ мы (Ана и Жуан)" data-cue-en="→ we (Ana and João)" data-answer="Estamos cansados.|Nós estamos cansados." data-tr="Мы устали." data-tr-en="We’re tired." data-conj="estar:presente:nós"></div>
+      <div class="qshift" data-src="O João não está em casa." data-cue="→ утверждение" data-cue-en="→ affirmative" data-answer="O João está em casa." data-tr="Жуан дома." data-tr-en="João is at home." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Estou no restaurante, perto da praia." data-cue="→ они" data-cue-en="→ they" data-answer="Estão no restaurante, perto da praia.|Eles estão no restaurante, perto da praia." data-tr="Они в ресторане, рядом с пляжем." data-tr-en="They’re at the restaurant, near the beach." data-conj="estar:presente:eles"></div>
+      <div class="qshift" data-src="A loja da praça está fechada." data-cue="→ мн. ч.: магазины" data-cue-en="→ plural: shops" data-answer="As lojas da praça estão fechadas." data-tr="Магазины на площади закрыты." data-tr-en="The shops on the square are closed." data-conj="estar:presente:eles"></div>
+      <div class="qshift" data-src="Estás doente?" data-cue="→ про Ану" data-cue-en="→ about Ana" data-answer="A Ana está doente?|Está doente?" data-tr="Ана больна?" data-tr-en="Is Ana ill?" data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="O quarto é pequeno." data-cue="→ мн. ч.: комнаты" data-cue-en="→ plural: rooms" data-answer="Os quartos são pequenos." data-tr="Комнаты маленькие." data-tr-en="The rooms are small." data-conj="ser:presente:eles"></div>
+      <div class="qshift" data-src="Os livros estão na cama." data-cue="→ ед. ч.: одна книга" data-cue-en="→ singular: one book" data-answer="O livro está na cama." data-tr="Книга на кровати." data-tr-en="The book is on the bed." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="A biblioteca está aberta até tarde." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="A biblioteca não está aberta até tarde." data-tr="Библиотека не работает допоздна." data-tr-en="The library isn’t open late." data-conj="estar:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="rev08">
       <span class="next-marker"></span>
@@ -4037,6 +4077,19 @@
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
+    <div class="shift-block" data-shift="servsestar">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="A cidade está alegre hoje." data-cue="→ ser: город такой всегда (без hoje)" data-cue-en="→ ser: the city is always like that (no hoje)" data-answer="A cidade é alegre." data-tr="Город весёлый — такой он всегда." data-tr-en="The city is cheerful — it always is." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="O João está contente." data-cue="→ я" data-cue-en="→ I" data-answer="Estou contente.|Eu estou contente." data-tr="Я доволен." data-tr-en="I’m happy." data-conj="estar:presente:eu"></div>
+      <div class="qshift" data-src="O jantar não está pronto." data-cue="→ утверждение" data-cue-en="→ affirmative" data-answer="O jantar está pronto." data-tr="Ужин готов." data-tr-en="Dinner is ready." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="O concerto é na praça." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="O concerto não é na praça." data-tr="Концерт не на площади." data-tr-en="The concert isn’t on the square." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Está muito ocupado." data-cue="→ мы (Ана и Жуан)" data-cue-en="→ we (Ana and João)" data-answer="Estamos muito ocupados.|Nós estamos muito ocupados." data-tr="Мы очень заняты." data-tr-en="We’re very busy." data-conj="estar:presente:nós"></div>
+      <div class="qshift" data-src="A Ana está na cozinha." data-cue="→ Ана и Жуан" data-cue-en="→ Ana and João" data-answer="A Ana e o João estão na cozinha.|Estão na cozinha.|Eles estão na cozinha." data-tr="Ана и Жуан на кухне." data-tr-en="Ana and João are in the kitchen." data-conj="estar:presente:eles"></div>
+      <div class="qshift" data-src="Está doente hoje." data-cue="→ я" data-cue-en="→ I" data-answer="Estou doente hoje.|Hoje estou doente.|Eu estou doente hoje." data-tr="Я сегодня болею." data-tr-en="I’m ill today." data-conj="estar:presente:eu"></div>
+      <div class="qshift" data-src="A casa é grande." data-cue="→ мн. ч.: дома" data-cue-en="→ plural: houses" data-answer="As casas são grandes." data-tr="Дома большие." data-tr-en="The houses are big." data-conj="ser:presente:eles"></div>
+    </div>
     <button type="button" class="next-card" data-open="pronomes">
       <span class="next-marker"></span>
       <span class="next-text">
@@ -4255,6 +4308,19 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="pronomes">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="Estamos com o meu primo." data-cue="→ a gente" data-cue-en="→ a gente" data-answer="A gente está com o meu primo." data-tr="Мы с моим двоюродным братом." data-tr-en="We’re with my cousin." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="A gente está no café." data-cue="→ nós" data-cue-en="→ nós" data-answer="Estamos no café.|Nós estamos no café." data-tr="Мы в кафе." data-tr-en="We’re at the café." data-conj="estar:presente:nós"></div>
+      <div class="qshift" data-src="Vocês estão no café da universidade?" data-cue="→ ты (одному Жуану)" data-cue-en="→ you, tu (just João)" data-answer="Estás no café da universidade?|Tu estás no café da universidade?" data-tr="Ты в кафе университета?" data-tr-en="Are you at the university café?" data-conj="estar:presente:tu"></div>
+      <div class="qshift" data-src="Onde estás?" data-cue="→ вежливо, к сеньоре" data-cue-en="→ politely, to an older lady" data-answer="Onde está a senhora?" data-tr="Где вы? (к сеньоре)" data-tr-en="Where are you, madam?" data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Como está?" data-cue="→ ты (другу)" data-cue-en="→ you, tu (to a friend)" data-answer="Como estás?|Como estás tu?" data-tr="Как ты?" data-tr-en="How are you?" data-conj="estar:presente:tu"></div>
+      <div class="qshift" data-src="O senhor Paulo está em casa?" data-cue="→ вежливо, к нему самому" data-cue-en="→ politely, to him directly" data-answer="O senhor está em casa?" data-tr="Вы дома? (к сеньору)" data-tr-en="Are you at home, sir?" data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Está muito ocupado." data-cue="→ они" data-cue-en="→ they" data-answer="Estão muito ocupados.|Eles estão muito ocupados." data-tr="Они очень заняты." data-tr-en="They’re very busy." data-conj="estar:presente:eles"></div>
+      <div class="qshift" data-src="O jogo é hoje." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="O jogo não é hoje." data-tr="Матч не сегодня." data-tr-en="The game isn’t today." data-conj="ser:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="adjetivos">
       <span class="next-marker"></span>
@@ -4478,6 +4544,19 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="adjetivos">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="O carro do João é vermelho." data-cue="→ мн. ч.: машины" data-cue-en="→ plural: cars" data-answer="Os carros do João são vermelhos." data-tr="Машины Жуана красные." data-tr-en="João’s cars are red." data-conj="ser:presente:eles"></div>
+      <div class="qshift" data-src="As portas são brancas." data-cue="→ ед. ч.: одна дверь" data-cue-en="→ singular: one door" data-answer="A porta é branca." data-tr="Дверь белая." data-tr-en="The door is white." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="A mesa é castanha." data-cue="→ o carro (м. р.)" data-cue-en="→ o carro (masculine)" data-answer="O carro é castanho." data-tr="Машина коричневая." data-tr-en="The car is brown." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="As janelas são azuis." data-cue="→ ед. ч.: одно окно" data-cue-en="→ singular: one window" data-answer="A janela é azul." data-tr="Окно синее." data-tr-en="The window is blue." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="O colega novo é simpático?" data-cue="→ коллега-женщина (a colega)" data-cue-en="→ a woman colleague (a colega)" data-answer="A colega nova é simpática?" data-tr="Новая коллега приятная?" data-tr-en="Is the new colleague nice?" data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="É alemão." data-cue="→ она" data-cue-en="→ she" data-answer="É alemã.|Ela é alemã." data-tr="Она немка." data-tr-en="She’s German." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Ela é portuguesa." data-cue="→ они (женщины)" data-cue-en="→ they (women)" data-answer="Elas são portuguesas.|São portuguesas." data-tr="Они португалки." data-tr-en="They’re Portuguese." data-conj="ser:presente:eles"></div>
+      <div class="qshift" data-src="Hoje está alegre!" data-cue="→ отрицание" data-cue-en="→ negative" data-answer="Hoje não está alegre." data-tr="Сегодня он невесёлый." data-tr-en="He isn’t cheerful today." data-conj="estar:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="ter">
       <span class="next-marker"></span>
@@ -4710,6 +4789,19 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="ter">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="Tenho muita fome!" data-cue="→ мы" data-cue-en="→ we" data-answer="Temos muita fome.|Nós temos muita fome." data-tr="Мы очень голодные." data-tr-en="We’re very hungry." data-conj="ter:presente:nós"></div>
+      <div class="qshift" data-src="O gato tem muita fome." data-cue="→ мн. ч.: коты" data-cue-en="→ plural: cats" data-answer="Os gatos têm muita fome." data-tr="Коты очень голодные." data-tr-en="The cats are very hungry." data-conj="ter:presente:eles"></div>
+      <div class="qshift" data-src="Tens pressa?" data-cue="→ про Жуана" data-cue-en="→ about João" data-answer="O João tem pressa?|Tem pressa?" data-tr="Жуан спешит?" data-tr-en="Is João in a hurry?" data-conj="ter:presente:ele"></div>
+      <div class="qshift" data-src="Não tenho dinheiro." data-cue="→ утверждение" data-cue-en="→ affirmative" data-answer="Tenho dinheiro.|Eu tenho dinheiro." data-tr="У меня есть деньги." data-tr-en="I have money." data-conj="ter:presente:eu"></div>
+      <div class="qshift" data-src="Há uma pastelaria aqui perto." data-cue="→ мн. ч.: кондитерские" data-cue-en="→ plural: pastry shops" data-answer="Há pastelarias aqui perto." data-tr="Рядом есть кондитерские." data-tr-en="There are pastry shops nearby." data-conj="haver:presente:ele"></div>
+      <div class="qshift" data-src="Tens razão." data-cue="→ вежливо, к сеньоре" data-cue-en="→ politely, to an older lady" data-answer="A senhora tem razão." data-tr="Вы правы. (к сеньоре)" data-tr-en="You’re right, madam." data-conj="ter:presente:ele"></div>
+      <div class="qshift" data-src="Não está frio." data-cue="→ о себе: мне (не) холодно" data-cue-en="→ about yourself: I’m (not) cold" data-answer="Não tenho frio.|Eu não tenho frio." data-tr="Мне не холодно." data-tr-en="I’m not cold." data-conj="ter:presente:eu"></div>
+      <div class="qshift" data-src="O trabalho é perto de casa." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="O trabalho não é perto de casa." data-tr="Работа не рядом с домом." data-tr-en="Work isn’t near home." data-conj="ser:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="rev12">
       <span class="next-marker"></span>
@@ -5053,6 +5145,18 @@
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
+    <div class="shift-block" data-shift="negacao">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="O supermercado está fechado." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="O supermercado não está fechado." data-tr="Супермаркет не закрыт." data-tr-en="The supermarket isn’t closed." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Está sempre aberta." data-cue="→ nunca" data-cue-en="→ nunca" data-answer="Nunca está aberta." data-tr="Она никогда не открыта." data-tr-en="It’s never open." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="A Ana nunca tem tempo." data-cue="→ я" data-cue-en="→ I" data-answer="Nunca tenho tempo.|Eu nunca tenho tempo." data-tr="У меня никогда нет времени." data-tr-en="I never have time." data-conj="ter:presente:eu"></div>
+      <div class="qshift" data-src="Há alguém na pastelaria?" data-cue="→ отрицание: никого" data-cue-en="→ negative: nobody" data-answer="Não há ninguém na pastelaria." data-tr="В кондитерской никого нет." data-tr-en="There’s nobody in the pastry shop." data-conj="haver:presente:ele"></div>
+      <div class="qshift" data-src="O Paulo também está na pastelaria." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="O Paulo também não está na pastelaria." data-tr="Паулу тоже нет в кондитерской." data-tr-en="Paulo isn’t in the pastry shop either." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Tenho, sim!" data-cue="→ отрицание" data-cue-en="→ negative" data-answer="Não tenho, não.|Não tenho." data-tr="Нет, не голодна." data-tr-en="No, I’m not hungry." data-conj="ter:presente:eu"></div>
+      <div class="qshift" data-src="Hoje a Ana não tem sorte." data-cue="→ мы" data-cue-en="→ we" data-answer="Hoje não temos sorte.|Hoje nós não temos sorte.|Nós hoje não temos sorte." data-tr="Сегодня нам не везёт." data-tr-en="We’re out of luck today." data-conj="ter:presente:nós"></div>
+    </div>
     <button type="button" class="next-card" data-open="preposicoes">
       <span class="next-marker"></span>
       <span class="next-text">
@@ -5275,6 +5379,19 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="preposicoes">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="O gato está na cama." data-cue="→ o quarto (м. р.)" data-cue-en="→ o quarto (masculine)" data-answer="O gato está no quarto." data-tr="Кот в комнате." data-tr-en="The cat is in the bedroom." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="O museu é ao lado da ponte." data-cue="→ o rio (м. р.)" data-cue-en="→ o rio (masculine)" data-answer="O museu é ao lado do rio." data-tr="Музей рядом с рекой." data-tr-en="The museum is next to the river." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="A estação do metro é perto de casa." data-cue="→ a praia" data-cue-en="→ a praia" data-answer="A estação do metro é perto da praia." data-tr="Станция метро рядом с пляжем." data-tr-en="The metro station is near the beach." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="O livro do João está sobre a mesa." data-cue="→ Ана" data-cue-en="→ Ana" data-answer="O livro da Ana está sobre a mesa." data-tr="Книга Аны на столе." data-tr-en="Ana’s book is on the table." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="O jantar é num restaurante perto da praça." data-cue="→ a pastelaria (ж. р.)" data-cue-en="→ a pastelaria (feminine)" data-answer="O jantar é numa pastelaria perto da praça." data-tr="Ужин — в кондитерской у площади." data-tr-en="Dinner is at a pastry shop near the square." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Hoje a Ana está em casa." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="Hoje a Ana não está em casa." data-tr="Сегодня Аны нет дома." data-tr-en="Ana isn’t at home today." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Há, sim, ao lado do café." data-cue="→ a igreja (ж. р.)" data-cue-en="→ a igreja (feminine)" data-answer="Há, sim, ao lado da igreja." data-tr="Есть, рядом с церковью." data-tr-en="Yes, there is, next to the church." data-conj="haver:presente:ele"></div>
+      <div class="qshift" data-src="A casa da Ana é perto do rio." data-cue="→ os avós" data-cue-en="→ os avós" data-answer="A casa dos avós é perto do rio." data-tr="Дом бабушки с дедушкой рядом с рекой." data-tr-en="The grandparents’ house is near the river." data-conj="ser:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="demonstrativos">
       <span class="next-marker"></span>
@@ -5502,6 +5619,18 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="demonstrativos">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="Este chapéu é bonito." data-cue="→ aquele (далеко)" data-cue-en="→ aquele (far away)" data-answer="Aquele chapéu é bonito." data-tr="Та шляпа красивая." data-tr-en="That hat over there is nice." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Esta casa é nova." data-cue="→ aquela (далеко)" data-cue-en="→ aquela (far away)" data-answer="Aquela casa é nova." data-tr="Тот дом новый." data-tr-en="That house over there is new." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Aquele chapéu ali é do Paulo." data-cue="→ мн. ч.: шляпы" data-cue-en="→ plural: hats" data-answer="Aqueles chapéus ali são do Paulo." data-tr="Те шляпы — Паулу." data-tr-en="Those hats over there are Paulo’s." data-conj="ser:presente:eles"></div>
+      <div class="qshift" data-src="Este casaco é do João." data-cue="→ a mochila (ж. р.)" data-cue-en="→ a mochila (feminine)" data-answer="Esta mochila é do João." data-tr="Этот рюкзак — Жуана." data-tr-en="This backpack is João’s." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Nesta casa está tudo bem." data-cue="→ aquela" data-cue-en="→ aquela" data-answer="Naquela casa está tudo bem." data-tr="В том доме всё хорошо." data-tr-en="In that house everything is fine." data-conj="estar:presente:ele"></div>
+      <div class="qshift" data-src="Isto é uma carteira." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="Isto não é uma carteira." data-tr="Это не кошелёк." data-tr-en="This isn’t a wallet." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Dentro da mochila há um livro." data-cue="→ o saco (м. р.)" data-cue-en="→ o saco (masculine)" data-answer="Dentro do saco há um livro." data-tr="В сумке лежит книга." data-tr-en="There’s a book in the bag." data-conj="haver:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="numeros">
       <span class="next-marker"></span>
@@ -5756,6 +5885,18 @@
       <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
+    </div>
+    <div class="shift-block" data-shift="numeros">
+      <div class="shift-title" data-en="Change the sentence">Переделай фразу</div>
+      <p class="shift-intro" data-en="Not part of the score. A familiar sentence changes in one place — write the new one. “I don’t remember” opens the words.">Не входит в счёт заданий. Знакомая фраза меняется в одном месте — напиши новую. «Не помню» откроет слова.</p>
+      <p class="shift-score" aria-live="polite"></p>
+      <div class="qshift" data-src="São oito horas da manhã." data-cue="→ 13:00" data-cue-en="→ 1 p.m." data-answer="É uma hora da tarde.|É uma da tarde." data-tr="Час дня." data-tr-en="It’s one in the afternoon." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="O João tem vinte e dois anos." data-cue="→ я" data-cue-en="→ I" data-answer="Tenho vinte e dois anos.|Eu tenho vinte e dois anos." data-tr="Мне двадцать два года." data-tr-en="I’m twenty-two." data-conj="ter:presente:eu"></div>
+      <div class="qshift" data-src="Temos vinte minutos." data-cue="→ они" data-cue-en="→ they" data-answer="Têm vinte minutos.|Eles têm vinte minutos." data-tr="У них двадцать минут." data-tr-en="They have twenty minutes." data-conj="ter:presente:eles"></div>
+      <div class="qshift" data-src="Que idade tem o teu irmão?" data-cue="→ ты (про тебя)" data-cue-en="→ you, tu (asking you)" data-answer="Que idade tens?|Que idade tens tu?" data-tr="Сколько тебе лет?" data-tr-en="How old are you?" data-conj="ter:presente:tu"></div>
+      <div class="qshift" data-src="O autocarro é às nove e um quarto." data-cue="→ 9:30" data-cue-en="→ 9:30" data-answer="O autocarro é às nove e meia." data-tr="Автобус в полдесятого." data-tr-en="The bus is at half past nine." data-conj="ser:presente:ele"></div>
+      <div class="qshift" data-src="Tenho dois euros." data-cue="→ про Ану" data-cue-en="→ about Ana" data-answer="A Ana tem dois euros." data-tr="У Аны два евро." data-tr-en="Ana has two euros." data-conj="ter:presente:ele"></div>
+      <div class="qshift" data-src="A aula é às dez." data-cue="→ отрицание" data-cue-en="→ negative" data-answer="A aula não é às dez." data-tr="Урок не в десять." data-tr-en="The class isn’t at ten." data-conj="ser:presente:ele"></div>
     </div>
     <button type="button" class="next-card" data-open="rev16">
       <span class="next-marker"></span>
@@ -9526,6 +9667,7 @@
     document.querySelectorAll(".qbuild-empty").forEach(function(e){
       e.textContent = L("Нажимай на слова ниже", "Tap the words below");
     });
+    relabelShift();
   }
 
   /* ================= CONJUGADOR ================= */
@@ -11019,6 +11161,10 @@
     });
     if(ptVoice) screen.querySelectorAll(".fr-pt").forEach(function(p){
       addSpeakButton(p, lineText(p));
+    });
+    // Z8: исходная фраза и готовый ответ — 🔊, когда голос pt пришёл позже.
+    if(ptVoice) screen.querySelectorAll(".shift-say").forEach(function(h){
+      addSpeakButton(h, h.dataset.sayText);
     });
   }
 
@@ -13485,9 +13631,221 @@
     if(a === "next"){ partAdvance(st); return; }
   }
 
+  /* ================= ПЕРЕДЕЛАЙ ФРАЗУ (Z8) =================
+     Перенос, а не заученная фраза: знакомое предложение темы меняется по
+     одному признаку (лицо, число, род, ser→estar, отрицание, este→aquele).
+     Разметка — .shift-block в конце pane-quiz, в нём .qshift с data-src,
+     data-cue(-en), data-answer (варианты через |), data-tr(-en), data-conj
+     (последний — для проверки 17 в check.js). Блок не входит в счёт N/N и в
+     ступени: checkQuiz и revealQuiz его обходят. Ход — движок Z1: мягкая
+     сверка partNorm/partFlat, «Не помню» → банк слов первого варианта + 2
+     лишних из Palavras (partExtras, initBuild/buildOk/revealBuild), там же
+     «Показать ответ». Прогресс — ptShiftV1 {тема: {done, typed, shown, n,
+     items: {номер: лучший способ}}}; на строке темы его не видно. */
+  var SHIFT_KEY = "ptShiftV1";
+  var SHIFT = new WeakMap();
+  var SHIFT_RANK = { shown:1, bank:2, accent:3, typed:4 };
+  function loadShift(){
+    try{ return JSON.parse(localStorage.getItem(SHIFT_KEY) || "{}") || {}; }catch(e){ return {}; }
+  }
+  function saveShift(p){
+    try{ localStorage.setItem(SHIFT_KEY, JSON.stringify(p)); }catch(e){}
+  }
+  function inShift(el){ return !!(el.closest && el.closest(".shift-block")); }
+  function shiftVariants(q){
+    return (q.dataset.answer || "").split("|").map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  function shiftBtn(label, act, cls){
+    var b = partEl("button", "part-btn" + (cls ? " " + cls : ""), label);
+    b.type = "button";
+    b.dataset.shiftAct = act;
+    return b;
+  }
+  function shiftSay(host, text){
+    host.classList.add("shift-say");
+    host.dataset.sayText = text;
+    if(ptVoice) addSpeakButton(host, text);
+  }
+
+  function initShift(block){
+    var qs = block.querySelectorAll(".qshift");
+    qs.forEach(function(q, k){
+      if(!SHIFT.has(q)) SHIFT.set(q, { k: k, mode: "write", how: null, note: "", words: null, val: "" });
+      shiftRender(q);
+    });
+    shiftScore(block);
+  }
+
+  function shiftRender(q){
+    var st = SHIFT.get(q);
+    if(!st) return;
+    var inp0 = q.querySelector(".shift-input");
+    if(inp0) st.val = inp0.value;
+    // Банк посреди сборки переживает перерисовку (смена языка): узел тот же.
+    var oldBox = st.mode === "bank" ? q.querySelector(".qbuild") : null;
+    var vars = shiftVariants(q), main = vars[0] || "";
+    q.innerHTML = "";
+    var card = partEl("div", "part-card shift-card");
+    var src = partEl("p", "shift-src");
+    src.appendChild(partEl("span", "shift-num", (st.k + 1) + "."));
+    var pt = partEl("span", "pt shift-pt", q.dataset.src);
+    src.appendChild(pt);
+    card.appendChild(src);
+    wrapTapWords(pt);
+    shiftSay(src, q.dataset.src);
+    card.appendChild(partEl("p", "shift-cue", L(q.dataset.cue, q.dataset.cueEn)));
+    card.appendChild(partEl("p", "shift-tr", "«" + L(q.dataset.tr, q.dataset.trEn) + "»"));
+
+    if(st.mode === "write"){
+      var inp = partEl("input", "part-input shift-input");
+      inp.type = "text"; inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocorrect","off");
+      inp.setAttribute("autocomplete","off"); inp.setAttribute("spellcheck","false");
+      inp.placeholder = L("Напиши новую фразу","Write the new sentence");
+      inp.setAttribute("aria-label", L("Новая фраза","New sentence"));
+      inp.value = st.val || "";
+      card.appendChild(inp);
+      card.appendChild(partEl("p", "part-msg"));
+      var a1 = partEl("div", "part-acts");
+      a1.appendChild(shiftBtn(L("Проверить","Check"), "check", "go"));
+      a1.appendChild(shiftBtn(L("Не помню","I don't remember"), "forgot", "quiet"));
+      card.appendChild(a1);
+    } else if(st.mode === "bank"){
+      var lw = partWords(main);
+      if(!st.words) st.words = lw.concat(partExtras(q.closest(".topic-screen"), lw));
+      var box = oldBox || partEl("div", "qbuild");
+      box.dataset.answer = lw.join(" ");
+      box.dataset.words = st.words.join("|");
+      card.appendChild(box);
+      card.appendChild(partEl("p", "part-msg", st.words.length > lw.length
+        ? L("В банке два лишних слова.","Two of the words in the bank are extra.") : ""));
+      var a2 = partEl("div", "part-acts");
+      a2.appendChild(shiftBtn(L("Проверить","Check"), "check", "go"));
+      a2.appendChild(shiftBtn(L("Показать ответ","Show the answer"), "reveal", "quiet"));
+      card.appendChild(a2);
+      q.appendChild(card);
+      if(!oldBox) initBuild(box);
+      return;
+    } else {
+      var TAGS = { typed: ["✍ сам","✍ on my own"], accent: ["✍ знаки","✍ check the marks"],
+                   bank: ["🧩 из слов","🧩 from the words"], shown: ["👁 показано","👁 shown"] };
+      var done = partEl("div", "part-line part-me shift-done");
+      var ans = partEl("span", "shift-ans", main);
+      done.appendChild(ans);
+      done.appendChild(partEl("span", "part-tag", L(TAGS[st.how][0], TAGS[st.how][1])));
+      if(st.note) done.appendChild(partEl("span", "part-note", L("Слова верные, но знаки: ", "Right words, but check the marks: ") + st.note));
+      if(vars.length > 1) done.appendChild(partEl("span", "part-note", L("Можно и так: ","Also right: ") + vars.slice(1).join(" · ")));
+      card.appendChild(done);
+      shiftSay(ans, main);
+      var a3 = partEl("div", "part-acts");
+      a3.appendChild(shiftBtn(L("Ещё раз","Again"), "again", "quiet"));
+      card.appendChild(a3);
+    }
+    q.appendChild(card);
+  }
+
+  function shiftMsg(q, text){
+    var m = q.querySelector(".part-msg");
+    if(m) m.textContent = text;
+  }
+
+  // Строка над заданиями: что уже сделано за всё время (лучший способ по каждому).
+  function shiftScore(block){
+    var el = block.querySelector(".shift-score");
+    if(!el) return;
+    var r = loadShift()[block.dataset.shift];
+    var n = block.querySelectorAll(".qshift").length;
+    if(!r || !r.done){ el.textContent = ""; return; }
+    el.textContent = L("Сделано: " + r.done + " из " + n + " · сам — " + r.typed + (r.shown ? " · показано — " + r.shown : ""),
+                       "Done: " + r.done + " of " + n + " · on my own — " + r.typed + (r.shown ? " · shown — " + r.shown : ""));
+  }
+
+  function shiftFinish(q, how, note){
+    var st = SHIFT.get(q);
+    st.mode = "done"; st.how = how; st.note = note || "";
+    var block = q.closest(".shift-block"), t = block.dataset.shift;
+    var p = loadShift(), r = p[t] || {};
+    var items = r.items || {};
+    if(!items[st.k] || SHIFT_RANK[how] > SHIFT_RANK[items[st.k]]) items[st.k] = how;
+    var vals = Object.keys(items).map(function(k){ return items[k]; });
+    p[t] = { done: vals.length,
+             typed: vals.filter(function(v){ return v === "typed" || v === "accent"; }).length,
+             shown: vals.filter(function(v){ return v === "shown"; }).length,
+             n: block.querySelectorAll(".qshift").length, ts: Date.now(), items: items };
+    saveShift(p);
+    shiftRender(q);
+    shiftScore(block);
+    speak(shiftVariants(q)[0] || "");
+  }
+
+  function shiftCheck(q){
+    var st = SHIFT.get(q);
+    if(!st) return;
+    var vars = shiftVariants(q);
+    if(st.mode === "bank"){
+      var box = q.querySelector(".qbuild");
+      if(!box) return;
+      if(!buildValue(box)){ shiftMsg(q, L("Нажимай на слова ниже.","Tap the words below.")); return; }
+      if(buildOk(box)){ shiftFinish(q, "bank"); return; }
+      box.querySelector(".qbuild-line").classList.add("bad");
+      shiftMsg(q, L("Не то. Проверь порядок — и помни, что два слова лишние.",
+                    "Not quite. Check the order — and remember two words are extra."));
+      return;
+    }
+    var inp = q.querySelector(".shift-input");
+    if(!inp) return;
+    var v = inp.value;
+    if(!partNorm(v)){ shiftMsg(q, L("Напиши новую фразу или нажми «Не помню».","Write the new sentence, or press “I don't remember”.")); return; }
+    for(var i = 0; i < vars.length; i++) if(partNorm(v) === partNorm(vars[i])){ shiftFinish(q, "typed"); return; }
+    for(var j = 0; j < vars.length; j++){
+      if(partFlat(v) !== partFlat(vars[j])) continue;
+      var want = partWords(vars[j]), got = partNorm(v).split(" ");
+      if(want.length !== got.length) want = partNorm(vars[j]).split(" ");
+      var bad = want.filter(function(w, k){ return partNorm(w) !== got[k]; });
+      shiftFinish(q, "accent", bad.join(", "));
+      return;
+    }
+    inp.classList.add("bad");
+    var same = partNorm(v) === partNorm(q.dataset.src);
+    shiftMsg(q, same ? L("Это исходная фраза. Поменяй в ней то, что просит подсказка.","That's the original sentence. Change what the cue asks for.")
+                     : L("Пока не то. Меняется только то, что просит подсказка, — остальное как в исходной фразе. Попробуй ещё или нажми «Не помню».",
+                         "Not yet. Only what the cue asks for changes — the rest stays as in the original. Try again or press “I don't remember”."));
+  }
+
+  function handleShiftAction(btn){
+    var q = btn.closest(".qshift");
+    var st = q && SHIFT.get(q);
+    if(!st) return;
+    var a = btn.dataset.shiftAct;
+    if(a === "check"){ shiftCheck(q); return; }
+    if(a === "forgot"){ st.mode = "bank"; st.words = null; shiftRender(q); return; }
+    if(a === "reveal"){
+      var box = q.querySelector(".qbuild");
+      if(box) revealBuild(box);
+      shiftFinish(q, "shown");
+      return;
+    }
+    if(a === "again"){
+      st.mode = "write"; st.how = null; st.note = ""; st.words = null; st.val = "";
+      shiftRender(q);
+      var f = q.querySelector(".shift-input");
+      if(f){ try{ f.focus({preventScroll:true}); }catch(e){} }
+    }
+  }
+
+  // Смена языка: подсказки и смысл рисует код. Набранное в поле и собранное
+  // в банке shiftRender сохраняет.
+  function relabelShift(){
+    document.querySelectorAll(".shift-block").forEach(function(block){
+      block.querySelectorAll(".qshift").forEach(function(q){
+        if(SHIFT.get(q)) shiftRender(q);
+      });
+      shiftScore(block);
+    });
+  }
+
   function checkQuiz(pane){
-    var inputs = pane.querySelectorAll("input.blank, select.mc");
-    var builds = pane.querySelectorAll(".qbuild");
+    var inputs = Array.prototype.filter.call(pane.querySelectorAll("input.blank, select.mc"), function(x){ return !inShift(x); });
+    var builds = Array.prototype.filter.call(pane.querySelectorAll(".qbuild"), function(x){ return !inShift(x); });
     var result = pane.querySelector(".quiz-result");
 
     var anyFilled = false;
@@ -13552,11 +13910,12 @@
 
   function revealQuiz(pane){
     pane.querySelectorAll("input.blank, select.mc").forEach(function(inp){
+      if(inShift(inp)) return;
       inp.value = (inp.dataset.answer || "").split("|")[0];
       inp.classList.add("ok");
       inp.classList.remove("bad");
     });
-    pane.querySelectorAll(".qbuild").forEach(revealBuild);
+    pane.querySelectorAll(".qbuild").forEach(function(b){ if(!inShift(b)) revealBuild(b); });
     var r = pane.querySelector(".quiz-result");
     r.textContent = L("Ответы показаны", "Answers shown");
     r.style.color = "var(--muted)";
@@ -13833,6 +14192,8 @@
       el.querySelectorAll(".pane-rule .pt, .pane-rule .p-big, .pane-rule .sound-ex, .pane-rule .sound-when b, .pane-rule ul.examples li").forEach(function(n){ wrapTapWords(n, true); });
       el.querySelectorAll(".qbuild").forEach(initBuild);
       el.querySelectorAll(".dialogue").forEach(initPart);
+      // Z8: «Переделай фразу» в конце заданий — рисуется кодом, банк слов по «Не помню».
+      el.querySelectorAll(".shift-block").forEach(initShift);
       // Диалог всегда начинается с чтения (отзыв ученика 26.11): «Участвовать» —
       // вторичная кнопка под диалогом, сам режим не открывается.
       el.dataset.prepared = "1";
@@ -15030,6 +15391,9 @@
     var sub = e.target.closest(".subnav-btn");
     if(sub){ goPane(sub.closest(".topic-screen"), sub.dataset.pane); return; }
 
+    var shiftAct = e.target.closest("[data-shift-act]");
+    if(shiftAct){ handleShiftAction(shiftAct); return; }
+
     var check = e.target.closest(".btn-check");
     if(check){ checkQuiz(check.closest(".pane-quiz")); return; }
 
@@ -15069,6 +15433,11 @@
     if(e.key !== "Enter" || !e.target.classList || !e.target.classList.contains("part-input")) return;
     e.preventDefault();
     if(e.target.classList.contains("fila-input")){ handleFilaAction("check"); return; }
+    if(e.target.classList.contains("shift-input")){
+      var sc = e.target.closest(".qshift").querySelector('[data-shift-act="check"]');
+      if(sc) handleShiftAction(sc);
+      return;
+    }
     var b = e.target.closest(".part-card").querySelector('[data-part="check"]');
     if(b) handlePartAction(b);
   });
@@ -15112,7 +15481,15 @@
       localStorage.removeItem(LISTEN_KEY);
       localStorage.removeItem(REV_KEY);
       localStorage.removeItem(PHR_KEY);
+      localStorage.removeItem(SHIFT_KEY);
     }catch(e){}
+    document.querySelectorAll(".shift-block").forEach(function(block){
+      block.querySelectorAll(".qshift").forEach(function(q){
+        var st = SHIFT.get(q);
+        if(st){ st.mode = "write"; st.how = null; st.note = ""; st.words = null; st.val = ""; shiftRender(q); }
+      });
+      shiftScore(block);
+    });
     fila = null;
     document.querySelectorAll("input.blank, select.mc").forEach(function(i){
       i.value = ""; i.classList.remove("ok","bad");
@@ -16168,6 +16545,11 @@
       if(e.key === "Enter" && e.target.matches && e.target.matches("input.blank")){
         var pane = e.target.closest(".pane-quiz");
         if(pane){ e.preventDefault(); checkQuiz(pane); }
+        return;
+      }
+      if(e.key === "Escape" && e.target.classList && e.target.classList.contains("shift-input")){
+        var sb = e.target.closest(".qshift").querySelector('[data-shift-act="forgot"]');
+        if(sb){ e.preventDefault(); handleShiftAction(sb); }
         return;
       }
       if(e.key === "Escape" && e.target.classList && e.target.classList.contains("fila-input")){

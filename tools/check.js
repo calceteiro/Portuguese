@@ -978,6 +978,98 @@ function checkImages() {
 }
 
 
+/* ============ 17. Z8 «Переделай фразу» ============ */
+
+// Блок .shift-block в конце pane-quiz темы: знакомая фраза меняется по одному
+// признаку (лицо, число, род, ser→estar, отрицание, este→aquele…). Не входит
+// в счёт N/N и в ступени — поэтому внутри блока нет ни qitem, ни blank, ни mc,
+// ни статической qbuild (банк слов собирает код по «Не помню»). Здесь держится:
+//   · исходная фраза дословно (с точностью до регистра и пунктуации) стоит в
+//     тексте, реплике или сборке этой темы или более ранней;
+//   · слова ответов — только из тем до этой включительно (wordsSeenUpTo);
+//   · глагольная форма из data-conj="глагол:время:лицо" — та, что даёт
+//     движок спряжения, и она есть в каждом варианте ответа;
+//   · у задания есть подсказка и смысл по-русски и по-английски, в EN без
+//     кириллицы; ответ отличается от исходной фразы; 6–8 заданий на тему.
+const SHIFT_TOPICS = ['ser', 'estar', 'servsestar', 'pronomes', 'adjetivos', 'ter', 'negacao', 'preposicoes', 'demonstrativos', 'numeros'];
+const SHIFT_PERSONS = { eu: 0, tu: 1, ele: 2, ela: 2, 'nós': 3, nos: 3, eles: 4, elas: 4 };
+
+function checkShift() {
+  head('17. Z8 «Переделай фразу»');
+  const { conjugate } = loadEngine();
+  const order = topicOrder();
+  const norm = (s) => String(s).normalize('NFC').toLowerCase().replace(/[-–—]/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+  const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const words = (s) => [...String(s).matchAll(PT_WORD)].map((m) => m[0].toLowerCase());
+  const screenOf = (id) => {
+    const at = html.search(new RegExp('<div class="screen topic-screen"[^>]*data-topic="' + id + '"'));
+    if (at < 0) return '';
+    const next = html.indexOf('<div class="screen', at + 10);
+    return html.slice(at, next < 0 ? html.length : next);
+  };
+  // Где может стоять исходная фраза: тексты, реплики, сборки заданий.
+  const sources = (scr) => [
+    ...readableZones(scr),
+    ...[...scr.matchAll(/class="qbuild" data-answer="([^"]*)"/g)].map((m) => m[1]),
+  ].map(norm);
+  let problems = 0, total = 0;
+  const fail = (msg) => { problems++; bad(msg); };
+  const report = [];
+
+  for (const id of order) {
+    const scr = screenOf(id);
+    const at = scr.indexOf(`<div class="shift-block" data-shift="${id}">`);
+    if (at < 0) { if (SHIFT_TOPICS.includes(id)) fail(`${id}: нет блока «Переделай фразу»`); continue; }
+    const quizAt = scr.indexOf(`<div class="pane pane-quiz" data-topic="${id}">`);
+    const actsAt = scr.indexOf('<div class="quiz-actions">', quizAt);
+    const nextAt = scr.indexOf('class="next-card"', quizAt);
+    if (quizAt < 0 || !(actsAt < at && (nextAt < 0 || at < nextAt))) fail(`${id}: блок не стоит в pane-quiz между кнопками заданий и .next-card`);
+    const end = scr.indexOf('\n    </div>', at);
+    const block = scr.slice(at, end);
+    if (/class="qitem"|<input class="blank"|<select class="mc"|class="qbuild"/.test(block)) fail(`${id}: в блоке Z8 есть qitem/blank/mc/qbuild — он попадёт в счёт заданий`);
+    for (const m of block.matchAll(/class="(shift-title|shift-intro)"([^>]*)>/g)) if (!/data-en="[^"А-яЁё]+"/.test(m[2])) fail(`${id}: у .${m[1]} нет data-en или в нём кириллица`);
+
+    const upto = order.slice(0, order.indexOf(id) + 1);
+    const pool = upto.flatMap((t) => sources(screenOf(t)));
+    const look = makeLookup(wordsSeenUpTo(id, order), STRIP);
+    const items = [...block.matchAll(/<div class="qshift"([^>]*)><\/div>/g)].map((m) => {
+      const a = {};
+      for (const x of m[1].matchAll(/\s(data-[a-z-]+)="([^"]*)"/g)) a[x[1]] = decode(x[2]);
+      return a;
+    });
+    if (items.length < 6 || items.length > 8) fail(`${id}: заданий ${items.length}, нужно 6–8`);
+    const unknown = new Set();
+    items.forEach((a, k) => {
+      const where = `${id} · ${k + 1} «${a['data-src'] || ''}»`;
+      for (const f of ['data-src', 'data-cue', 'data-cue-en', 'data-answer', 'data-tr', 'data-tr-en', 'data-conj']) {
+        if (!(a[f] || '').trim()) fail(`${where}: нет ${f}`);
+      }
+      for (const f of ['data-cue-en', 'data-tr-en']) if (/[Ѐ-ӿ]/.test(a[f] || '')) fail(`${where}: в ${f} кириллица`);
+      const src = norm(a['data-src'] || '');
+      if (src && !pool.some((z) => (' ' + z + ' ').includes(' ' + src + ' '))) fail(`${where}: исходной фразы нет дословно в текстах, репликах и сборках тем до «${id}»`);
+      const vars = (a['data-answer'] || '').split('|').map((s) => s.trim()).filter(Boolean);
+      for (const v of vars) {
+        if (norm(v) === src) fail(`${where}: вариант ответа совпадает с исходной фразой`);
+        for (const w of words(v)) if (!look(w)) unknown.add(w);
+      }
+      for (const c of (a['data-conj'] || '').split(/\s+/).filter(Boolean)) {
+        const [verb, tense, person] = c.split(':');
+        const r = conjugate(verb, tense);
+        const pi = SHIFT_PERSONS[person];
+        if (!r || r.error || !r.forms || pi === undefined) { fail(`${where}: data-conj «${c}» — движок не знает такого глагола, времени или лица`); continue; }
+        const form = r.forms[pi];
+        for (const v of vars) if (!norm(v).split(' ').includes(norm(form))) fail(`${where}: в варианте «${v}» нет формы «${form}» (${c})`);
+      }
+    });
+    if (unknown.size) fail(`${id}: слова ответов вне тем до «${id}» — ${[...unknown].sort().join(', ')}`);
+    total += items.length;
+    report.push(`${id} ${items.length}`);
+  }
+  if (!problems) ok(`${report.length} тем, ${total} заданий: фразы из тем, словарь до темы, формы — от движка спряжения`);
+  console.log('       ' + report.join(' · '));
+}
+
 console.log('Проверка index.html');
 checkBalance();
 checkStructure();
@@ -995,6 +1087,7 @@ checkAudio();
 checkExamples();
 checkListenTranslations();
 checkImages();
+checkShift();
 
 console.log('');
 if (failed) {
