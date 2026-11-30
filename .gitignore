@@ -14,3 +14,7 @@ tools/audiolesson/out/
 .env
 **/.env
 /audio/
+
+# EN-перевод через Gemini: рабочие json (tools/en/README.md); образец — только ser.json
+tools/en/work/*
+!tools/en/work/ser.json

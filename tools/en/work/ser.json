@@ -1,0 +1,642 @@
+[
+ {
+  "key": "ser/div[4]",
+  "h": "7925193d",
+  "kind": "html",
+  "ru": "Первый глагол курса и первая таблица форм. <span class=\"se\">Ser</span> — это «быть» насовсем: кто ты, откуда, какой по природе.",
+  "ctx": "subtitle under the topic heading",
+  "en": ""
+ },
+ {
+  "key": "ser/p[1]",
+  "h": "6d9072ce",
+  "kind": "html",
+  "ru": "В русском «быть» в настоящем времени исчезает: мы говорим «я студент», а не «я есть студент». В португальском связку <b>опустить нельзя никогда</b>. И глаголов «быть» здесь два: <span class=\"se\">ser</span> и <span class=\"es\">estar</span>. Разница между ними — главное разделение всего курса, и мы разберём его в три захода: сначала <span class=\"se\">ser</span>, потом <span class=\"es\">estar</span>, потом их столкновение в теме 0.9.",
+  "ctx": "[Rule tab] paragraph",
+  "en": ""
+ },
+ {
+  "key": "ser/p[2]",
+  "h": "4522445a",
+  "kind": "html",
+  "ru": "С этой темы в курсе появляется цвет: <span class=\"se\">ser</span> всегда охристый, <span class=\"es\">estar</span> всегда синий. Дальше он будет всплывать во всех темах, где эти два глагола сталкиваются.",
+  "ctx": "[Rule tab] paragraph",
+  "en": ""
+ },
+ {
+  "key": "ser/th[1]",
+  "h": "7b61ef27",
+  "kind": "html",
+  "ru": "Лицо",
+  "ctx": "[Rule tab] table header; other cells in the row: Форма | Перевод",
+  "en": ""
+ },
+ {
+  "key": "ser/th[2]",
+  "h": "22af8f93",
+  "kind": "html",
+  "ru": "Форма",
+  "ctx": "[Rule tab] table header; other cells in the row: Лицо | Перевод",
+  "en": ""
+ },
+ {
+  "key": "ser/th[3]",
+  "h": "162f0440",
+  "kind": "html",
+  "ru": "Перевод",
+  "ctx": "[Rule tab] table header; other cells in the row: Лицо | Форма",
+  "en": ""
+ },
+ {
+  "key": "ser/td[3]",
+  "h": "16632200",
+  "kind": "html",
+  "ru": "я есть",
+  "ctx": "[Rule tab] table cell; other cells in the row: eu | sou",
+  "en": ""
+ },
+ {
+  "key": "ser/td[6]",
+  "h": "58a6063c",
+  "kind": "html",
+  "ru": "ты есть",
+  "ctx": "[Rule tab] table cell; other cells in the row: tu | és",
+  "en": ""
+ },
+ {
+  "key": "ser/td[9]",
+  "h": "25a1093c",
+  "kind": "html",
+  "ru": "он, она, вы есть",
+  "ctx": "[Rule tab] table cell; other cells in the row: ele / ela / você | é",
+  "en": ""
+ },
+ {
+  "key": "ser/td[12]",
+  "h": "95631dd7",
+  "kind": "html",
+  "ru": "мы есть",
+  "ctx": "[Rule tab] table cell; other cells in the row: nós | somos",
+  "en": ""
+ },
+ {
+  "key": "ser/td[15]",
+  "h": "767409b6",
+  "kind": "html",
+  "ru": "они, вы есть",
+  "ctx": "[Rule tab] table cell; other cells in the row: eles / elas / vocês | são",
+  "en": ""
+ },
+ {
+  "key": "ser/li[1]",
+  "h": "7c6ddccb",
+  "kind": "html",
+  "ru": "<b>Строк пять, а не шесть.</b> Формы <span class=\"pt\">vós</span> в живом языке нет — её место занимает <span class=\"pt\">vocês</span>, и глагол у неё в третьем лице",
+  "ctx": "[Rule tab] list item of the rule",
+  "en": ""
+ },
+ {
+  "key": "ser/li[2]",
+  "h": "42e46cfc",
+  "kind": "html",
+  "ru": "<b>Третья строка объединяет три местоимения.</b> Вежливое «вы» в португальском берёт форму третьего лица: <span class=\"pt\">você é</span>, <span class=\"pt\">o senhor é</span> — буквально «вы есть» звучит как «он есть». Разбор — тема 0.10",
+  "ctx": "[Rule tab] list item of the rule",
+  "en": ""
+ },
+ {
+  "key": "ser/li[3]",
+  "h": "a66cac83",
+  "kind": "html",
+  "ru": "<b>Формы не похожи на инфинитив</b> — <span class=\"pt\">ser</span> самый неправильный глагол языка, у него три разные основы. Ровно то же в русском («быть» → «есть») и в английском (<i>be</i> → <i>am, is, are</i>). Это не исключение, а судьба самого частого глагола в любом языке",
+  "ctx": "[Rule tab] list item of the rule",
+  "en": ""
+ },
+ {
+  "key": "ser/li[4]",
+  "h": "8f3ab9b2",
+  "kind": "html",
+  "ru": "<b>Местоимение обычно опускают.</b> Окончание и так называет лицо: <span class=\"pt\">Sou médico</span> — «я врач». Местоимение ставят для противопоставления: <span class=\"pt\">Eu sou russo, ele é português</span>",
+  "ctx": "[Rule tab] list item of the rule",
+  "en": ""
+ },
+ {
+  "key": "ser/li[5]",
+  "h": "a04efa8d",
+  "kind": "html",
+  "ru": "<b>Отрицание — просто <span class=\"pt\">não</span> перед глаголом:</b> <span class=\"pt\">Não sou médico</span>. Подробнее в теме 0.13",
+  "ctx": "[Rule tab] list item of the rule",
+  "en": ""
+ },
+ {
+  "key": "ser/p[3]",
+  "h": "119ea801",
+  "kind": "html",
+  "ru": "Теперь главное: <b>когда именно ser</b>. Пять случаев, и все они об одном — о том, что не меняется.",
+  "ctx": "[Rule tab] paragraph",
+  "en": ""
+ },
+ {
+  "key": "ser/th[4]",
+  "h": "630b3bec",
+  "kind": "html",
+  "ru": "Случай",
+  "ctx": "[Rule tab] table header; other cells in the row: Пример",
+  "en": ""
+ },
+ {
+  "key": "ser/th[5]",
+  "h": "fda23dbe",
+  "kind": "html",
+  "ru": "Пример",
+  "ctx": "[Rule tab] table header; other cells in the row: Случай",
+  "en": ""
+ },
+ {
+  "key": "ser/td[16]",
+  "h": "fef12bbe",
+  "kind": "html",
+  "ru": "кто или что это",
+  "ctx": "[Rule tab] table cell; other cells in the row: Isto é um livro.",
+  "en": ""
+ },
+ {
+  "key": "ser/td[18]",
+  "h": "362d7037",
+  "kind": "html",
+  "ru": "профессия и занятие",
+  "ctx": "[Rule tab] table cell; other cells in the row: A Ana é professora.",
+  "en": ""
+ },
+ {
+  "key": "ser/td[20]",
+  "h": "4daaee4e",
+  "kind": "html",
+  "ru": "откуда человек, национальность",
+  "ctx": "[Rule tab] table cell; other cells in the row: Sou russo. Sou de Moscovo.",
+  "en": ""
+ },
+ {
+  "key": "ser/td[22]",
+  "h": "d44710f7",
+  "kind": "html",
+  "ru": "какой по природе",
+  "ctx": "[Rule tab] table cell; other cells in the row: A casa é grande.",
+  "en": ""
+ },
+ {
+  "key": "ser/td[24]",
+  "h": "764e8085",
+  "kind": "html",
+  "ru": "чьё это",
+  "ctx": "[Rule tab] table cell; other cells in the row: O livro é da Ana.",
+  "en": ""
+ },
+ {
+  "key": "ser/p[4]",
+  "h": "3b46b103",
+  "kind": "html",
+  "ru": "Ещё <span class=\"se\">ser</span> называет время и дату (<span class=\"pt\">São duas horas</span>) — это тема 0.16, там же и числа.",
+  "ctx": "[Rule tab] paragraph",
+  "en": ""
+ },
+ {
+  "key": "ser/div[8]",
+  "h": "2691607f",
+  "kind": "html",
+  "ru": "А в Бразилии",
+  "ctx": "[Rule tab] small heading of a contrast box",
+  "en": ""
+ },
+ {
+  "key": "ser/p[5]",
+  "h": "b89abba8",
+  "kind": "html",
+  "ru": "Форма <span class=\"pt\"><span class=\"se\">és</span></span> в Бразилии почти не звучит: там на «ты» обращаются через <span class=\"pt\">você</span>, а глагол ставят в третье лицо — <span class=\"pt\">você <span class=\"se\">é</span></span>. Получается, что бразилец обходится четырьмя формами вместо пяти.",
+  "ctx": "[Rule tab] paragraph",
+  "en": ""
+ },
+ {
+  "key": "ser/p[6]",
+  "h": "b4413c0b",
+  "kind": "html",
+  "ru": "В Португалии <span class=\"pt\">tu</span> живое и обязательное: с друзьями, семьёй, ровесниками — только оно. Сказать другу <span class=\"pt\">você</span> в Лиссабоне звучит холодно, почти обидно. Поэтому форму <span class=\"pt\"><span class=\"se\">és</span></span> надо знать с первого дня.",
+  "ctx": "[Rule tab] paragraph",
+  "en": ""
+ },
+ {
+  "key": "ser/div[9]",
+  "h": "736da368",
+  "kind": "html",
+  "ru": "<b>Ловушка русской привычки.</b> «Я врач» — это <span class=\"pt\"><span class=\"se\">Sou</span> médico</span>. Фразы <span class=\"pt\">Eu médico</span> в португальском не существует: без глагола предложения нет вообще.<br> И вторая половина той же ловушки: <span class=\"pt\"><span class=\"se\">Sou</span></span> уже значит «я есть», местоимение <span class=\"pt\">eu</span> добавлять не обязательно. Русскоязычные первое время ставят его в каждую фразу — это не ошибка, но звучит так, будто ты каждый раз что-то доказываешь.",
+  "ctx": "[Rule tab] warning box: trap for a Russian speaker; adapt to an English speaker",
+  "en": ""
+ },
+ {
+  "key": "ser/div[10]",
+  "h": "8e66e2d2",
+  "kind": "html",
+  "ru": "<b>Как отвечать «да».</b> На вопрос <span class=\"pt\">És estudante?</span> португалец обычно отвечает не <span class=\"pt\">sim</span>, а повтором глагола: <span class=\"pt\"><span class=\"se\">Sou</span></span>. «Да» звучит суховато, повтор — естественно. Это работает со всеми глаголами и сразу выдаёт человека, который язык слышал, а не только учил.",
+  "ctx": "[Rule tab] tip box",
+  "en": ""
+ },
+ {
+  "key": "ser/span[48]",
+  "h": "146892f0",
+  "kind": "html",
+  "ru": "Conjugador · проспрягать ser и любой другой глагол",
+  "ctx": "title of a tool button",
+  "en": ""
+ },
+ {
+  "key": "ser/div[13]",
+  "h": "5684e45b",
+  "kind": "html",
+  "ru": "Palavras 13 · Profissões — профессии",
+  "ctx": "title of a reading block (PT title — Russian gloss); keep the PT part",
+  "en": ""
+ },
+ {
+  "key": "ser/span[51]",
+  "h": "619637a5",
+  "kind": "html",
+  "ru": "у медику",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o médico”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[52]",
+  "h": "09c64cc1",
+  "kind": "html",
+  "ru": "— врач",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o médico” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[54]",
+  "h": "cdcb4b29",
+  "kind": "html",
+  "ru": "у энжиньейру",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o engenheiro”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[55]",
+  "h": "fbc89f16",
+  "kind": "html",
+  "ru": "— инженер",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o engenheiro” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[57]",
+  "h": "2001f418",
+  "kind": "html",
+  "ru": "у адвугаду",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o advogado”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[58]",
+  "h": "859d371f",
+  "kind": "html",
+  "ru": "— юрист, адвокат",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o advogado” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[60]",
+  "h": "dd0f6367",
+  "kind": "html",
+  "ru": "у штудант",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o estudante”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[61]",
+  "h": "f5ec9822",
+  "kind": "html",
+  "ru": "— студент",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o estudante” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[63]",
+  "h": "1f791f60",
+  "kind": "html",
+  "ru": "а энфырмейра",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “a enfermeira”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[64]",
+  "h": "bf8448fa",
+  "kind": "html",
+  "ru": "— медсестра",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “a enfermeira” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[66]",
+  "h": "a11a3376",
+  "kind": "html",
+  "ru": "у мутуришта",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o motorista”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[67]",
+  "h": "97076270",
+  "kind": "html",
+  "ru": "— водитель",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o motorista” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[69]",
+  "h": "e8778a10",
+  "kind": "html",
+  "ru": "у визинью",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o vizinho”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[70]",
+  "h": "e7993e1b",
+  "kind": "html",
+  "ru": "— сосед",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o vizinho” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[72]",
+  "h": "b78767c0",
+  "kind": "html",
+  "ru": "у кулега",
+  "ctx": "[Palavras 13 · Profissões — профессии] Russian respelling of the PT word “o colega”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[73]",
+  "h": "50f5212d",
+  "kind": "html",
+  "ru": "— коллега",
+  "ctx": "[Palavras 13 · Profissões — профессии] English gloss of the PT word “o colega” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/p[8]",
+  "h": "e6bd2034",
+  "kind": "html",
+  "ru": "<b>Почему так:</b> женская форма у большинства профессий получается заменой <b>-o</b> на <b>-a</b>: <span class=\"pt\">médico → médica</span>, <span class=\"pt\">advogado → advogada</span>. Слова на <b>-ista</b> и <b>-ente</b> не меняются вовсе, меняется только артикль: <span class=\"pt\">o motorista</span> — <span class=\"pt\">a motorista</span>, <span class=\"pt\">o estudante</span> — <span class=\"pt\">a estudante</span>. Полное правило — тема 0.11.<br><br>После <span class=\"se\">ser</span> с профессией артикль не ставится: <span class=\"pt\">Sou médico</span>, а не «один врач». Это правило из темы 0.5, и здесь оно наконец пригодилось.",
+  "ctx": "[Palavras 13 · Profissões — профессии] explanation note under a text or word set (usually starts with “Why it works this way:”)",
+  "en": ""
+ },
+ {
+  "key": "ser/div[25]",
+  "h": "cc99f934",
+  "kind": "html",
+  "ru": "Palavras 14 · Como é? — какой и откуда",
+  "ctx": "title of a reading block (PT title — Russian gloss); keep the PT part",
+  "en": ""
+ },
+ {
+  "key": "ser/span[83]",
+  "h": "42e0f913",
+  "kind": "html",
+  "ru": "гранд",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “grande”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[84]",
+  "h": "69374515",
+  "kind": "html",
+  "ru": "— большой",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “grande” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[86]",
+  "h": "70576555",
+  "kind": "html",
+  "ru": "пкену",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “pequeno”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[87]",
+  "h": "fbcd7b95",
+  "kind": "html",
+  "ru": "— маленький",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “pequeno” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[89]",
+  "h": "8e051459",
+  "kind": "html",
+  "ru": "нову",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “novo”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[90]",
+  "h": "76c57202",
+  "kind": "html",
+  "ru": "— новый; молодой",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “novo” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[92]",
+  "h": "0df91b97",
+  "kind": "html",
+  "ru": "велью",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “velho”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[93]",
+  "h": "05cefc10",
+  "kind": "html",
+  "ru": "— старый",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “velho” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[95]",
+  "h": "229048ec",
+  "kind": "html",
+  "ru": "пуртугеш",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “português”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[96]",
+  "h": "dc81bf96",
+  "kind": "html",
+  "ru": "— португальский; португалец",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “português” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[98]",
+  "h": "4e5f0503",
+  "kind": "html",
+  "ru": "руссу",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “russo”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[99]",
+  "h": "7b8e3fe3",
+  "kind": "html",
+  "ru": "— русский",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “russo” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[101]",
+  "h": "d8af4e3d",
+  "kind": "html",
+  "ru": "лижбоа",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “Lisboa”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[102]",
+  "h": "9fdb060e",
+  "kind": "html",
+  "ru": "— Лиссабон",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “Lisboa” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[104]",
+  "h": "5d758d1c",
+  "kind": "html",
+  "ru": "а руссиа",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] Russian respelling of the PT word “a Rússia”; replace with an English respelling (stress in CAPITALS, nasal = ng; see glossary)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[105]",
+  "h": "a86fc003",
+  "kind": "html",
+  "ru": "— Россия",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] English gloss of the PT word “a Rússia” (short; after an em-dash)",
+  "en": ""
+ },
+ {
+  "key": "ser/p[9]",
+  "h": "add066e3",
+  "kind": "html",
+  "ru": "<b>Почему так:</b> <span class=\"pt\">grande</span> кончается на <b>-e</b> и поэтому одинаков для обоих родов: <span class=\"pt\">o livro grande</span>, <span class=\"pt\">a casa grande</span>. А <span class=\"pt\">pequeno</span>, <span class=\"pt\">novo</span>, <span class=\"pt\">velho</span>, <span class=\"pt\">russo</span> меняют <b>-o</b> на <b>-a</b> у женского: <span class=\"pt\">a casa pequena</span>, <span class=\"pt\">sou russa</span>.<br><br>Названия стран идут с артиклем: <span class=\"pt\">a Rússia</span>, <span class=\"pt\">o Brasil</span>, <span class=\"pt\">a França</span>. А вот <span class=\"pt\">Portugal</span> и города (<span class=\"pt\">Lisboa</span>, <span class=\"pt\">Moscovo</span>) — без него. Кстати, Москва по-португальски <span class=\"pt\">Moscovo</span>; <i>Moscou</i> — бразильское написание.",
+  "ctx": "[Palavras 14 · Como é? — какой и откуда] explanation note under a text or word set (usually starts with “Why it works this way:”)",
+  "en": ""
+ },
+ {
+  "key": "ser/div[37]",
+  "h": "1c0c5389",
+  "kind": "html",
+  "ru": "Texto · Quem é quem — кто есть кто",
+  "ctx": "title of a reading block (PT title — Russian gloss); keep the PT part",
+  "en": ""
+ },
+ {
+  "key": "ser/p[11]",
+  "h": "76d62fc0",
+  "kind": "html",
+  "ru": "Ана русская. Она из Москвы, но дом здесь, в Лиссабоне. Она студентка в университете. Мама — преподаватель, а папа — врач. Брат молодой: он ученик в школе. Жуан португалец, он из Лиссабона. Он инженер. Книги на столе — Аны, а компьютер — Жуана.",
+  "ctx": "[Texto · Quem é quem — кто есть кто] translation of the PT text/dialogue above; one <br> per dialogue line, keep the count. PT text: A Ana é russa. É de Moscovo, mas a casa é aqui, em Lisboa. É estudante na universidade. A mãe é professora e o pai é médico. O irmão é novo: é aluno na escola. O João é português, é de Lisboa. É engenheiro. Os livros na mesa são da Ana, e o computador é do João.",
+  "en": ""
+ },
+ {
+  "key": "ser/p[12]",
+  "h": "8293fc8a",
+  "kind": "html",
+  "ru": "<b>Почему так:</b> в тексте нет ни одного местоимения — и это нормальная португальская речь. Форма <span class=\"pt\"><span class=\"se\">é</span></span> уже говорит, что речь о третьем лице, а о ком именно — понятно из предыдущего предложения.<br><br><span class=\"pt\">A Ana</span>, <span class=\"pt\">o João</span> — артикль перед именем: в Португалии так говорят почти всегда (тема 0.5).<br><br><span class=\"pt\">Os livros são da Ana</span> — принадлежность через <span class=\"se\">ser</span> + <span class=\"pt\">de</span>. Глагол во множественном, потому что книг много.",
+  "ctx": "[Texto · Quem é quem — кто есть кто] explanation note under a text or word set (usually starts with “Why it works this way:”)",
+  "en": ""
+ },
+ {
+  "key": "ser/div[40]",
+  "h": "81be9161",
+  "kind": "html",
+  "ru": "Diálogo · Na universidade — знакомство",
+  "ctx": "title of a reading block (PT title — Russian gloss); keep the PT part",
+  "en": ""
+ },
+ {
+  "key": "ser/p[20]",
+  "h": "b7fa8737",
+  "kind": "html",
+  "ru": "<b>Ана:</b> Привет! Я Ана. А ты?<br><b>Жуан:</b> Я Жуан. Я из Лиссабона. А ты, ты из Лиссабона?<br><b>Ана:</b> Нет, я русская. Я из Москвы.<br><b>Жуан:</b> Ты студентка?<br><b>Ана:</b> Да. Я студентка в университете. А ты?<br><b>Жуан:</b> Я инженер. Мой коллега русский!<br><b>Ана:</b> А, здорово!",
+  "ctx": "[Diálogo · Na universidade — знакомство] translation of the PT text/dialogue above; one <br> per dialogue line, keep the count. PT dialogue lines: Ana: Olá! Eu sou a Ana. E tu? | João: Sou o João. Sou de Lisboa. E tu, és de Lisboa? | Ana: Não, sou russa. Sou de Moscovo. | João: És estudante? | Ana: Sou. Sou estudante na universidade. E tu? | João: Sou engenheiro. O meu colega é russo! | Ana: Ah, muito bem!",
+  "en": ""
+ },
+ {
+  "key": "ser/p[21]",
+  "h": "170f6373",
+  "kind": "html",
+  "ru": "<b>Почему так:</b> <span class=\"pt\">Sou.</span> одним словом — это и есть «да». Обрати внимание, что Ана не сказала <span class=\"pt\">sim</span>: повтор глагола звучит естественнее.<br><br><span class=\"pt\">Eu sou a Ana</span> — с артиклем перед именем, как и положено в Португалии.<br><br><span class=\"pt\">O meu colega</span> — «мой коллега», и артикль тут тоже нужен: португальский ставит его даже перед притяжательным. Разбор притяжательных — тема 1.8.",
+  "ctx": "[Diálogo · Na universidade — знакомство] explanation note under a text or word set (usually starts with “Why it works this way:”)",
+  "en": ""
+ },
+ {
+  "key": "ser/p[22]",
+  "h": "18006233",
+  "kind": "html",
+  "ru": "Впиши форму глагола <span class=\"se\">ser</span> или выбери верный вариант.",
+  "ctx": "[Exercises tab] instruction above the exercises",
+  "en": ""
+ },
+ {
+  "key": "ser/span[150]",
+  "h": "846e9e87",
+  "kind": "html",
+  "ru": "Как сказать «я врач»?",
+  "ctx": "[Exercises tab] exercise prompt · item: answer: Sou médico",
+  "en": ""
+ },
+ {
+  "key": "ser/span[152]",
+  "h": "6625c2b4",
+  "kind": "html",
+  "ru": "«Я из Лиссабона»:",
+  "ctx": "[Exercises tab] exercise prompt · item: Sou ; answer: de ; Lisboa.",
+  "en": ""
+ },
+ {
+  "key": "ser/div[51]",
+  "h": "6c984ac7",
+  "kind": "qitem",
+  "ru": "<span class='qnum'>8.</span> <span class='ru-hint'>Кому задан вопрос</span> <span class='pt'>És estudante?</span> <select class='mc' data-answer='тебе'> <option value=''>—</option> <option value='тебе'>тебе</option> <option value='ему'>ему</option> <option value='им'>им</option> </select>",
+  "ctx": "Exercises tab — whole exercise item with a Cyrillic answer/options: translate the prompt AND the answer/options into English (answers in Latin script, keep data-answer/option value identical to each other, keep single quotes, keep span.qnum)",
+  "en": ""
+ },
+ {
+  "key": "ser/span[162]",
+  "h": "79cb5ac4",
+  "kind": "html",
+  "ru": "Впиши слово «инженер» (без артикля):",
+  "ctx": "[Exercises tab] exercise prompt · item: answer: engenheiro",
+  "en": ""
+ },
+ {
+  "key": "ser/span[164]",
+  "h": "120f4217",
+  "kind": "html",
+  "ru": "Собери фразу: «Я студентка в университете».",
+  "ctx": "[Exercises tab] exercise prompt · item: answer: Sou estudante na universidade",
+  "en": ""
+ },
+ {
+  "key": "ser/span[169]",
+  "h": "f3f4a9fa",
+  "kind": "html",
+  "ru": "Estar — второй «быть»: где и в каком состоянии",
+  "ctx": "title of the “next topic” card",
+  "en": ""
+ }
+]
