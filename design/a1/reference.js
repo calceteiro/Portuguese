@@ -64,12 +64,24 @@ function itemScore(item, s) {
   const sank = sr !== null && sr < 0.5;          // «просело» по последнему срезу
   if (sank) credit *= 0.5;
   const counted = total > 0 && met === total && !sank;
-  return { id: item.id, skill: item.skill, coverage: item.coverage, met, total, credit, counted, sank, srez: sr };
+  return { id: item.id, skill: item.skill, level: item.level, goal: item.goal, coverage: item.coverage, met, total, credit, counted, sank, srez: sr };
 }
 
+// Общий процент A1 и навыки — только пункты level A1; цели — все пункты с этой целью.
 function score(s) {
-  const items = CAN_DO.items.map((it) => itemScore(it, s));
+  const every = CAN_DO.items.map((it) => itemScore(it, s));
+  const items = every.filter((x) => x.level === 'A1');
   const sum = items.reduce((a, x) => a + x.credit, 0);
+  const byGoal = {};
+  for (const g of Object.keys(CAN_DO.goals)) {
+    const gs = every.filter((x) => x.goal.includes(g));
+    byGoal[g] = {
+      counted: gs.filter((x) => x.counted).length,
+      total: gs.length,
+      pct: Math.round(100 * gs.reduce((a, x) => a + x.credit, 0) / gs.length),
+      noSupport: gs.filter((x) => x.coverage === 'none').length,
+    };
+  }
   const bySkill = {};
   for (const x of items) {
     const b = bySkill[x.skill] || (bySkill[x.skill] = { credit: 0, n: 0 });
@@ -81,7 +93,7 @@ function score(s) {
     ceilingNow: Math.round(100 * items.reduce((a, x) => a + CAN_DO.coverageCap[x.coverage], 0) / items.length),
     counted: items.filter((x) => x.counted).length,
     total: items.length,
-    bySkill, items,
+    bySkill, byGoal, items: every,
   };
 }
 
@@ -95,7 +107,8 @@ if (require.main === module) {
     const r = score(st);
     console.log(`\n${name}: A1 ≈ ${r.pct}% (потолок курса сейчас ${r.ceilingNow}%), засчитано ${r.counted} из ${r.total}`);
     console.log('  по навыкам:', Object.entries(r.bySkill).map(([k, v]) => `${k} ${v.pct}%`).join(', '));
-    r.items.forEach((x) => console.log(`  ${x.counted ? '✓' : ' '} ${x.id.padEnd(18)} ${x.met}/${x.total}  ${(x.credit * 100).toFixed(0)}%`));
+    console.log('  по целям:', Object.entries(r.byGoal).map(([k, v]) => `${CAN_DO.goals[k].icon} ${k} ${v.counted} из ${v.total} (${v.pct}%, без опоры ${v.noSupport})`).join(' · '));
+    r.items.forEach((x) => console.log(`  ${x.counted ? '✓' : ' '} ${x.id.padEnd(18)} ${x.level} ${x.met}/${x.total}  ${(x.credit * 100).toFixed(0)}%  ${x.goal.join(',')}`));
   };
   show('А. Блоки 0–1 на «Собираю», больше ничего', { stage });
   const all = { stage, rev: { closed: { rev04: 1, rev08: 1, rev12: 1, rev16: 1 } },

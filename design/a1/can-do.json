@@ -2,25 +2,70 @@
   "version": "2026-11-30",
   "about": "Карта A1 «Я умею…» для жизни в Лиссабоне. Ориентиры: дескрипторы CEFR A1 и формат экзамена CAPLE ACESSO (A1: чтение и письмо одной частью ~40 мин, аудирование ~25 мин, устная часть ~8–10 мин; веса частей в открытых источниках не нашлись — не выдумывать). A2 = CIPLE. Правила подсчёта — metrics.md. Темы — по id (BASE_TOPICS / PRESENTE_TOPICS), сцены — по id в DIALOGS, эпизоды — по id в LEITURAS, пакеты — по id в SITUACOES. Имена героев здесь не используются.",
   "skills": {
-    "fala":    { "ru": "Говорю",   "en": "Speaking" },
-    "escuta":  { "ru": "На слух",  "en": "Listening" },
-    "leitura": { "ru": "Читаю",    "en": "Reading" },
-    "escrita": { "ru": "Пишу",     "en": "Writing" }
+    "fala": {
+      "ru": "Говорю",
+      "en": "Speaking"
+    },
+    "escuta": {
+      "ru": "На слух",
+      "en": "Listening"
+    },
+    "leitura": {
+      "ru": "Читаю",
+      "en": "Reading"
+    },
+    "escrita": {
+      "ru": "Пишу",
+      "en": "Writing"
+    }
   },
-  "coverageCap": { "full": 1, "partial": 0.6, "none": 0 },
+  "goals": {
+    "uni": {
+      "icon": "🏫",
+      "ru": "Универ и Quaera",
+      "en": "University and Quaera",
+      "about": "администрация Nova, коллеги, разговор о пилоте"
+    },
+    "kid": {
+      "icon": "👧",
+      "ru": "Дочь",
+      "en": "My daughter",
+      "about": "школа, врач, учитель"
+    },
+    "home": {
+      "icon": "🏠",
+      "ru": "Быт",
+      "en": "Everyday life",
+      "about": "кафе, магазин, транспорт, соседи"
+    },
+    "papers": {
+      "icon": "📄",
+      "ru": "Документы",
+      "en": "Paperwork",
+      "about": "AIMA, Finanças, банк, Segurança Social"
+    }
+  },
+  "levelNote": "level: A1 — пункт входит в общий процент A1; A2 — пункт нужен для цели, но выше A1: в процент цели входит, в процент A1 нет. goal — к чему пункт ведёт в жизни ученика, можно несколько.",
+  "coverageCap": {
+    "full": 1,
+    "partial": 0.6,
+    "none": 0
+  },
   "needTypes": {
-    "topic":   "topicStage(id) >= stage (Z2: 1 Узнаю, 2 Собираю, 3 Пишу)",
-    "rev":     "revClosed(id) — ptRevV1",
-    "scene":   "ptDialogV1[id][mode] === 1; mode: ear | mc | build",
-    "listen":  "ptListenV1[id]: сумма firstTry / сумма n по всем диалогам экрана >= min (тема или глава)",
-    "shift":   "ptShiftV1[id].typed >= ptShiftV1[id].n - 2 (Z8: написано самому, допускаются две подсказки)",
+    "topic": "topicStage(id) >= stage (Z2: 1 Узнаю, 2 Собираю, 3 Пишу)",
+    "rev": "revClosed(id) — ptRevV1",
+    "scene": "ptDialogV1[id][mode] === 1; mode: ear | mc | build",
+    "listen": "ptListenV1[id]: сумма firstTry / сумма n по всем диалогам экрана >= min (тема или глава)",
+    "shift": "ptShiftV1[id].typed >= ptShiftV1[id].n - 2 (Z8: написано самому, допускаются две подсказки)",
     "leitura": "isDone(ptLeiturasV1[id])",
-    "sit":     "ptSitV1[id][step] — отмечен шаг пакета Situações"
+    "sit": "ptSitV1[id][step] — отмечен шаг пакета Situações"
   },
   "items": [
     {
       "id": "fala.saudar",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home", "uni", "kid", "papers"],
       "ru": "Здороваюсь и прощаюсь по времени суток, благодарю, извиняюсь, прошу пропустить.",
       "en": "I can greet and say goodbye at the right time of day, thank, apologise and ask to get past.",
       "cefr": "A1: базовые формулы вежливости при приветствии и прощании",
@@ -33,11 +78,16 @@
         { "type": "scene", "id": "caixa", "mode": "build" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.1, 0.2, 0.5 + сцены cafe и caixa пройдены сборкой. Сами формулы — раздел Frases «Вежливость» (прогресса не хранит).",
-      "a2": { "carry": true, "how": "Остаётся основой; в A2 добавляются формулы письма (Caro…, Com os melhores cumprimentos) — пакет S7." }
+      "a2": {
+        "carry": true,
+        "how": "Остаётся основой; в A2 добавляются формулы письма (Caro…, Com os melhores cumprimentos) — пакет S7."
+      }
     },
     {
       "id": "fala.apresentar",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["uni", "home", "kid"],
       "ru": "Представляюсь и расспрашиваю собеседника: имя, откуда, где живу, чем занимаюсь, сколько лет.",
       "en": "I can introduce myself and ask the same back: name, where I'm from, where I live, what I do, my age.",
       "cefr": "A1: задаёт и отвечает на простые вопросы о себе — где живёт, кого знает, что у него есть",
@@ -51,11 +101,16 @@
         { "type": "scene", "id": "conhecer", "mode": "build" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.7, 1.1, 1.5, 1.9 + глава 0.5–0.8 закрыта + сцена conhecer сборкой.",
-      "a2": { "carry": true, "how": "В A2 — рассказ о себе в прошедшем (откуда приехал, что изучал): блок 2 и пакет S9." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — рассказ о себе в прошедшем (откуда приехал, что изучал): блок 2 и пакет S9."
+      }
     },
     {
       "id": "fala.cafe",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Заказываю в кафе и в таске, уточняю «с собой или здесь», плачу и прошу счёт.",
       "en": "I can order in a café or a tasca, answer «to take away or here», pay and ask for the bill.",
       "cefr": "A1: просит и даёт вещи, обращается с числами, ценами, количеством",
@@ -68,11 +123,16 @@
         { "type": "sit", "id": "comer", "step": "dialogo" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.6 и 0.16 + сцены cafe и tasca сборкой + шаг «Сцена» пакета S2 comer.",
-      "a2": { "carry": true, "how": "В A2 — жалоба и просьба заменить блюдо, бронь по телефону." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — жалоба и просьба заменить блюдо, бронь по телефону."
+      }
     },
     {
       "id": "fala.loja",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Покупаю в магазине и на рынке: сколько стоит, это / вон то, это всё, пакет, картой или наличными.",
       "en": "I can buy things in a shop or market: how much, this one / that one, that's all, a bag, card or cash.",
       "cefr": "A1: простые покупки, указывая на предмет и называя количество и цену",
@@ -86,11 +146,16 @@
         { "type": "sit", "id": "mercado", "step": "dialogo" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.15 и 0.16 + глава 0.13–0.16 + сцены caixa и talho сборкой + шаг «Сцена» пакета S1 mercado.",
-      "a2": { "carry": true, "how": "В A2 — примерка, обмен и возврат (пакет S12)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — примерка, обмен и возврат (пакет S12)."
+      }
     },
     {
       "id": "fala.escudo",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home", "uni", "kid", "papers"],
       "ru": "Когда не понял — прошу повторить, говорить медленнее, написать; спрашиваю, что значит слово.",
       "en": "When I don't understand, I can ask people to repeat, slow down or write it down, and ask what a word means.",
       "cefr": "A1: просит повторить или говорить медленнее; разговор держится на помощи собеседника",
@@ -102,11 +167,16 @@
       ],
       "evidenceRu": "Сцены cafe (Pode repetir), caixa (Pode repetir o preço), rua (O que significa…) сборкой. Раздел Frases «Щит» прогресса не хранит — пункт держится на сценах и срезе.",
       "gap": "Отметки «прочитал / повторил щит» в Frases нет; если появится — добавить сюда.",
-      "a2": { "carry": true, "how": "Остаётся навсегда; в A2 — переспросить по-другому (Quer dizer que…?)." }
+      "a2": {
+        "carry": true,
+        "how": "Остаётся навсегда; в A2 — переспросить по-другому (Quer dizer que…?)."
+      }
     },
     {
       "id": "fala.caminho",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Спрашиваю дорогу и понимаю короткий ответ: направо, прямо, рядом, напротив, далеко ли.",
       "en": "I can ask the way and follow a short answer: right, straight on, next to, opposite, is it far.",
       "cefr": "A1: понимает простые указания, как пройти, если говорят медленно",
@@ -118,11 +188,16 @@
         { "type": "scene", "id": "rua", "mode": "build" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.3, 0.14, 1.9 + сцена rua сборкой.",
-      "a2": { "carry": true, "how": "В A2 — объяснить дорогу другому (повелительное vira / vire)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — объяснить дорогу другому (повелительное vira / vire)."
+      }
     },
     {
       "id": "fala.transporte",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Покупаю и пополняю проездной, спрашиваю, идёт ли автобус туда, прошу предупредить об остановке.",
       "en": "I can buy and top up a travel card, ask if a bus goes somewhere and ask to be told when to get off.",
       "cefr": "A1: простые транзакции в транспорте",
@@ -133,11 +208,16 @@
       ],
       "evidenceRu": "Ступень ≥2 в 1.3 (ir) + сцена transporte сборкой.",
       "gap": "Пакет S3 «Transportes · Navegante» не сделан: carregar o passe, validar, linha, sentido, entrada / saída, greve, atraso.",
-      "a2": { "carry": true, "how": "В A2 — сбой: забастовка, опоздание, пересадка (S3)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — сбой: забастовка, опоздание, пересадка (S3)."
+      }
     },
     {
       "id": "fala.farmacia",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home", "kid"],
       "ru": "Говорю в аптеке, что болит и сколько дней, понимаю, как и сколько раз принимать.",
       "en": "I can say at a pharmacy what hurts and for how long, and understand how often to take something.",
       "cefr": "A1: простейшие нужды, связанные со здоровьем",
@@ -148,11 +228,16 @@
       ],
       "evidenceRu": "Ступень ≥2 в 0.12 (ter: tenho fome / dores) + сцена farmacia сборкой.",
       "gap": "Врача и centro de saúde нет (пакет S6: número de utente, marcação, consulta, SNS 24, receita).",
-      "a2": { "carry": true, "how": "В A2 — запись к врачу и разговор на приёме (S6)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — запись к врачу и разговор на приёме (S6)."
+      }
     },
     {
       "id": "fala.registo",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["uni", "papers", "kid"],
       "ru": "Обращаюсь вежливо к незнакомому и старшему — o senhor / a senhora и третье лицо, без você; с другом — на tu.",
       "en": "I can address strangers and older people politely — o senhor / a senhora and the third person, no você — and use tu with friends.",
       "cefr": "A1: формулы вежливости; ACESSO проверяет выбор регистра в устной части",
@@ -163,11 +248,16 @@
         { "type": "shift", "id": "pronomes" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.10 + глава 0.9–0.12 закрыта + «Переделай фразу» 0.10 написана самому.",
-      "a2": { "carry": true, "how": "В A2 — письменный регистр (Exmo. Senhor…) — S7." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — письменный регистр (Exmo. Senhor…) — S7."
+      }
     },
     {
       "id": "fala.dia",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["uni", "home"],
       "ru": "Рассказываю о своём обычном дне и что делаю сейчас: во сколько встаю, где работаю или учусь, что люблю и хочу.",
       "en": "I can describe my usual day and what I'm doing now: when I get up, where I work or study, what I like and want.",
       "cefr": "A1: простыми фразами описывает, где живёт и чем занимается",
@@ -181,11 +271,16 @@
         { "type": "topic", "id": "estarainf", "stage": 2 }
       ],
       "evidenceRu": "Ступень ≥2 в 1.1–1.5 и 1.7.",
-      "a2": { "carry": true, "how": "Главный мост в A2: тот же день в прошедшем (блок 2) и с привычками в imperfeito." }
+      "a2": {
+        "carry": true,
+        "how": "Главный мост в A2: тот же день в прошедшем (блок 2) и с привычками в imperfeito."
+      }
     },
     {
       "id": "fala.combinar",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["uni", "kid"],
       "ru": "Договариваюсь о времени и месте: когда, во сколько, завтра, в субботу, что будем делать.",
       "en": "I can arrange a time and place: when, at what time, tomorrow, on Saturday, what we'll do.",
       "cefr": "A1: время, дни недели, простые планы",
@@ -198,11 +293,16 @@
       ],
       "evidenceRu": "Ступень ≥2 в 0.16, 1.6, 1.10 + глава 0.13–0.16.",
       "gap": "Сцены «договориться» нет (пакет S11: combinar, marcar, atrasar-se, desmarcar).",
-      "a2": { "carry": true, "how": "В A2 — перенести и отменить встречу (S11)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — перенести и отменить встречу (S11)."
+      }
     },
     {
       "id": "fala.casa",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Описываю, где что находится и что есть рядом: дома, на улице, в районе (há, perto de, ao lado de).",
       "en": "I can say where things are and what there is nearby: at home, in the street, in the neighbourhood (há, perto de, ao lado de).",
       "cefr": "A1: описывает место, где живёт",
@@ -215,11 +315,16 @@
         { "type": "leitura", "id": "casa" }
       ],
       "evidenceRu": "Ступень ≥2 в 0.5, 0.11, 0.12, 0.14 + эпизод Leituras casa засчитан.",
-      "a2": { "carry": true, "how": "В A2 — аренда и поломки: senhorio, renda, avaria (S4)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — аренда и поломки: senhorio, renda, avaria (S4)."
+      }
     },
     {
       "id": "fala.balcao",
       "skill": "fala",
+      "level": "A1",
+      "goal": ["papers"],
       "ru": "У окошка (AIMA, Finanças, Junta, банк): беру номерок, говорю, зачем пришёл, диктую NIF, адрес и телефон.",
       "en": "At a service desk (AIMA, Finanças, Junta, bank) I can take a ticket, say why I'm there and give my NIF, address and phone number.",
       "cefr": "A1: личные данные устно; самая дорогая ситуация первого года в Лиссабоне",
@@ -227,11 +332,16 @@
       "need": [],
       "evidenceRu": "Опоры в курсе нет. Рядом только senha в сцене talho и числа 0.16.",
       "gap": "Пакеты S7 (Burocracia: senha, marcação, comprovativo de morada, NISS), S8 (банк), F7 — числа на слух (NIF парами, телефон).",
-      "a2": { "carry": true, "how": "В A2 и CIPLE — то же плюс письменные формулы; S7 на Opus, максимальное усилие." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 и CIPLE — то же плюс письменные формулы; S7 на Opus, максимальное усилие."
+      }
     },
     {
       "id": "escuta.numeros",
       "skill": "escuta",
+      "level": "A1",
+      "goal": ["papers", "home"],
       "ru": "Понимаю на слух цены, время и короткие номера: dois e quarenta, às nove e meia.",
       "en": "I can catch prices, times and short numbers by ear: dois e quarenta, às nove e meia.",
       "cefr": "A1: понимает числа, цены и время в медленной чёткой речи",
@@ -245,11 +355,16 @@
       ],
       "evidenceRu": "Ступень ≥2 в 0.16 + «На слух» в 0.16 и главе 0.13–0.16 с первого раза ≥2/3 + сцены cafe и caixa «На слух».",
       "gap": "F7 «числа на слух» не сделан: беглые суммы, номер телефона и NIF парами цифр. «На слух» выбирает перевод реплики целиком, а не число.",
-      "a2": { "carry": true, "how": "В A2 — длинные номера, даты, часы работы по телефону." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — длинные номера, даты, часы работы по телефону."
+      }
     },
     {
       "id": "escuta.servico",
       "skill": "escuta",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Узнаю на слух типовые вопросы обслуживания: Mais alguma coisa?, É para levar?, Contribuinte?, Precisa de saco?, É tudo junto?",
       "en": "I can recognise standard service questions by ear: Mais alguma coisa?, É para levar?, Contribuinte?, Precisa de saco?, É tudo junto?",
       "cefr": "A1: понимает вопросы и указания, обращённые к нему медленно и чётко",
@@ -261,11 +376,16 @@
         { "type": "scene", "id": "tasca", "mode": "ear" }
       ],
       "evidenceRu": "Сцены cafe, caixa, talho, tasca пройдены «На слух».",
-      "a2": { "carry": true, "how": "В A2 — те же вопросы в живом темпе и с шумом (F7, Z9)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — те же вопросы в живом темпе и с шумом (F7, Z9)."
+      }
     },
     {
       "id": "escuta.pessoal",
       "skill": "escuta",
+      "level": "A1",
+      "goal": ["uni", "home"],
       "ru": "Понимаю, когда меня расспрашивают о себе: откуда, чем занимаешься, нравится ли Лиссабон.",
       "en": "I can follow when someone asks about me: where I'm from, what I do, whether I like Lisbon.",
       "cefr": "A1: понимает вопросы о себе, если говорят медленно",
@@ -276,11 +396,16 @@
         { "type": "listen", "id": "pronomes", "min": 0.67 }
       ],
       "evidenceRu": "Сцена conhecer «На слух» + «На слух» в диалогах 0.7 и 0.10 с первого раза ≥2/3.",
-      "a2": { "carry": true, "how": "В A2 — те же вопросы в прошедшем (O que fizeste no fim de semana?)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — те же вопросы в прошедшем (O que fizeste no fim de semana?)."
+      }
     },
     {
       "id": "escuta.dialogo",
       "skill": "escuta",
+      "level": "A1",
+      "goal": ["home", "uni"],
       "ru": "Понимаю короткий медленный диалог о знакомом: кто, где, когда, что делает.",
       "en": "I can follow a short, slow dialogue on familiar topics: who, where, when, what they're doing.",
       "cefr": "A1: понимает очень медленную речь с паузами; формат аудирования ACESSO",
@@ -294,11 +419,16 @@
         { "type": "listen", "id": "rev08", "min": 0.67 }
       ],
       "evidenceRu": "«На слух» с первого раза ≥2/3 в диалогах 0.8, 0.12, 0.13, 1.1, 1.6 и главы 0.5–0.8.",
-      "a2": { "carry": true, "how": "В A2 — длиннее и без паузы между репликами (Z6 «Слушать целиком»)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — длиннее и без паузы между репликами (Z6 «Слушать целиком»)."
+      }
     },
     {
       "id": "escuta.avisos",
       "skill": "escuta",
+      "level": "A1",
+      "goal": ["home", "papers"],
       "ru": "Понимаю короткое объявление и голосовое сообщение: метро, вокзал, автоответчик, «перезвоните».",
       "en": "I can follow a short announcement or voice message: metro, station, answering machine, «call back».",
       "cefr": "A1: ключевая информация в коротких записанных объявлениях — часть аудирования ACESSO",
@@ -306,11 +436,16 @@
       "need": [],
       "evidenceRu": "В курсе нет ни одного объявления или голосового сообщения.",
       "gap": "Нужны короткие записи-объявления (S3 транспорт, S6 запись к врачу) с вопросом на одну деталь — формат аудирования ACESSO.",
-      "a2": { "carry": true, "how": "В CIPLE — несколько таких записей подряд." }
+      "a2": {
+        "carry": true,
+        "how": "В CIPLE — несколько таких записей подряд."
+      }
     },
     {
       "id": "leitura.placas",
       "skill": "leitura",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Читаю вывески, ценники и меню: aberto / fechado, prato do dia, цены, время работы.",
       "en": "I can read signs, price tags and menus: aberto / fechado, prato do dia, prices, opening hours.",
       "cefr": "A1: понимает знакомые слова на вывесках, в объявлениях и каталогах",
@@ -323,11 +458,16 @@
       ],
       "evidenceRu": "Ступень ≥2 в 0.8 (aberto / fechado) и 0.16 + шаг «Текст» пакетов S1 и S2.",
       "gap": "Вывесок как жанра нет: entrada / saída, puxe / empurre, horário, saldos, proibido — ждут S3, S12.",
-      "a2": { "carry": true, "how": "В CIPLE — объявления, расписания и инструкции длиннее." }
+      "a2": {
+        "carry": true,
+        "how": "В CIPLE — объявления, расписания и инструкции длиннее."
+      }
     },
     {
       "id": "leitura.texto",
       "skill": "leitura",
+      "level": "A1",
+      "goal": ["home"],
       "ru": "Понимаю короткий простой текст о людях и быте (80–200 слов) и отвечаю на вопросы по нему.",
       "en": "I can understand a short simple text about people and everyday life (80–200 words) and answer questions on it.",
       "cefr": "A1: понимает короткие простые тексты, по фразе за раз",
@@ -340,11 +480,16 @@
         { "type": "rev", "id": "rev16" }
       ],
       "evidenceRu": "Эпизоды Leituras casa, vizinha, gato засчитаны + главы 0.9–0.12 и 0.13–0.16 закрыты. Эпизоды 4–10 (R2–R4) добавятся сюда, когда выйдут.",
-      "a2": { "carry": true, "how": "Эпизоды 11–12 (A1+) и полка Contos." }
+      "a2": {
+        "carry": true,
+        "how": "Эпизоды 11–12 (A1+) и полка Contos."
+      }
     },
     {
       "id": "leitura.mensagem",
       "skill": "leitura",
+      "level": "A1",
+      "goal": ["kid", "uni"],
       "ru": "Читаю короткое сообщение или записку: кто пишет, где и во сколько встречаемся, что купить.",
       "en": "I can read a short text message or note: who it's from, where and when we meet, what to buy.",
       "cefr": "A1: понимает короткие простые сообщения — типичное задание ACESSO на чтение",
@@ -352,11 +497,16 @@
       "need": [],
       "evidenceRu": "Сообщения как жанра в курсе нет; в эпизоде gato сообщение — часть рассказа, а не текст для чтения.",
       "gap": "Эпизод 5 Leituras (R2, ворота 0.16) задуман с адресом и временем из сообщения — закроет пункт частично; нужны и 2–3 коротких записки в заданиях.",
-      "a2": { "carry": true, "how": "В CIPLE — письма и e-mail на полстраницы." }
+      "a2": {
+        "carry": true,
+        "how": "В CIPLE — письма и e-mail на полстраницы."
+      }
     },
     {
       "id": "escrita.ficha",
       "skill": "escrita",
+      "level": "A1",
+      "goal": ["papers", "kid"],
       "ru": "Заполняю простую анкету: имя, национальность, возраст, адрес, телефон, NIF.",
       "en": "I can fill in a simple form: name, nationality, age, address, phone number, NIF.",
       "cefr": "A1: заполняет анкету с личными данными",
@@ -368,11 +518,16 @@
       ],
       "evidenceRu": "Ступень «Пишу» (3) в 0.7, 0.11 (национальность и род), 0.16 (числа, возраст).",
       "gap": "Слов анкеты нет: nome, apelido, morada, código postal, data de nascimento, estado civil, nacionalidade — пакет S7; самой анкеты как задания нет.",
-      "a2": { "carry": true, "how": "В A2 — анкеты длиннее (университет, банк, SNS)." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — анкеты длиннее (университет, банк, SNS)."
+      }
     },
     {
       "id": "escrita.frases",
       "skill": "escrita",
+      "level": "A1",
+      "goal": ["uni"],
       "ru": "Сам пишу простые фразы о себе и других, меняя лицо, число, род и отрицание — не только заученные.",
       "en": "I can write simple sentences about myself and others on my own, changing person, number, gender and negation — not just memorised ones.",
       "cefr": "A1: пишет простые отдельные фразы о себе и воображаемых людях",
@@ -388,11 +543,16 @@
         { "type": "shift", "id": "numeros" }
       ],
       "evidenceRu": "Ступень «Пишу» в 0.7 и 0.8 + «Переделай фразу» (Z8) в 0.7, 0.8, 0.11, 0.12, 0.13, 0.16 написана самому (не больше двух подсказок на тему). Когда Z8 придёт в блок 1 — добавить 1.1, 1.5, 1.6.",
-      "a2": { "carry": true, "how": "В A2 — то же в прошедшем; Z8 блока 2." }
+      "a2": {
+        "carry": true,
+        "how": "В A2 — то же в прошедшем; Z8 блока 2."
+      }
     },
     {
       "id": "escrita.recado",
       "skill": "escrita",
+      "level": "A1",
+      "goal": ["kid", "uni"],
       "ru": "Пишу короткую записку или сообщение: где я, когда приду, что сделать или купить.",
       "en": "I can write a short note or text: where I am, when I'll arrive, what to do or buy.",
       "cefr": "A1: пишет короткую простую записку — задание письменной части ACESSO",
@@ -403,7 +563,133 @@
       ],
       "evidenceRu": "Ступень «Пишу» в 1.6 (vou + infinitivo) и 1.7 (estou a + infinitivo) — реплики написаны самому.",
       "gap": "Свободного письма в курсе нет: все поля сверяются с готовой фразой. Нужно задание «напиши записку из 3 фраз» с образцом после попытки (как шаг «О себе» в Situações).",
-      "a2": { "carry": true, "how": "В CIPLE — e-mail 40–60 слов: приглашение, извинение, просьба." }
+      "a2": {
+        "carry": true,
+        "how": "В CIPLE — e-mail 40–60 слов: приглашение, извинение, просьба."
+      }
+    },
+    {
+      "id": "uni.secretaria",
+      "skill": "fala",
+      "level": "A1",
+      "goal": ["uni"],
+      "ru": "В секретариате университета спрашиваю, что нужно: какие документы, до какого числа, где и во сколько открыто.",
+      "en": "At the university office I can ask what is needed: which documents, by what date, where and when it is open.",
+      "cefr": "A1: простые вопросы о самом необходимом в учреждении",
+      "coverage": "none",
+      "need": [],
+      "evidenceRu": "Опоры нет: университет в курсе — только место действия диалогов.",
+      "gap": "Пакет S5 «Universidade · секретариат»: secretaria, inscrição, propina, prazo, horário; сцена у окошка.",
+      "a2": {
+        "carry": true,
+        "how": "В A2 — договориться о встрече с конкретным человеком (S5 + S11)."
+      }
+    },
+    {
+      "id": "uni.projeto",
+      "skill": "fala",
+      "level": "A2",
+      "goal": ["uni"],
+      "ru": "Тремя-четырьмя простыми фразами объясняю, что делает мой продукт, для кого он и что я предлагаю (пилот, встреча).",
+      "en": "In three or four simple sentences I can explain what my product does, who it is for and what I propose (a pilot, a meeting).",
+      "cefr": "A2: короткое подготовленное сообщение на знакомую тему; устная часть CIPLE",
+      "coverage": "none",
+      "need": [],
+      "evidenceRu": "Опоры нет. Рядом — рассказ о себе (fala.apresentar) и ir + infinitivo (1.6) для «предлагаю, будем».",
+      "gap": "Нет ни словаря (plataforma, alunos, professores, dados, experimentar, proposta), ни сцены. Путь — свой короткий рассказ ученика, собранный с Claude (Aulas) и выученный, плюс сцена «разговор с координатором».",
+      "a2": {
+        "carry": true,
+        "how": "Это и есть цель A2 для Nova."
+      }
+    },
+    {
+      "id": "uni.email",
+      "skill": "escrita",
+      "level": "A2",
+      "goal": ["uni", "papers"],
+      "ru": "Пишу короткое официальное письмо: обращение, кто я, о чём прошу, когда удобно встретиться, подпись.",
+      "en": "I can write a short formal e-mail: greeting, who I am, what I am asking for, when I can meet, sign-off.",
+      "cefr": "A2: короткое письмо с просьбой; письменная часть CIPLE",
+      "coverage": "none",
+      "need": [],
+      "evidenceRu": "Опоры нет: свободного письма в курсе нет вовсе.",
+      "gap": "Формулы письма (Caro…, Exmo. Senhor…, Venho por este meio…, Com os melhores cumprimentos) — пакет S7; задание «письмо с образцом после попытки».",
+      "a2": {
+        "carry": true,
+        "how": "В CIPLE — e-mail 40–60 слов."
+      }
+    },
+    {
+      "id": "kid.escola",
+      "skill": "fala",
+      "level": "A1",
+      "goal": ["kid"],
+      "ru": "В школе дочери называю её имя, возраст и класс, спрашиваю о расписании, что принести и кому звонить.",
+      "en": "At my daughter's school I can give her name, age and class, and ask about the timetable, what to bring and whom to call.",
+      "cefr": "A1: личные данные о близких, простые вопросы о распорядке",
+      "coverage": "none",
+      "need": [],
+      "evidenceRu": "Опоры нет. Рядом — возраст и время (0.16), escola и miúdos (0.10).",
+      "gap": "Нужен пакет «Escola»: matrícula, turma, ano, horário, encarregado de educação, professora, recreio, cantina; сцена с учительницей. В списке S1–S18 его нет — добавить.",
+      "a2": {
+        "carry": true,
+        "how": "В A2 — разговор с учителем об успехах и трудностях."
+      }
+    },
+    {
+      "id": "kid.medico",
+      "skill": "fala",
+      "level": "A1",
+      "goal": ["kid"],
+      "ru": "У врача говорю, что с ребёнком, сколько ей лет и сколько дней это длится, понимаю, когда прийти снова.",
+      "en": "At the doctor's I can say what is wrong with my child, how old she is and how long it has lasted, and understand when to come back.",
+      "cefr": "A1: простейшие нужды, связанные со здоровьем близкого",
+      "coverage": "partial",
+      "need": [
+        { "type": "topic", "id": "ter", "stage": 2 },
+        { "type": "topic", "id": "numeros", "stage": 2 },
+        { "type": "scene", "id": "farmacia", "mode": "build" }
+      ],
+      "evidenceRu": "Ступень ≥2 в 0.12 (ter) и 0.16 (возраст) + сцена farmacia сборкой (há dois dias, quantas vezes).",
+      "gap": "Врача, centro de saúde и número de utente нет (S6); о ребёнке в третьем лице (a minha filha tem…) курс отдельно не тренирует.",
+      "a2": {
+        "carry": true,
+        "how": "В A2 — запись по телефону, SNS 24."
+      }
+    },
+    {
+      "id": "papers.marcacao",
+      "skill": "fala",
+      "level": "A2",
+      "goal": ["papers"],
+      "ru": "Записываюсь на приём (AIMA, Finanças, Segurança Social): говорю, зачем нужна marcação, понимаю дату, время и что принести.",
+      "en": "I can book an appointment (AIMA, Finanças, Segurança Social): say what it is for and understand the date, time and what to bring.",
+      "cefr": "A2: договориться о приёме в учреждении",
+      "coverage": "none",
+      "need": [],
+      "evidenceRu": "Опоры нет.",
+      "gap": "Пакет S7 «Burocracia» (marcação, comprovativo de morada, atestado, requerimento, NISS) и F7 (даты и номера на слух).",
+      "a2": {
+        "carry": true,
+        "how": "Ядро S7."
+      }
+    },
+    {
+      "id": "papers.carta",
+      "skill": "leitura",
+      "level": "A2",
+      "goal": ["papers"],
+      "ru": "В письме или e-mail от Finanças, AIMA, банка нахожу главное: что от меня хотят, до какого числа, что приложить.",
+      "en": "In a letter or e-mail from Finanças, AIMA or the bank I can find the key points: what they want, by when, what to attach.",
+      "cefr": "A2: находит конкретную информацию в простых официальных текстах",
+      "coverage": "none",
+      "need": [],
+      "evidenceRu": "Опоры нет.",
+      "gap": "S7 + чтение образцов писем с вопросом на одну деталь (prazo, documentos, morada).",
+      "a2": {
+        "carry": true,
+        "how": "В CIPLE — чтение объявлений и писем."
+      }
     }
   ]
 }
