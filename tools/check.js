@@ -1070,6 +1070,22 @@ function checkShift() {
   console.log('       ' + report.join(' · '));
 }
 
+/* Версия: version.json, APP_VERSION в index.html и VERSION в sw.js совпадают и
+   соответствуют содержимому. Забытый штамп (хук не подключён или коммит шёл
+   мимо него) ловится здесь: node tools/stamp-version.js чинит. */
+function checkVersion() {
+  head('Версия');
+  const stampLib = require('./stamp-version.js');
+  const probs = stampLib.problems(stampLib.read());
+  if (probs.length) {
+    probs.forEach((p) => bad(p));
+    bad('запустите node tools/stamp-version.js (и git config core.hooksPath tools/hooks, чтобы это делал коммит)');
+  } else {
+    const s = stampLib.read();
+    ok('version.json, index.html и sw.js: ' + s.json.v + ' (' + s.hash + ')');
+  }
+}
+
 console.log('Проверка index.html');
 checkBalance();
 checkStructure();
@@ -1088,6 +1104,7 @@ checkExamples();
 checkListenTranslations();
 checkImages();
 checkShift();
+checkVersion();
 
 console.log('');
 if (failed) {

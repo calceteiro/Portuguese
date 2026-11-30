@@ -1,0 +1,9 @@
+#!/bin/sh
+# Штамп версии перед коммитом (см. tools/stamp-version.js, README, «Версия»).
+# Подключение в клоне: git config core.hooksPath tools/hooks
+# Срабатывает, только если в коммит идёт index.html или sw.js; после штампа
+# добавляет version.json и обе правленые строки в тот же коммит.
+if git diff --cached --name-only | grep -qE '^(index\.html|sw\.js)$'; then
+  node tools/stamp-version.js || exit 1
+  git add -- version.json index.html sw.js
+fi

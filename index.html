@@ -206,6 +206,26 @@
   }
   .sample-gloss:empty{display:none;}
   .hero-sample figcaption{font-size:0.78rem; color:var(--muted); margin:6px 2px 0;}
+  /* Подпись автора и версия: тихо, мелко. Ссылка — цветом подписи, не акцентом. */
+  .credit{font-size:0.76rem; color:var(--muted); margin:10px 0 0; text-align:center;}
+  .credit a{color:inherit; text-decoration:underline; text-underline-offset:2px;}
+  .app-meta{font-size:0.85rem; color:var(--muted); margin:0 0 6px;}
+  .app-meta button{background:none; border:none; padding:0; margin-left:4px; color:var(--base); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .upd-status{margin-left:6px;}
+  .side-meta{display:none;}
+  /* Плашка «Доступно обновление»: тёмная в обеих темах (пара -fixed не
+     переворачивается), узкая, прижата к низу; пока видна, у body есть запас
+     снизу, чтобы не закрывать последние строки. */
+  .upd-bar{position:fixed; left:12px; right:12px; bottom:12px; margin:0 auto; max-width:420px; z-index:60;
+    display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:14px;
+    background:var(--ink-fixed); color:#fff; border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 16px rgba(0,0,0,.28);
+    font-family:var(--font-ru); font-size:0.84rem;}
+  .upd-bar[hidden]{display:none;}
+  .upd-bar span{flex:1; min-width:0;}
+  .upd-bar button{font-family:var(--font-ru); cursor:pointer;}
+  .upd-bar .upd-go{background:#fff; color:var(--ink-fixed); border:none; border-radius:9px; padding:7px 14px; font-size:0.84rem; font-weight:700;}
+  .upd-bar .upd-x{background:none; border:none; color:#fff; opacity:.75; font-size:1.2rem; line-height:1; padding:4px 8px;}
+  body.has-update{padding-bottom:72px;}
   .install-note{font-size:0.82rem; color:var(--muted); margin:-8px 0 14px;}
   .install-note button{
     background:none; border:1.5px solid var(--base); color:var(--base); border-radius:10px;
@@ -1165,6 +1185,9 @@
     .spill{font-family:var(--font-lat); font-weight:800; font-size:0.72rem; padding:6px 11px; border-radius:20px;
       border:1.5px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer;}
     .spill.on{background:var(--base); border-color:var(--base); color:#fff;}
+    .side-meta{display:block; flex-basis:100%; margin-top:6px; font-size:0.68rem; line-height:1.5; color:var(--muted);}
+    .side-meta a{color:inherit; text-decoration:underline; text-underline-offset:2px;}
+    body.side-min .side-meta{display:none;}
     .side-reset{background:none; border:none; color:var(--muted); font-family:var(--font-ru); font-size:0.72rem; text-decoration:underline; cursor:pointer; padding:6px 4px;}
     /* рейка (панель свёрнута) */
     .rail-cur{display:none; margin:8px auto 4px; font-family:var(--font-lat); font-weight:800; font-size:0.72rem; background:var(--side-current);
@@ -1330,6 +1353,12 @@
 </style>
 </head>
 <body>
+
+<script>
+/* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
+   Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
+var APP_VERSION = "2026-11-30.2";
+</script>
 
 <script>
 /* Тема и размер шрифта восстанавливаются до первой отрисовки — иначе на
@@ -1818,6 +1847,7 @@
   </div>
 
   <div class="reset-row"><button type="button" id="resetBtn" data-en="Reset progress">Сбросить прогресс</button></div>
+  <p class="credit" data-en="Created by &lt;a href='https://www.linkedin.com/in/stanislavsidorovich/' target='_blank' rel='noopener'&gt;Stanislav Sidorovich&lt;/a&gt;">Создано: <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></p>
 </main>
 </div>
 <!-- ============ О ПРИЛОЖЕНИИ ============ -->
@@ -1849,7 +1879,9 @@
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
 
+    <p class="app-meta"><span data-en="Version">Версия</span> <span class="app-ver"></span> · <button type="button" id="updCheck" data-en="Check for updates">Проверить обновления</button><span class="upd-status" id="updStatus" role="status"></span></p>
     <p class="hero-note" style="color:var(--muted); font-size:0.85rem;" data-en="Code &mdash; MIT, course content &mdash; CC BY-NC-SA 4.0, Golos Text and Manrope fonts &mdash; SIL OFL 1.1.">Код — MIT, учебное содержание — CC BY-NC-SA 4.0, шрифты Golos Text и Manrope — SIL OFL 1.1.</p>
+    <p class="credit" style="text-align:left;" data-en="Created by &lt;a href='https://www.linkedin.com/in/stanislavsidorovich/' target='_blank' rel='noopener'&gt;Stanislav Sidorovich&lt;/a&gt;">Создано: <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></p>
   </div>
 </div>
 
@@ -9467,6 +9499,8 @@
 </div>
 
 <button type="button" class="float-back" id="floatBack">← Все темы</button>
+<div class="upd-bar" id="updBar" role="status" hidden><span data-en="Update available">Доступно обновление</span><button type="button" class="upd-go" id="updGo" data-en="Update">Обновить</button><button type="button" class="upd-x" id="updX" aria-label="Закрыть">×</button></div>
+
 <script>
 (function(){
   "use strict";
@@ -16069,7 +16103,9 @@
       '<button type="button" class="spill" data-sideact="speed" title="' + speedTitle() + '">' + speedLabel() + '</button>' +
       '<button type="button" class="spill theme" data-sideact="colors" title="' + L("Цвета панели и фона", "Panel and background colours") + '">🎨</button>' +
       '<button type="button" class="spill theme" data-sideact="theme" title="' + L("Тема оформления", "Theme") + '">' + (dark ? "☀️" : "🌙") + '</button>' +
-      '<button type="button" class="side-reset" data-sideact="reset">' + L("Сбросить прогресс", "Reset progress") + '</button></div>';
+      '<button type="button" class="side-reset" data-sideact="reset">' + L("Сбросить прогресс", "Reset progress") + '</button>' +
+      '<div class="side-meta">' + L("Версия ", "Version ") + escapeHtml(APP_VERSION) + '<br>' + L("Создано: ", "Created by ") +
+      '<a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">' + L("Станислав Сидорович", "Stanislav Sidorovich") + '</a></div></div>';
     side.innerHTML = h;
     side.scrollTop = keep;
     document.body.classList.toggle("side-min", sideMin);
@@ -16729,6 +16765,97 @@
     b.addEventListener("click", function(){ goPane(screen, toPane); });
     from.appendChild(b);
   }
+
+  /* ---------- версия и обновление ----------
+     Приложение при запуске и при возврате на вкладку спрашивает version.json
+     (no-store; sw.js его не кэширует). Версия на сервере другая — плашка.
+     Нажатие «Обновить»: registration.update() → новый воркер ждёт → ему
+     шлют SKIP_WAITING → controllerchange → один reload. Сам воркер без
+     нажатия не активируется (в sw.js нет skipWaiting на install), поэтому
+     посреди занятия ничего не перезагружается. */
+  var updating = false, updLast = 0;
+  document.querySelectorAll(".app-ver").forEach(function(e){ e.textContent = APP_VERSION; });
+
+  function showUpdBar(on){
+    var bar = document.getElementById("updBar");
+    if(!bar) return;
+    bar.hidden = !on;
+    document.body.classList.toggle("has-update", on);
+  }
+  function setUpdStatus(ru, en){
+    var st = document.getElementById("updStatus");
+    if(!st) return;
+    st.textContent = ru ? " · " + L(ru, en) : "";
+  }
+  // → "new" | "same" | "fail"
+  function checkUpdate(manual){
+    updLast = Date.now();
+    return fetch("version.json?_=" + Date.now(), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw 0;
+      return r.json();
+    }).then(function(j){
+      var sv = j && j.v;
+      if(!sv) return "fail";
+      if(sv === APP_VERSION){ showUpdBar(false); return "same"; }
+      var skipped = false;
+      try{ skipped = sessionStorage.getItem("ptUpdSkip") === sv; }catch(e){}
+      showUpdBar(manual || !skipped);
+      return "new";
+    }).catch(function(){ return "fail"; });
+  }
+  function hardReload(){
+    // reload() сам по себе может отдать документ из кэша — сначала просим
+    // сервер заново, чтобы в кэше браузера лежала свежая копия.
+    fetch(location.pathname, {cache:"reload"}).catch(function(){}).then(function(){ location.reload(); });
+  }
+  function doUpdate(){
+    if(updating) return;
+    updating = true;
+    var go = document.getElementById("updGo");
+    if(go){ go.disabled = true; }
+    var swc = navigator.serviceWorker, reloaded = false;
+    function reloadOnce(){ if(reloaded) return; reloaded = true; location.reload(); }
+    if(!swc || !swc.getRegistration){ hardReload(); return; }
+    swc.getRegistration().then(function(reg){
+      if(!reg){ hardReload(); return; }
+      // Страница меняется только по нашему controllerchange и только раз.
+      swc.addEventListener("controllerchange", reloadOnce);
+      setTimeout(function(){ if(!reloaded){ reloaded = true; hardReload(); } }, 8000);
+      function activate(w){ try{ w.postMessage("SKIP_WAITING"); }catch(e){ hardReload(); } }
+      function watch(w){
+        if(w.state === "installed"){ activate(w); return; }
+        w.addEventListener("statechange", function(){
+          if(w.state === "installed") activate(reg.waiting || w);
+          else if(w.state === "redundant" && !reloaded){ reloaded = true; hardReload(); }
+        });
+      }
+      reg.update().catch(function(){}).then(function(){
+        if(reg.waiting) activate(reg.waiting);
+        else if(reg.installing) watch(reg.installing);
+        else { reloaded = true; hardReload(); }   // воркер не менялся — хватит свежего документа
+      });
+    }).catch(hardReload);
+  }
+
+  document.getElementById("updGo").addEventListener("click", doUpdate);
+  document.getElementById("updX").addEventListener("click", function(){
+    showUpdBar(false);
+    fetch("version.json?_=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
+      try{ sessionStorage.setItem("ptUpdSkip", j.v); }catch(e){}
+    }).catch(function(){});
+  });
+  document.getElementById("updCheck").addEventListener("click", function(){
+    setUpdStatus("проверяю…", "checking…");
+    checkUpdate(true).then(function(r){
+      if(r === "new") setUpdStatus("", "");
+      else if(r === "same") setUpdStatus("у вас последняя версия", "you have the latest version");
+      else setUpdStatus("не удалось проверить — нет сети?", "could not check — offline?");
+    });
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && !updating && Date.now() - updLast > 30000) checkUpdate(false);
+  });
+  setTimeout(function(){ checkUpdate(false); }, 1200);
 
 })();
 </script>

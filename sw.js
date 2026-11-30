@@ -14,6 +14,12 @@
 // именно это заставляет сбросить старые статические файлы на activate.
 const CACHE_NAME = 'portuguese-grammar-v3';
 
+//  - VERSION — штамп релиза (tools/stamp-version.js, пишется хуком pre-commit).
+//    Нужен затем, чтобы sw.js менялся байт-в-байт при каждом релизе: браузер
+//    видит новый воркер и ставит его. Кэши он не трогает — их имена выше.
+//    Руками не править.
+const VERSION = '2026-11-30.2';
+
 //  - Озвучка (assets/audio/*.mp3, Z6) — в precache НЕ кладётся: файлов будет
 //    сотни. Кэшируется при первом прослушивании, в отдельный кэш: бамп
 //    CACHE_NAME его не стирает. Заменил файл под тем же именем — бампни
@@ -47,8 +53,15 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS_TO_CACHE))
-      .then(() => self.skipWaiting())
   );
+  // skipWaiting здесь НЕТ: новый воркер не должен подхватывать открытую
+  // страницу посреди занятия. Он ждёт, пока приложение (плашка «Обновить»
+  // или «Проверить обновления» в «О приложении») пришлёт SKIP_WAITING.
+  // Первая установка активируется сама — ждать там нечего.
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -118,6 +131,9 @@ async function audioResponse(request) {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const request = event.request;
+
+  // version.json — это вопрос «что сейчас на сервере»: ответ из кэша его убил бы.
+  if (new URL(request.url).pathname.endsWith('/version.json')) return;
 
   if (isAudioRequest(request)) {
     event.respondWith(audioResponse(request).catch(() => Response.error()));
