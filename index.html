@@ -338,6 +338,11 @@
     font-family:var(--font-ru); font-size:0.92rem; color:var(--ink); cursor:pointer; font-weight:600;
   }
   .tool-icon{font-size:1.05rem;}
+  /* Инструменты: отдельный блок над курсом, три группы с тихими подписями.
+     Подпись — не заголовок раздела: мелкая, цвета --muted, без капса. */
+  .tools-group{margin-bottom:30px;}
+  .tool-sub{font-family:var(--font-ru); font-size:0.74rem; font-weight:600; color:var(--muted); margin:16px 2px -4px; letter-spacing:0.02em;}
+  .tools-group .tool-solo{margin-top:18px;}
   .row-vocab-due{
     font-family:var(--font-lat); font-size:0.7rem; font-weight:800;
     background:var(--bad); color:#fff; border-radius:20px; padding:2px 8px; display:none;
@@ -1143,6 +1148,10 @@
     .side-home.cur{background:var(--side-current);}
     .side-sec{font-family:var(--font-lat); font-size:0.66rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
       color:var(--muted); padding:14px 18px 6px;}
+    .side-sec.tools{margin-top:16px;}
+    .side-sub{font-size:0.7rem; font-weight:600; color:var(--muted); padding:10px 18px 2px; letter-spacing:0.02em;}
+    .side-gap{height:10px;}
+    body.side-min .side-gap{height:6px;}
     .sblk{margin:0 10px 4px;}
     .sblk-head{display:flex; align-items:center; gap:8px; width:100%; padding:7px 8px; border:none; background:none; border-radius:9px;
       cursor:pointer; text-align:left; color:var(--ink); font-family:var(--font-ru);}
@@ -1193,7 +1202,7 @@
     .rail-cur{display:none; margin:8px auto 4px; font-family:var(--font-lat); font-weight:800; font-size:0.72rem; background:var(--side-current);
       border-radius:8px; padding:4px 0; width:44px; text-align:center;}
     .rail-sep{display:none;}
-    body.side-min .side-brand, body.side-min .side-sec, body.side-min .sblk-name, body.side-min .sblk-count,
+    body.side-min .side-sub, body.side-min .side-brand, body.side-min .side-sec, body.side-min .sblk-name, body.side-min .sblk-count,
     body.side-min .schev, body.side-min .sblk-list, body.side-min .stool .slbl, body.side-min .stool .sdue,
     body.side-min .side-home span:not(.sic), body.side-min .side-foot .spill:not(.theme), body.side-min .side-reset{display:none;}
     body.side-min .side-head{padding:14px 0 8px; justify-content:center;}
@@ -1357,7 +1366,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-11-30.3";
+var APP_VERSION = "2026-11-30.4";
 </script>
 
 <script>
@@ -1464,13 +1473,9 @@ var APP_VERSION = "2026-11-30.3";
 </header>
 
 <main>
-  <div class="level-divider"><span data-en="Block 0 · Base — foundations">Блок 0 · Base — основа</span></div>
-  <div class="topic-group" id="base">
-    <div class="era-header">
-      <span class="tag" data-group="base" data-en="Block 0 · A1 · 16 topics">Блок 0 · A1 · 16 тем</span>
-      <h2 data-en="Learn to read and say who you are">Научиться читать и сказать, кто ты</h2>
-      <div class="sub" data-en="Portuguese spelling is almost phonetic — just not by English rules, and unstressed vowels get swallowed in Portugal. Until reading is sorted out, words don&rsquo;t register by ear, so that&rsquo;s where we start.">Португальский пишется почти как читается — но не по английским правилам, и безударные гласные в Португалии съедаются. Пока не разобрано чтение, слово на слух не опознаётся, поэтому начинаем отсюда.</div>
-    </div>
+  <div class="level-divider tools-divider"><span data-en="Tools">Инструменты</span></div>
+  <div class="tools-group" id="tools">
+    <div class="tool-sub" data-en="Every day">Каждый день</div>
     <div class="topic-list">
       <button type="button" class="tool-row" data-open="fila">
         <span class="tool-icon">🔁</span>
@@ -1478,19 +1483,23 @@ var APP_VERSION = "2026-11-30.3";
         <span class="row-vocab-due" id="filaBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="tool-row" data-open="frases">
-        <span class="tool-icon">💬</span>
-        <span class="row-title" data-en="Frases · phrases you'll actually use&lt;span class='row-title-ru'&gt;what to say at a caf&eacute;, at checkout, and when you didn&rsquo;t understand&lt;/span&gt;">Frases · живые фразы<span class="row-title-ru">что говорить в кафе, на кассе и когда не понял собеседника</span></span>
+      <button type="button" class="tool-row" data-open="vocab">
+        <span class="tool-icon">🗂</span>
+        <span class="row-title" data-en="Dicionário · the dictionary&lt;span class='row-title-ru'&gt;every word in the course, with a spaced-repetition trainer&lt;/span&gt;">Dicionário · словарь<span class="row-title-ru">все слова курса и тренажёр с повторениями</span></span>
+        <span class="row-vocab-due" id="vocabDueBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
+    </div>
+    <div class="tool-sub" data-en="Practice">Практика</div>
+    <div class="topic-list">
       <button type="button" class="tool-row" data-open="dialogos">
         <span class="tool-icon">🗣</span>
         <span class="row-title" data-en="Diálogos · a full conversation&lt;span class='row-title-ru'&gt;nine scenes: caf&eacute;, checkout, street, transport, meeting someone, pharmacy, restaurant, butcher&rsquo;s counter, tasca&lt;/span&gt;">Diálogos · разговор целиком<span class="row-title-ru">девять сцен: кафе, касса, улица, транспорт, знакомство, аптека, ресторан, мясной прилавок, таска</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="tool-row" data-open="situacoes">
-        <span class="tool-icon">🧺</span>
-        <span class="row-title" data-en="Situações · vocabulary for real life&lt;span class='row-title-ru'&gt;words, chunks, a scene and a text for each everyday situation &mdash; groceries, caf&eacute;s and restaurants so far&lt;/span&gt;">Situações · словарь по ситуациям<span class="row-title-ru">слова, сочетания, сцена и текст на каждую бытовую ситуацию — пока продукты, кафе и ресторан</span></span>
+      <button type="button" class="tool-row" data-open="frases">
+        <span class="tool-icon">💬</span>
+        <span class="row-title" data-en="Frases · phrases you'll actually use&lt;span class='row-title-ru'&gt;what to say at a caf&eacute;, at checkout, and when you didn&rsquo;t understand&lt;/span&gt;">Frases · живые фразы<span class="row-title-ru">что говорить в кафе, на кассе и когда не понял собеседника</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="leituras">
@@ -1499,11 +1508,14 @@ var APP_VERSION = "2026-11-30.3";
         <span class="row-vocab-due" id="ltBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="tool-row" data-open="bairro">
-        <span class="tool-icon">🗺</span>
-        <span class="row-title" data-en="O bairro da Ana · Ana's neighbourhood&lt;span class='row-title-ru'&gt;who's who and a map: tap a place to see which topics happen there&lt;/span&gt;">O bairro da Ana · квартал Аны<span class="row-title-ru">кто есть кто и карта: нажми на место — увидишь, в каких темах оно встречается</span></span>
+      <button type="button" class="tool-row" data-open="situacoes">
+        <span class="tool-icon">🧺</span>
+        <span class="row-title" data-en="Situações · vocabulary for real life&lt;span class='row-title-ru'&gt;words, chunks, a scene and a text for each everyday situation &mdash; groceries, caf&eacute;s and restaurants so far&lt;/span&gt;">Situações · словарь по ситуациям<span class="row-title-ru">слова, сочетания, сцена и текст на каждую бытовую ситуацию — пока продукты, кафе и ресторан</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
+    </div>
+    <div class="tool-sub" data-en="Reference">Справка</div>
+    <div class="topic-list">
       <button type="button" class="tool-row" data-open="tool-conjugador">
         <span class="tool-icon">🎛</span>
         <span class="row-title" data-en="Conjugador · the conjugator&lt;span class='row-title-ru'&gt;type in an infinitive &mdash; get every form, plus an explanation of where the verb breaks the rule&lt;/span&gt;">Conjugador · спрягатель<span class="row-title-ru">вводишь инфинитив — получаешь все формы и объяснение, где глагол ломает правило</span></span>
@@ -1514,13 +1526,24 @@ var APP_VERSION = "2026-11-30.3";
         <span class="row-title" data-en="Cheat sheet · Leitura&lt;span class='row-title-ru'&gt;every letter and sound on one screen&lt;/span&gt;">Шпаргалка · Leitura<span class="row-title-ru">все буквы и звуки на одном экране</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="tool-row" data-open="vocab">
-        <span class="tool-icon">🗂</span>
-        <span class="row-title" data-en="Dicionário · the dictionary&lt;span class='row-title-ru'&gt;every word in the course, with a spaced-repetition trainer&lt;/span&gt;">Dicionário · словарь<span class="row-title-ru">все слова курса и тренажёр с повторениями</span></span>
-        <span class="row-vocab-due" id="vocabDueBadge"></span>
+    </div>
+    <div class="topic-list tool-solo">
+      <button type="button" class="tool-row" data-open="bairro">
+        <span class="tool-icon">🗺</span>
+        <span class="row-title" data-en="O bairro da Ana · Ana's neighbourhood&lt;span class='row-title-ru'&gt;who's who and a map: tap a place to see which topics happen there&lt;/span&gt;">O bairro da Ana · квартал Аны<span class="row-title-ru">кто есть кто и карта: нажми на место — увидишь, в каких темах оно встречается</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
+    </div>
+  </div>
 
+  <div class="level-divider"><span data-en="Block 0 · Base — foundations">Блок 0 · Base — основа</span></div>
+  <div class="topic-group" id="base">
+    <div class="era-header">
+      <span class="tag" data-group="base" data-en="Block 0 · A1 · 16 topics">Блок 0 · A1 · 16 тем</span>
+      <h2 data-en="Learn to read and say who you are">Научиться читать и сказать, кто ты</h2>
+      <div class="sub" data-en="Portuguese spelling is almost phonetic — just not by English rules, and unstressed vowels get swallowed in Portugal. Until reading is sorted out, words don&rsquo;t register by ear, so that&rsquo;s where we start.">Португальский пишется почти как читается — но не по английским правилам, и безударные гласные в Португалии съедаются. Пока не разобрано чтение, слово на слух не опознаётся, поэтому начинаем отсюда.</div>
+    </div>
+    <div class="topic-list">
       <button type="button" class="topic-row" data-open="alfabeto">
         <span class="marker" style="background:var(--base)"></span>
         <span class="row-title"><span class="topic-num">0.1</span> Alfabeto e leitura<span class="row-title-ru" data-en="letters and sounds: what doesn't read the way it looks">буквы и звуки: что читается не так, как выглядит</span></span>
@@ -3388,7 +3411,7 @@ var APP_VERSION = "2026-11-30.3";
     <h2><span class="topic-num">0.7</span> Ser</h2>
     <span class="done-badge" data-badge="ser" data-en="✓ done">✓ пройдено</span>
   </div>
-  <div class="topic-subtitle">Первый глагол курса и первая таблица форм. <span class="se">Ser</span> — это «быть» насовсем: кто ты, откуда, какой по природе.</div>
+  <div class="topic-subtitle" data-en="The first verb in the course and the first verb table. &lt;span class='se'&gt;Ser&lt;/span&gt; is ‘to be’ for what doesn’t change: who you are, where you’re from, what something is like by nature.">Первый глагол курса и первая таблица форм. <span class="se">Ser</span> — это «быть» насовсем: кто ты, откуда, какой по природе.</div>
   <div class="subnav">
     <button type="button" class="subnav-btn active" data-pane="rule"><b>Regra</b><i data-en="rule">правило</i></button>
     <button type="button" class="subnav-btn" data-pane="texts"><b>Textos</b><i data-en="texts">тексты</i></button>
@@ -3396,54 +3419,54 @@ var APP_VERSION = "2026-11-30.3";
   </div>
 
   <div class="pane pane-rule active">
-    <p>В русском «быть» в настоящем времени исчезает: мы говорим «я студент», а не «я есть студент». В португальском связку <b>опустить нельзя никогда</b>. И глаголов «быть» здесь два: <span class="se">ser</span> и <span class="es">estar</span>. Разница между ними — главное разделение всего курса, и мы разберём его в три захода: сначала <span class="se">ser</span>, потом <span class="es">estar</span>, потом их столкновение в теме 0.9.</p>
+    <p data-en="Just like in English, you &lt;b&gt;can never drop&lt;/b&gt; ‘to be’ in Portuguese. What is new is that Portuguese has two verbs for ‘to be’: &lt;span class='se'&gt;ser&lt;/span&gt; and &lt;span class='es'&gt;estar&lt;/span&gt;. The difference between them is the main split of the whole course, and we’ll cover it in three steps: first &lt;span class='se'&gt;ser&lt;/span&gt;, then &lt;span class='es'&gt;estar&lt;/span&gt;, and then how they clash in topic 0.9.">В русском «быть» в настоящем времени исчезает: мы говорим «я студент», а не «я есть студент». В португальском связку <b>опустить нельзя никогда</b>. И глаголов «быть» здесь два: <span class="se">ser</span> и <span class="es">estar</span>. Разница между ними — главное разделение всего курса, и мы разберём его в три захода: сначала <span class="se">ser</span>, потом <span class="es">estar</span>, потом их столкновение в теме 0.9.</p>
 
-    <p>С этой темы в курсе появляется цвет: <span class="se">ser</span> всегда охристый, <span class="es">estar</span> всегда синий. Дальше он будет всплывать во всех темах, где эти два глагола сталкиваются.</p>
+    <p data-en="From this topic on, colour coding is used in the course: &lt;span class='se'&gt;ser&lt;/span&gt; is always ochre, &lt;span class='es'&gt;estar&lt;/span&gt; is always blue. You’ll keep seeing these colours in every topic where the two verbs meet.">С этой темы в курсе появляется цвет: <span class="se">ser</span> всегда охристый, <span class="es">estar</span> всегда синий. Дальше он будет всплывать во всех темах, где эти два глагола сталкиваются.</p>
 
     <table>
-      <tr><th>Лицо</th><th data-conj="ser:presente">Форма</th><th>Перевод</th></tr>
-      <tr><td class="pt">eu</td><td class="pt se">sou</td><td>я есть</td></tr>
-      <tr><td class="pt">tu</td><td class="pt se">és</td><td>ты есть</td></tr>
-      <tr><td class="pt">ele / ela / você</td><td class="pt se">é</td><td>он, она, вы есть</td></tr>
-      <tr><td class="pt">nós</td><td class="pt se">somos</td><td>мы есть</td></tr>
-      <tr><td class="pt">eles / elas / vocês</td><td class="pt se">são</td><td>они, вы есть</td></tr>
+      <tr><th data-en="Person">Лицо</th><th data-conj="ser:presente" data-en="Form">Форма</th><th data-en="Translation">Перевод</th></tr>
+      <tr><td class="pt">eu</td><td class="pt se">sou</td><td data-en="I am">я есть</td></tr>
+      <tr><td class="pt">tu</td><td class="pt se">és</td><td data-en="you are">ты есть</td></tr>
+      <tr><td class="pt">ele / ela / você</td><td class="pt se">é</td><td data-en="he / she is, you are">он, она, вы есть</td></tr>
+      <tr><td class="pt">nós</td><td class="pt se">somos</td><td data-en="we are">мы есть</td></tr>
+      <tr><td class="pt">eles / elas / vocês</td><td class="pt se">são</td><td data-en="they, you are">они, вы есть</td></tr>
     </table>
 
     <ul class="rule-list">
-      <li><b>Строк пять, а не шесть.</b> Формы <span class="pt">vós</span> в живом языке нет — её место занимает <span class="pt">vocês</span>, и глагол у неё в третьем лице</li>
-      <li><b>Третья строка объединяет три местоимения.</b> Вежливое «вы» в португальском берёт форму третьего лица: <span class="pt">você é</span>, <span class="pt">o senhor é</span> — буквально «вы есть» звучит как «он есть». Разбор — тема 0.10</li>
-      <li><b>Формы не похожи на инфинитив</b> — <span class="pt">ser</span> самый неправильный глагол языка, у него три разные основы. Ровно то же в русском («быть» → «есть») и в английском (<i>be</i> → <i>am, is, are</i>). Это не исключение, а судьба самого частого глагола в любом языке</li>
-      <li><b>Местоимение обычно опускают.</b> Окончание и так называет лицо: <span class="pt">Sou médico</span> — «я врач». Местоимение ставят для противопоставления: <span class="pt">Eu sou russo, ele é português</span></li>
-      <li><b>Отрицание — просто <span class="pt">não</span> перед глаголом:</b> <span class="pt">Não sou médico</span>. Подробнее в теме 0.13</li>
+      <li data-en="&lt;b&gt;Five rows, not six.&lt;/b&gt; The form &lt;span class='pt'&gt;vós&lt;/span&gt; isn’t used in everyday speech — &lt;span class='pt'&gt;vocês&lt;/span&gt; takes its place and uses the third-person form"><b>Строк пять, а не шесть.</b> Формы <span class="pt">vós</span> в живом языке нет — её место занимает <span class="pt">vocês</span>, и глагол у неё в третьем лице</li>
+      <li data-en="&lt;b&gt;The third row groups three pronouns together.&lt;/b&gt; Polite ‘you’ in Portuguese takes the third-person form: &lt;span class='pt'&gt;você é&lt;/span&gt;, &lt;span class='pt'&gt;o senhor é&lt;/span&gt; — literally ‘you are’ uses the same verb form as ‘he is’. Covered in topic 0.10"><b>Третья строка объединяет три местоимения.</b> Вежливое «вы» в португальском берёт форму третьего лица: <span class="pt">você é</span>, <span class="pt">o senhor é</span> — буквально «вы есть» звучит как «он есть». Разбор — тема 0.10</li>
+      <li data-en="&lt;b&gt;The forms don’t look like the infinitive&lt;/b&gt; — &lt;span class='pt'&gt;ser&lt;/span&gt; is the most irregular verb in the language, with three different stems. It’s the same in English (&lt;i&gt;be&lt;/i&gt; → &lt;i&gt;am, is, are&lt;/i&gt;). This isn’t a fluke — it’s what happens to the most common verb in almost any language"><b>Формы не похожи на инфинитив</b> — <span class="pt">ser</span> самый неправильный глагол языка, у него три разные основы. Ровно то же в русском («быть» → «есть») и в английском (<i>be</i> → <i>am, is, are</i>). Это не исключение, а судьба самого частого глагола в любом языке</li>
+      <li data-en="&lt;b&gt;Subject pronouns are usually dropped.&lt;/b&gt; The verb ending already tells you who it is: &lt;span class='pt'&gt;Sou médico&lt;/span&gt; — ‘I’m a doctor’. You only add the pronoun for contrast: &lt;span class='pt'&gt;Eu sou russo, ele é português&lt;/span&gt;"><b>Местоимение обычно опускают.</b> Окончание и так называет лицо: <span class="pt">Sou médico</span> — «я врач». Местоимение ставят для противопоставления: <span class="pt">Eu sou russo, ele é português</span></li>
+      <li data-en="&lt;b&gt;Negation is just &lt;span class='pt'&gt;não&lt;/span&gt; before the verb:&lt;/b&gt; &lt;span class='pt'&gt;Não sou médico&lt;/span&gt;. More in topic 0.13"><b>Отрицание — просто <span class="pt">não</span> перед глаголом:</b> <span class="pt">Não sou médico</span>. Подробнее в теме 0.13</li>
     </ul>
 
-    <p>Теперь главное: <b>когда именно ser</b>. Пять случаев, и все они об одном — о том, что не меняется.</p>
+    <p data-en="Now the key part: &lt;b&gt;when to use ser&lt;/b&gt;. Five cases, and they’re all about the same thing — what doesn’t change.">Теперь главное: <b>когда именно ser</b>. Пять случаев, и все они об одном — о том, что не меняется.</p>
 
     <table>
-      <tr><th>Случай</th><th>Пример</th></tr>
-      <tr><td>кто или что это</td><td class="pt">Isto <span class="se">é</span> um livro.</td></tr>
-      <tr><td>профессия и занятие</td><td class="pt">A Ana <span class="se">é</span> professora.</td></tr>
-      <tr><td>откуда человек, национальность</td><td class="pt"><span class="se">Sou</span> russo. <span class="se">Sou</span> de Moscovo.</td></tr>
-      <tr><td>какой по природе</td><td class="pt">A casa <span class="se">é</span> grande.</td></tr>
-      <tr><td>чьё это</td><td class="pt">O livro <span class="se">é</span> da Ana.</td></tr>
+      <tr><th data-en="Use">Случай</th><th data-en="Example">Пример</th></tr>
+      <tr><td data-en="who or what something is">кто или что это</td><td class="pt">Isto <span class="se">é</span> um livro.</td></tr>
+      <tr><td data-en="profession and occupation">профессия и занятие</td><td class="pt">A Ana <span class="se">é</span> professora.</td></tr>
+      <tr><td data-en="where someone is from, nationality">откуда человек, национальность</td><td class="pt"><span class="se">Sou</span> russo. <span class="se">Sou</span> de Moscovo.</td></tr>
+      <tr><td data-en="what something is like by nature">какой по природе</td><td class="pt">A casa <span class="se">é</span> grande.</td></tr>
+      <tr><td data-en="who something belongs to">чьё это</td><td class="pt">O livro <span class="se">é</span> da Ana.</td></tr>
     </table>
 
-    <p>Ещё <span class="se">ser</span> называет время и дату (<span class="pt">São duas horas</span>) — это тема 0.16, там же и числа.</p>
+    <p data-en="&lt;span class='se'&gt;Ser&lt;/span&gt; also tells the time and date (&lt;span class='pt'&gt;São duas horas&lt;/span&gt;) — that’s in topic 0.16, along with numbers.">Ещё <span class="se">ser</span> называет время и дату (<span class="pt">São duas horas</span>) — это тема 0.16, там же и числа.</p>
 
     <div class="contrast">
-      <div class="label">А в Бразилии</div>
-      <p>Форма <span class="pt"><span class="se">és</span></span> в Бразилии почти не звучит: там на «ты» обращаются через <span class="pt">você</span>, а глагол ставят в третье лицо — <span class="pt">você <span class="se">é</span></span>. Получается, что бразилец обходится четырьмя формами вместо пяти.</p>
-      <p>В Португалии <span class="pt">tu</span> живое и обязательное: с друзьями, семьёй, ровесниками — только оно. Сказать другу <span class="pt">você</span> в Лиссабоне звучит холодно, почти обидно. Поэтому форму <span class="pt"><span class="se">és</span></span> надо знать с первого дня.</p>
+      <div class="label" data-en="And in Brazil">А в Бразилии</div>
+      <p data-en="The form &lt;span class='pt'&gt;&lt;span class='se'&gt;és&lt;/span&gt;&lt;/span&gt; is rarely heard in Brazil: there, people say ‘you’ using &lt;span class='pt'&gt;você&lt;/span&gt; and put the verb in the third person — &lt;span class='pt'&gt;você &lt;span class='se'&gt;é&lt;/span&gt;&lt;/span&gt;. So Brazilians get by with four forms instead of five.">Форма <span class="pt"><span class="se">és</span></span> в Бразилии почти не звучит: там на «ты» обращаются через <span class="pt">você</span>, а глагол ставят в третье лицо — <span class="pt">você <span class="se">é</span></span>. Получается, что бразилец обходится четырьмя формами вместо пяти.</p>
+      <p data-en="In Portugal, &lt;span class='pt'&gt;tu&lt;/span&gt; is alive and essential: with friends, family, and people your own age, it’s the only option. Calling a friend &lt;span class='pt'&gt;você&lt;/span&gt; in Lisbon sounds cold, almost rude. That’s why you need &lt;span class='pt'&gt;&lt;span class='se'&gt;és&lt;/span&gt;&lt;/span&gt; from day one.">В Португалии <span class="pt">tu</span> живое и обязательное: с друзьями, семьёй, ровесниками — только оно. Сказать другу <span class="pt">você</span> в Лиссабоне звучит холодно, почти обидно. Поэтому форму <span class="pt"><span class="se">és</span></span> надо знать с первого дня.</p>
     </div>
 
-    <div class="trap"><b>Ловушка русской привычки.</b> «Я врач» — это <span class="pt"><span class="se">Sou</span> médico</span>. Фразы <span class="pt">Eu médico</span> в португальском не существует: без глагола предложения нет вообще.<br>
+    <div class="trap" data-en="&lt;b&gt;Trap.&lt;/b&gt; ‘I’m a doctor’ is &lt;span class='pt'&gt;&lt;span class='se'&gt;Sou&lt;/span&gt; médico&lt;/span&gt; — never drop the verb (&lt;span class='pt'&gt;Eu médico&lt;/span&gt; doesn’t exist), and don’t add ‘a’ before the job either.&lt;br&gt; And the real English-speaker habit to watch: &lt;span class='pt'&gt;&lt;span class='se'&gt;Sou&lt;/span&gt;&lt;/span&gt; already means ‘I am’, so you don’t need &lt;span class='pt'&gt;eu&lt;/span&gt;. English speakers tend to put it in every sentence at first — it isn’t wrong, but it sounds as if you’re stressing ‘I’ every single time."><b>Ловушка русской привычки.</b> «Я врач» — это <span class="pt"><span class="se">Sou</span> médico</span>. Фразы <span class="pt">Eu médico</span> в португальском не существует: без глагола предложения нет вообще.<br>
       И вторая половина той же ловушки: <span class="pt"><span class="se">Sou</span></span> уже значит «я есть», местоимение <span class="pt">eu</span> добавлять не обязательно. Русскоязычные первое время ставят его в каждую фразу — это не ошибка, но звучит так, будто ты каждый раз что-то доказываешь.</div>
 
-    <div class="tip"><b>Как отвечать «да».</b> На вопрос <span class="pt">És estudante?</span> португалец обычно отвечает не <span class="pt">sim</span>, а повтором глагола: <span class="pt"><span class="se">Sou</span></span>. «Да» звучит суховато, повтор — естественно. Это работает со всеми глаголами и сразу выдаёт человека, который язык слышал, а не только учил.</div>
+    <div class="tip" data-en="&lt;b&gt;How to say ‘yes’.&lt;/b&gt; To the question &lt;span class='pt'&gt;És estudante?&lt;/span&gt;, a Portuguese speaker usually doesn’t answer &lt;span class='pt'&gt;sim&lt;/span&gt;, but echoes the verb back: &lt;span class='pt'&gt;&lt;span class='se'&gt;Sou&lt;/span&gt;&lt;/span&gt;. Just saying ‘yes’ sounds a bit abrupt; echoing the verb sounds natural. This works with every verb and immediately marks you out as someone who has actually heard the language, not just studied it."><b>Как отвечать «да».</b> На вопрос <span class="pt">És estudante?</span> португалец обычно отвечает не <span class="pt">sim</span>, а повтором глагола: <span class="pt"><span class="se">Sou</span></span>. «Да» звучит суховато, повтор — естественно. Это работает со всеми глаголами и сразу выдаёт человека, который язык слышал, а не только учил.</div>
 
     <button type="button" class="tool-row" data-open="tool-conjugador" style="margin-top:4px;">
       <span class="tool-icon">🔁</span>
-      <span class="row-title">Conjugador · проспрягать ser и любой другой глагол</span>
+      <span class="row-title" data-en="Conjugador · conjugate ser and any other verb">Conjugador · проспрягать ser и любой другой глагол</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
   </div>
@@ -3451,51 +3474,51 @@ var APP_VERSION = "2026-11-30.3";
   <div class="pane pane-texts">
     <p class="tap-hint" data-en="Tap any Portuguese word to see its translation.">Нажми на любое португальское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
-      <div class="text-label">Palavras 13 · Profissões — профессии</div>
+      <div class="text-label" data-en="Palavras 13 · Profissões — professions">Palavras 13 · Profissões — профессии</div>
       <div class="mini-text">
         <div class="wordset">
-          <div><span class="w">o médico</span> <span class="tr">у медику</span><span class="t">— врач</span></div>
-          <div><span class="w">o engenheiro</span> <span class="tr">у энжиньейру</span><span class="t">— инженер</span></div>
-          <div><span class="w">o advogado</span> <span class="tr">у адвугаду</span><span class="t">— юрист, адвокат</span></div>
-          <div><span class="w">o estudante</span> <span class="tr">у штудант</span><span class="t">— студент</span></div>
-          <div><span class="w">a enfermeira</span> <span class="tr">а энфырмейра</span><span class="t">— медсестра</span></div>
-          <div><span class="w">o motorista</span> <span class="tr">у мутуришта</span><span class="t">— водитель</span></div>
-          <div><span class="w">o vizinho</span> <span class="tr">у визинью</span><span class="t">— сосед</span></div>
-          <div><span class="w">o colega</span> <span class="tr">у кулега</span><span class="t">— коллега</span></div>
+          <div><span class="w">o médico</span> <span class="tr" data-en="oo MEH-dee-koo">у медику</span><span class="t" data-en="— doctor">— врач</span></div>
+          <div><span class="w">o engenheiro</span> <span class="tr" data-en="oo eng-zhuh-NYAY-roo">у энжиньейру</span><span class="t" data-en="— engineer">— инженер</span></div>
+          <div><span class="w">o advogado</span> <span class="tr" data-en="oo ahd-voo-GAH-doo">у адвугаду</span><span class="t" data-en="— lawyer">— юрист, адвокат</span></div>
+          <div><span class="w">o estudante</span> <span class="tr" data-en="oo shtoo-DAHNT">у штудант</span><span class="t" data-en="— student">— студент</span></div>
+          <div><span class="w">a enfermeira</span> <span class="tr" data-en="ah eng-fer-MAY-rah">а энфырмейра</span><span class="t" data-en="— nurse">— медсестра</span></div>
+          <div><span class="w">o motorista</span> <span class="tr" data-en="oo moo-too-REESH-tah">у мутуришта</span><span class="t" data-en="— driver">— водитель</span></div>
+          <div><span class="w">o vizinho</span> <span class="tr" data-en="oo vee-ZEE-nyoo">у визинью</span><span class="t" data-en="— neighbour">— сосед</span></div>
+          <div><span class="w">o colega</span> <span class="tr" data-en="oo koo-LEH-gah">у кулега</span><span class="t" data-en="— colleague">— коллега</span></div>
         </div>
-        <p class="why-note"><b>Почему так:</b> женская форма у большинства профессий получается заменой <b>-o</b> на <b>-a</b>: <span class="pt">médico → médica</span>, <span class="pt">advogado → advogada</span>. Слова на <b>-ista</b> и <b>-ente</b> не меняются вовсе, меняется только артикль: <span class="pt">o motorista</span> — <span class="pt">a motorista</span>, <span class="pt">o estudante</span> — <span class="pt">a estudante</span>. Полное правило — тема 0.11.<br><br>После <span class="se">ser</span> с профессией артикль не ставится: <span class="pt">Sou médico</span>, а не «один врач». Это правило из темы 0.5, и здесь оно наконец пригодилось.</p>
+        <p class="why-note" data-en="&lt;b&gt;Why it works this way:&lt;/b&gt; most professions form the feminine by changing &lt;b&gt;-o&lt;/b&gt; to &lt;b&gt;-a&lt;/b&gt;: &lt;span class='pt'&gt;médico → médica&lt;/span&gt;, &lt;span class='pt'&gt;advogado → advogada&lt;/span&gt;. Words ending in &lt;b&gt;-ista&lt;/b&gt; and &lt;b&gt;-ente&lt;/b&gt; don’t change at all — only the article changes: &lt;span class='pt'&gt;o motorista&lt;/span&gt; — &lt;span class='pt'&gt;a motorista&lt;/span&gt;, &lt;span class='pt'&gt;o estudante&lt;/span&gt; — &lt;span class='pt'&gt;a estudante&lt;/span&gt;. Full rule in topic 0.11.&lt;br&gt;&lt;br&gt;After &lt;span class='se'&gt;ser&lt;/span&gt; with a profession, drop the article: &lt;span class='pt'&gt;Sou médico&lt;/span&gt; — no ‘a’ before ‘doctor’ (unlike English). You saw this rule in topic 0.5, and here it finally comes in handy."><b>Почему так:</b> женская форма у большинства профессий получается заменой <b>-o</b> на <b>-a</b>: <span class="pt">médico → médica</span>, <span class="pt">advogado → advogada</span>. Слова на <b>-ista</b> и <b>-ente</b> не меняются вовсе, меняется только артикль: <span class="pt">o motorista</span> — <span class="pt">a motorista</span>, <span class="pt">o estudante</span> — <span class="pt">a estudante</span>. Полное правило — тема 0.11.<br><br>После <span class="se">ser</span> с профессией артикль не ставится: <span class="pt">Sou médico</span>, а не «один врач». Это правило из темы 0.5, и здесь оно наконец пригодилось.</p>
       </div>
     </div>
 
     <div class="reading-block">
-      <div class="text-label">Palavras 14 · Como é? — какой и откуда</div>
+      <div class="text-label" data-en="Palavras 14 · Como é? — qualities and origin">Palavras 14 · Como é? — какой и откуда</div>
       <div class="mini-text">
         <div class="wordset">
-          <div><span class="w">grande</span> <span class="tr">гранд</span><span class="t">— большой</span></div>
-          <div><span class="w">pequeno</span> <span class="tr">пкену</span><span class="t">— маленький</span></div>
-          <div><span class="w">novo</span> <span class="tr">нову</span><span class="t">— новый; молодой</span></div>
-          <div><span class="w">velho</span> <span class="tr">велью</span><span class="t">— старый</span></div>
-          <div><span class="w">português</span> <span class="tr">пуртугеш</span><span class="t">— португальский; португалец</span></div>
-          <div><span class="w">russo</span> <span class="tr">руссу</span><span class="t">— русский</span></div>
-          <div><span class="w">Lisboa</span> <span class="tr">лижбоа</span><span class="t">— Лиссабон</span></div>
-          <div><span class="w">a Rússia</span> <span class="tr">а руссиа</span><span class="t">— Россия</span></div>
+          <div><span class="w">grande</span> <span class="tr" data-en="GRAHND">гранд</span><span class="t" data-en="— big">— большой</span></div>
+          <div><span class="w">pequeno</span> <span class="tr" data-en="pKEH-noo">пкену</span><span class="t" data-en="— small">— маленький</span></div>
+          <div><span class="w">novo</span> <span class="tr" data-en="NOH-voo">нову</span><span class="t" data-en="— new; young">— новый; молодой</span></div>
+          <div><span class="w">velho</span> <span class="tr" data-en="VEH-lyoo">велью</span><span class="t" data-en="— old">— старый</span></div>
+          <div><span class="w">português</span> <span class="tr" data-en="poor-too-GEHSH">пуртугеш</span><span class="t" data-en="— Portuguese; Portuguese man">— португальский; португалец</span></div>
+          <div><span class="w">russo</span> <span class="tr" data-en="ROO-soo">руссу</span><span class="t" data-en="— Russian">— русский</span></div>
+          <div><span class="w">Lisboa</span> <span class="tr" data-en="leezh-BOH-ah">лижбоа</span><span class="t" data-en="— Lisbon">— Лиссабон</span></div>
+          <div><span class="w">a Rússia</span> <span class="tr" data-en="ah ROO-see-ah">а руссиа</span><span class="t" data-en="— Russia">— Россия</span></div>
         </div>
-        <p class="why-note"><b>Почему так:</b> <span class="pt">grande</span> кончается на <b>-e</b> и поэтому одинаков для обоих родов: <span class="pt">o livro grande</span>, <span class="pt">a casa grande</span>. А <span class="pt">pequeno</span>, <span class="pt">novo</span>, <span class="pt">velho</span>, <span class="pt">russo</span> меняют <b>-o</b> на <b>-a</b> у женского: <span class="pt">a casa pequena</span>, <span class="pt">sou russa</span>.<br><br>Названия стран идут с артиклем: <span class="pt">a Rússia</span>, <span class="pt">o Brasil</span>, <span class="pt">a França</span>. А вот <span class="pt">Portugal</span> и города (<span class="pt">Lisboa</span>, <span class="pt">Moscovo</span>) — без него. Кстати, Москва по-португальски <span class="pt">Moscovo</span>; <i>Moscou</i> — бразильское написание.</p>
+        <p class="why-note" data-en="&lt;b&gt;Why it works this way:&lt;/b&gt; &lt;span class='pt'&gt;grande&lt;/span&gt; ends in &lt;b&gt;-e&lt;/b&gt;, so it stays the same for both genders: &lt;span class='pt'&gt;o livro grande&lt;/span&gt;, &lt;span class='pt'&gt;a casa grande&lt;/span&gt;. Meanwhile, &lt;span class='pt'&gt;pequeno&lt;/span&gt;, &lt;span class='pt'&gt;novo&lt;/span&gt;, &lt;span class='pt'&gt;velho&lt;/span&gt;, &lt;span class='pt'&gt;russo&lt;/span&gt; change &lt;b&gt;-o&lt;/b&gt; to &lt;b&gt;-a&lt;/b&gt; in the feminine: &lt;span class='pt'&gt;a casa pequena&lt;/span&gt;, &lt;span class='pt'&gt;sou russa&lt;/span&gt;.&lt;br&gt;&lt;br&gt;Country names take an article: &lt;span class='pt'&gt;a Rússia&lt;/span&gt;, &lt;span class='pt'&gt;o Brasil&lt;/span&gt;, &lt;span class='pt'&gt;a França&lt;/span&gt;. &lt;span class='pt'&gt;Portugal&lt;/span&gt; and cities (&lt;span class='pt'&gt;Lisboa&lt;/span&gt;, &lt;span class='pt'&gt;Moscovo&lt;/span&gt;), though, go without one. By the way, Moscow in European Portuguese is &lt;span class='pt'&gt;Moscovo&lt;/span&gt;; &lt;i&gt;Moscou&lt;/i&gt; is the Brazilian spelling."><b>Почему так:</b> <span class="pt">grande</span> кончается на <b>-e</b> и поэтому одинаков для обоих родов: <span class="pt">o livro grande</span>, <span class="pt">a casa grande</span>. А <span class="pt">pequeno</span>, <span class="pt">novo</span>, <span class="pt">velho</span>, <span class="pt">russo</span> меняют <b>-o</b> на <b>-a</b> у женского: <span class="pt">a casa pequena</span>, <span class="pt">sou russa</span>.<br><br>Названия стран идут с артиклем: <span class="pt">a Rússia</span>, <span class="pt">o Brasil</span>, <span class="pt">a França</span>. А вот <span class="pt">Portugal</span> и города (<span class="pt">Lisboa</span>, <span class="pt">Moscovo</span>) — без него. Кстати, Москва по-португальски <span class="pt">Moscovo</span>; <i>Moscou</i> — бразильское написание.</p>
       </div>
     </div>
 
     <div class="reading-block">
-      <div class="text-label">Texto · Quem é quem — кто есть кто</div>
+      <div class="text-label" data-en="Texto · Quem é quem — who is who">Texto · Quem é quem — кто есть кто</div>
       <div class="mini-text">
         <p class="storytext" data-audio="ser-t-01">A Ana é russa. É de Moscovo, mas a casa é aqui, em Lisboa. É estudante na universidade. A mãe é professora e o pai é médico. O irmão é novo: é aluno na escola. O João é português, é de Lisboa. É engenheiro. Os livros na mesa são da Ana, e o computador é do João.</p>
         <button class="btn btn-translate" type="button">Показать перевод</button>
-        <p class="ru-translation">Ана русская. Она из Москвы, но дом здесь, в Лиссабоне. Она студентка в университете. Мама — преподаватель, а папа — врач. Брат молодой: он ученик в школе. Жуан португалец, он из Лиссабона. Он инженер. Книги на столе — Аны, а компьютер — Жуана.</p>
-        <p class="why-note"><b>Почему так:</b> в тексте нет ни одного местоимения — и это нормальная португальская речь. Форма <span class="pt"><span class="se">é</span></span> уже говорит, что речь о третьем лице, а о ком именно — понятно из предыдущего предложения.<br><br><span class="pt">A Ana</span>, <span class="pt">o João</span> — артикль перед именем: в Португалии так говорят почти всегда (тема 0.5).<br><br><span class="pt">Os livros são da Ana</span> — принадлежность через <span class="se">ser</span> + <span class="pt">de</span>. Глагол во множественном, потому что книг много.</p>
+        <p class="ru-translation" data-en="Ana is Russian. She’s from Moscow, but the house is here, in Lisbon. She’s a student at university. Mum is a teacher, and Dad is a doctor. Her brother is young: he’s a pupil at school. João is Portuguese; he’s from Lisbon. He’s an engineer. The books on the table are Ana’s, and the computer is João’s.">Ана русская. Она из Москвы, но дом здесь, в Лиссабоне. Она студентка в университете. Мама — преподаватель, а папа — врач. Брат молодой: он ученик в школе. Жуан португалец, он из Лиссабона. Он инженер. Книги на столе — Аны, а компьютер — Жуана.</p>
+        <p class="why-note" data-en="&lt;b&gt;Why it works this way:&lt;/b&gt; there isn’t a single subject pronoun in the Portuguese text — and that’s completely normal in Portuguese. The form &lt;span class='pt'&gt;&lt;span class='se'&gt;é&lt;/span&gt;&lt;/span&gt; already tells you it’s third person, and who we’re talking about is clear from the previous sentence.&lt;br&gt;&lt;br&gt;&lt;span class='pt'&gt;A Ana&lt;/span&gt;, &lt;span class='pt'&gt;o João&lt;/span&gt; — an article before a first name: in Portugal people do this almost always (topic 0.5).&lt;br&gt;&lt;br&gt;&lt;span class='pt'&gt;Os livros são da Ana&lt;/span&gt; — possession uses &lt;span class='se'&gt;ser&lt;/span&gt; + &lt;span class='pt'&gt;de&lt;/span&gt;. The verb is plural because there’s more than one book."><b>Почему так:</b> в тексте нет ни одного местоимения — и это нормальная португальская речь. Форма <span class="pt"><span class="se">é</span></span> уже говорит, что речь о третьем лице, а о ком именно — понятно из предыдущего предложения.<br><br><span class="pt">A Ana</span>, <span class="pt">o João</span> — артикль перед именем: в Португалии так говорят почти всегда (тема 0.5).<br><br><span class="pt">Os livros são da Ana</span> — принадлежность через <span class="se">ser</span> + <span class="pt">de</span>. Глагол во множественном, потому что книг много.</p>
       </div>
     </div>
 
     <div class="reading-block">
-      <div class="text-label">Diálogo · Na universidade — знакомство</div>
+      <div class="text-label" data-en="Diálogo · Na universidade — introductions">Diálogo · Na universidade — знакомство</div>
       <div class="mini-text">
         <div class="dialogue">
           <p class="dline"><span class="speaker">Ana:</span> Olá! Eu sou a Ana. E tu?</p>
@@ -3507,14 +3530,14 @@ var APP_VERSION = "2026-11-30.3";
           <p class="dline"><span class="speaker">Ana:</span> Ah, muito bem!</p>
         </div>
         <button class="btn btn-translate" type="button">Показать перевод</button>
-        <p class="ru-translation"><b>Ана:</b> Привет! Я Ана. А ты?<br><b>Жуан:</b> Я Жуан. Я из Лиссабона. А ты, ты из Лиссабона?<br><b>Ана:</b> Нет, я русская. Я из Москвы.<br><b>Жуан:</b> Ты студентка?<br><b>Ана:</b> Да. Я студентка в университете. А ты?<br><b>Жуан:</b> Я инженер. Мой коллега русский!<br><b>Ана:</b> А, здорово!</p>
-        <p class="why-note"><b>Почему так:</b> <span class="pt">Sou.</span> одним словом — это и есть «да». Обрати внимание, что Ана не сказала <span class="pt">sim</span>: повтор глагола звучит естественнее.<br><br><span class="pt">Eu sou a Ana</span> — с артиклем перед именем, как и положено в Португалии.<br><br><span class="pt">O meu colega</span> — «мой коллега», и артикль тут тоже нужен: португальский ставит его даже перед притяжательным. Разбор притяжательных — тема 1.8.</p>
+        <p class="ru-translation" data-en="&lt;b&gt;Ana:&lt;/b&gt; Hi! I’m Ana. And you?&lt;br&gt;&lt;b&gt;João:&lt;/b&gt; I’m João. I’m from Lisbon. What about you, are you from Lisbon?&lt;br&gt;&lt;b&gt;Ana:&lt;/b&gt; No, I’m Russian. I’m from Moscow.&lt;br&gt;&lt;b&gt;João:&lt;/b&gt; Are you a student?&lt;br&gt;&lt;b&gt;Ana:&lt;/b&gt; Yes, I am. I’m a student at university. And you?&lt;br&gt;&lt;b&gt;João:&lt;/b&gt; I’m an engineer. My colleague is Russian!&lt;br&gt;&lt;b&gt;Ana:&lt;/b&gt; Oh, nice!"><b>Ана:</b> Привет! Я Ана. А ты?<br><b>Жуан:</b> Я Жуан. Я из Лиссабона. А ты, ты из Лиссабона?<br><b>Ана:</b> Нет, я русская. Я из Москвы.<br><b>Жуан:</b> Ты студентка?<br><b>Ана:</b> Да. Я студентка в университете. А ты?<br><b>Жуан:</b> Я инженер. Мой коллега русский!<br><b>Ана:</b> А, здорово!</p>
+        <p class="why-note" data-en="&lt;b&gt;Why it works this way:&lt;/b&gt; &lt;span class='pt'&gt;Sou.&lt;/span&gt; on its own is how you say ‘yes’ (‘I am’). Notice Ana didn’t say &lt;span class='pt'&gt;sim&lt;/span&gt;: echoing the verb sounds more natural.&lt;br&gt;&lt;br&gt;&lt;span class='pt'&gt;Eu sou a Ana&lt;/span&gt; — with an article before the first name, as is standard in Portugal.&lt;br&gt;&lt;br&gt;&lt;span class='pt'&gt;O meu colega&lt;/span&gt; — ‘my colleague’, and the article is needed here too: Portuguese puts it even before a possessive. Possessives are covered in topic 1.8."><b>Почему так:</b> <span class="pt">Sou.</span> одним словом — это и есть «да». Обрати внимание, что Ана не сказала <span class="pt">sim</span>: повтор глагола звучит естественнее.<br><br><span class="pt">Eu sou a Ana</span> — с артиклем перед именем, как и положено в Португалии.<br><br><span class="pt">O meu colega</span> — «мой коллега», и артикль тут тоже нужен: португальский ставит его даже перед притяжательным. Разбор притяжательных — тема 1.8.</p>
       </div>
     </div>
   </div>
 
   <div class="pane pane-quiz" data-topic="ser">
-    <p class="quiz-instruction">Впиши форму глагола <span class="se">ser</span> или выбери верный вариант.</p>
+    <p class="quiz-instruction" data-en="Type the form of &lt;span class='se'&gt;ser&lt;/span&gt; or choose the right option.">Впиши форму глагола <span class="se">ser</span> или выбери верный вариант.</p>
     <div class="qitem"><span class="qnum">1.</span> <span class="pt">eu</span> <input class="blank" data-answer="sou" style="width:6em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="qitem"><span class="qnum">2.</span> <span class="pt">tu</span> <input class="blank" data-answer="és|es" style="width:6em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="qitem"><span class="qnum">3.</span> <span class="pt">nós</span> <input class="blank" data-answer="somos" style="width:6em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
@@ -3526,7 +3549,7 @@ var APP_VERSION = "2026-11-30.3";
         <option value="somos">somos</option>
       </select>
     </div>
-    <div class="qitem"><span class="qnum">5.</span> <span class="ru-hint">Как сказать «я врач»?</span>
+    <div class="qitem"><span class="qnum">5.</span> <span class="ru-hint" data-en="How do you say ‘I’m a doctor’?">Как сказать «я врач»?</span>
       <select class="mc" data-answer="Sou médico">
         <option value="">—</option>
         <option value="Sou médico">Sou médico</option>
@@ -3534,7 +3557,7 @@ var APP_VERSION = "2026-11-30.3";
         <option value="Sou um médico">Sou um médico</option>
       </select>
     </div>
-    <div class="qitem"><span class="qnum">6.</span> <span class="ru-hint">«Я из Лиссабона»:</span> <span class="pt">Sou</span> <input class="blank" data-answer="de" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"> <span class="pt">Lisboa.</span></div>
+    <div class="qitem"><span class="qnum">6.</span> <span class="ru-hint" data-en="‘I’m from Lisbon’:">«Я из Лиссабона»:</span> <span class="pt">Sou</span> <input class="blank" data-answer="de" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"> <span class="pt">Lisboa.</span></div>
     <div class="qitem"><span class="qnum">7.</span> <span class="pt">A Ana</span>
       <select class="mc" data-answer="é">
         <option value="">—</option>
@@ -3543,7 +3566,7 @@ var APP_VERSION = "2026-11-30.3";
         <option value="sou">sou</option>
       </select> <span class="pt">professora.</span>
     </div>
-    <div class="qitem"><span class="qnum">8.</span> <span class="ru-hint">Кому задан вопрос</span> <span class="pt">És estudante?</span>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;8.&lt;/span&gt; &lt;span class='ru-hint'&gt;Who is the question addressed to?&lt;/span&gt; &lt;span class='pt'&gt;És estudante?&lt;/span&gt; &lt;select class='mc' data-answer='you'&gt; &lt;option value=''&gt;—&lt;/option&gt; &lt;option value='you'&gt;you&lt;/option&gt; &lt;option value='him'&gt;him&lt;/option&gt; &lt;option value='them'&gt;them&lt;/option&gt; &lt;/select&gt;"><span class="qnum">8.</span> <span class="ru-hint">Кому задан вопрос</span> <span class="pt">És estudante?</span>
       <select class="mc" data-answer="тебе">
         <option value="">—</option>
         <option value="тебе">тебе</option>
@@ -3551,9 +3574,9 @@ var APP_VERSION = "2026-11-30.3";
         <option value="им">им</option>
       </select>
     </div>
-    <div class="qitem"><span class="qnum">9.</span> <span class="ru-hint">Впиши слово «инженер» (без артикля):</span><input class="blank" data-answer="engenheiro" style="width:9em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem"><span class="qnum">9.</span> <span class="ru-hint" data-en="Type the word for ‘engineer’ (no article):">Впиши слово «инженер» (без артикля):</span><input class="blank" data-answer="engenheiro" style="width:9em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="qitem">
-      <span class="qnum">10.</span> <span class="ru-hint">Собери фразу: «Я студентка в университете».</span>
+      <span class="qnum">10.</span> <span class="ru-hint" data-en="Build the sentence: ‘I’m a student at university’.">Собери фразу: «Я студентка в университете».</span>
       <div class="qbuild" data-answer="Sou estudante na universidade" data-words="universidade|Sou|na|estudante"></div>
     </div>
     <div class="quiz-actions">
@@ -3579,7 +3602,7 @@ var APP_VERSION = "2026-11-30.3";
       <span class="next-marker"></span>
       <span class="next-text">
         <span class="next-label" data-en="Seguinte · next">Seguinte · дальше</span>
-        <span class="next-title">Estar — второй «быть»: где и в каком состоянии</span>
+        <span class="next-title" data-en="Estar — the second ‘to be’: location and state">Estar — второй «быть»: где и в каком состоянии</span>
       </span>
       <span class="next-arrow">→</span>
     </button>
@@ -9575,7 +9598,7 @@ var APP_VERSION = "2026-11-30.3";
   // в EN она гаснет карточкой «coming soon» — обещание английского не
   // должно опережать перевод. Frases и Diálogos сюда не входят: у них
   // свой движок перевода (data-open, а не data-topic), и они уже готовы.
-  var EN_READY_TOPICS = ["alfabeto", "acento", "nasais", "digrafos", "genero", "plural"];
+  var EN_READY_TOPICS = ["alfabeto", "acento", "nasais", "digrafos", "genero", "plural", "ser"];
 
   // В EN переведены шесть тем из 47. Раньше остальные прятались, а вместо
   // них стояла строка со счётом («10 more topics») — и англоговорящий видел
@@ -11173,7 +11196,7 @@ var APP_VERSION = "2026-11-30.3";
     b.className = "speak";
     b.dataset.say = text;
     if(host.dataset.audio) b.dataset.audio = host.dataset.audio;
-    b.title = "Прослушать";
+    b.title = L("Прослушать","Listen");
     b.textContent = "🔊";
     host.appendChild(b);
   }
@@ -11486,7 +11509,7 @@ var APP_VERSION = "2026-11-30.3";
       }).join("");
       box.innerHTML = progress +
         '<div class="vocab-card-word'+(dirRu ? " dir-ru" : "")+'">'+escapeHtml(promptText)+
-          (!dirRu && ptVoice ? ' <button type="button" class="speak" data-say="'+escapeHtml(card.w)+'" title="Прослушать">🔊</button>' : '') +
+          (!dirRu && ptVoice ? ' <button type="button" class="speak" data-say="'+escapeHtml(card.w)+'" title="'+L('Прослушать','Listen')+'">🔊</button>' : '') +
         '</div>' +
         '<div class="vocab-mc-options">'+optsHtml+'</div>';
       return;
@@ -11496,10 +11519,10 @@ var APP_VERSION = "2026-11-30.3";
     var answerText  = dirRu ? card.w : card.t;
     box.innerHTML = progress +
       '<div class="vocab-card-word'+(dirRu ? " dir-ru" : "")+'">'+escapeHtml(promptText2)+
-        (!dirRu && ptVoice ? ' <button type="button" class="speak" data-say="'+escapeHtml(card.w)+'" title="Прослушать">🔊</button>' : '') +
+        (!dirRu && ptVoice ? ' <button type="button" class="speak" data-say="'+escapeHtml(card.w)+'" title="'+L('Прослушать','Listen')+'">🔊</button>' : '') +
       '</div>' +
       '<div class="vocab-card-tr'+(dirRu ? " pt-answer" : "")+(session.revealed ? "" : " hidden")+'">'+escapeHtml(answerText)+
-        (dirRu && session.revealed && ptVoice ? ' <button type="button" class="speak" data-say="'+escapeHtml(card.w)+'" title="Прослушать">🔊</button>' : '') +
+        (dirRu && session.revealed && ptVoice ? ' <button type="button" class="speak" data-say="'+escapeHtml(card.w)+'" title="'+L('Прослушать','Listen')+'">🔊</button>' : '') +
       '</div>' +
       (session.revealed
         ? '<div class="vocab-actions">' +
@@ -12585,7 +12608,7 @@ var APP_VERSION = "2026-11-30.3";
   }
 
   function dgSay(text, audio){
-    return (ptVoice || audio) ? ' <button type="button" class="speak" data-say="'+escapeHtml(text)+'"'+(audio ? ' data-audio="'+escapeHtml(audio)+'"' : "")+' title="Прослушать">🔊</button>' : "";
+    return (ptVoice || audio) ? ' <button type="button" class="speak" data-say="'+escapeHtml(text)+'"'+(audio ? ' data-audio="'+escapeHtml(audio)+'"' : "")+' title="'+L('Прослушать','Listen')+'">🔊</button>' : "";
   }
 
   // Подписи пузырей — в EN сцена целиком английская, включая «кто говорит».
@@ -13440,7 +13463,7 @@ var APP_VERSION = "2026-11-30.3";
     if(item.k === "them" && (ptVoice || item.audio)){
       var sp = partEl("button", "speak", "🔊");
       sp.type = "button"; sp.dataset.say = item.text;
-      if(item.audio) sp.dataset.audio = item.audio; sp.title = "Прослушать";
+      if(item.audio) sp.dataset.audio = item.audio; sp.title = L("Прослушать","Listen");
       d.appendChild(sp);
     }
     if(item.k === "me"){
@@ -14283,17 +14306,40 @@ var APP_VERSION = "2026-11-30.3";
   // а не один раз при загрузке.
   function noAutoScroll(){ try{ history.scrollRestoration = "manual"; }catch(e){} }
 
+  /* Адрес повторяет экран: #ser, #ser/quiz, #rev08/dlg, #dialogos,
+     #tool-conjugador; главная — без хэша. Относительный URL «#…» сохраняет
+     путь и ?lang=en, поэтому F5 и «Обновить» открывают тот же экран. Записи
+     истории те же, что и раньше, меняется только подпись адреса. */
+  function viewHash(v){
+    if(!v || v.view !== "topic" || !v.id) return location.pathname + location.search;
+    return "#" + v.id + (v.pane && v.pane !== "rule" ? "/" + v.pane : "");
+  }
+  // Хэш → состояние или null (неизвестный экран, чужой хэш, тема без английского).
+  function parseHash(){
+    var m = /^#([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
+    if(!m) return null;
+    var el = document.getElementById("screen-" + m[1]);
+    if(!el || !el.classList.contains("topic-screen")) return null;
+    if(LANG === "en"){
+      var rv = revById(m[1]);
+      if(rv ? !revEnReady(rv) : (el.dataset.topic && EN_READY_TOPICS.indexOf(m[1]) === -1)) return null;
+    }
+    var pane = m[2] || "rule";
+    if(!el.querySelector('.subnav-btn[data-pane="' + pane + '"]')) pane = "rule";
+    return { view:"topic", id:m[1], pane:pane };
+  }
+
   function pushView(v){
     var cur = navState();
     v.i = cur.i + 1;
-    try{ history.pushState({pt:v}, ""); }catch(e){}
+    try{ history.pushState({pt:v}, "", viewHash(v)); }catch(e){}
     noAutoScroll();
     navCurrent = v;
   }
   function replaceView(v){
     var cur = navState();
     v.i = cur.i;
-    try{ history.replaceState({pt:v}, ""); }catch(e){}
+    try{ history.replaceState({pt:v}, "", viewHash(v)); }catch(e){}
     noAutoScroll();
     navCurrent = v;
   }
@@ -14373,7 +14419,7 @@ var APP_VERSION = "2026-11-30.3";
 
   window.addEventListener("popstate", function(e){
     var prev = navCurrent;
-    var v = (e.state && e.state.pt) ? e.state.pt : { view:"home", i:0 };
+    var v = (e.state && e.state.pt) ? e.state.pt : (parseHash() || { view:"home", i:0 });
     navCurrent = v;
     renderView(v);
     if(v.i > 0){ hideExitToast(); return; }
@@ -15805,7 +15851,7 @@ var APP_VERSION = "2026-11-30.3";
     card.appendChild(filaEl("p", "fila-ans", c.text));
     if(ptVoice || c.audio){
       var sp = filaEl("button", "speak", "🔊");
-      sp.type = "button"; sp.dataset.say = c.text; if(c.audio) sp.dataset.audio = c.audio; sp.title = "Прослушать";
+      sp.type = "button"; sp.dataset.say = c.text; if(c.audio) sp.dataset.audio = c.audio; sp.title = L("Прослушать","Listen");
       card.querySelector(".fila-ans").appendChild(document.createTextNode(" "));
       card.querySelector(".fila-ans").appendChild(sp);
     }
@@ -16006,7 +16052,15 @@ var APP_VERSION = "2026-11-30.3";
   var sideOpen = {};          // блок → раскрыт ли; пока не трогали — раскрыт блок текущей темы
   var sideLastBlock = null;
   var BLOCK_KEYS = ["base","presente","passado","expansao"];
-  var TOOL_ORDER = ["fila","vocab","frases","dialogos","situacoes","leituras","bairro","tool-conjugador","cheat-sounds"];
+  // Три группы и «одиночка» внизу; тот же порядок стоит в разметке главной
+  // (#tools) — телефон и панель показывают инструменты одинаково.
+  var TOOL_GROUPS = [
+    { ru:"Каждый день", en:"Every day", ids:["fila","vocab"] },
+    { ru:"Практика",    en:"Practice",  ids:["dialogos","frases","leituras","situacoes"] },
+    { ru:"Справка",     en:"Reference", ids:["tool-conjugador","cheat-sounds"] },
+    { ru:"", en:"", ids:["bairro"] }
+  ];
+  var TOOL_ORDER = [].concat.apply([], TOOL_GROUPS.map(function(g){ return g.ids; }));
 
   function homeRowInfo(row){
     var t = row.querySelector(".row-title"), clone = t.cloneNode(true);
@@ -16084,8 +16138,10 @@ var APP_VERSION = "2026-11-30.3";
       h += '</div></div>';
     });
 
-    h += '<div class="rail-sep"></div><div class="side-sec">' + L("Инструменты", "Tools") + '</div>';
-    TOOL_ORDER.forEach(function(id){
+    h += '<div class="rail-sep"></div><div class="side-sec tools">' + L("Инструменты", "Tools") + '</div>';
+    TOOL_GROUPS.forEach(function(g){
+      h += g.ru ? '<div class="side-sub">' + L(g.ru, g.en) + '</div>' : '<div class="side-gap"></div>';
+      g.ids.forEach(function(id){
       var row = document.querySelector('#home .tool-row[data-open="' + id + '"]');
       if(!row) return;
       var r = homeRowInfo(row), parts = r.title.split(" · ");
@@ -16094,6 +16150,7 @@ var APP_VERSION = "2026-11-30.3";
       if(id === "fila"){ var nf = phraseSize(); if(nf) due = '<span class="sdue">' + nf + '</span>'; }
       h += '<button type="button" class="stool' + (id === act ? ' cur' : '') + '" data-open="' + id + '" title="' + escapeHtml(parts[0]) + '"><span class="sic">' + r.icon + '</span>' +
         '<span class="slbl">' + escapeHtml(parts[0]) + (parts[1] ? ' <small>· ' + escapeHtml(parts[1]) + '</small>' : '') + '</span>' + due + '</button>';
+      });
     });
 
     var dark = document.body.classList.contains("dark");
@@ -16750,8 +16807,22 @@ var APP_VERSION = "2026-11-30.3";
     renderVocabDueBadge();
     renderLtBadge();
     renderProgress();
-    replaceView({ view:"home", i:0 });
-    armHomeGuard();
+    // Открыли с хэшем (F5, «Обновить», закладка) — вернуть тот же экран и
+    // вкладку. Запись уже в истории: i берём у неё, чтобы «назад» и goHome
+    // шли как раньше. Без хэша или с неизвестным — главная, как всегда.
+    var startView = parseHash();
+    if(startView){
+      var keepI = (history.state && history.state.pt && history.state.pt.i) || 0;
+      startView.i = keepI;
+      renderView(startView);
+      try{ history.replaceState({pt:startView}, "", viewHash(startView)); }catch(e){}
+      noAutoScroll();
+      navCurrent = startView;
+      if(keepI === 0) armHomeGuard();
+    } else {
+      replaceView({ view:"home", i:0 });
+      armHomeGuard();
+    }
   })();
 
   function addPaneNext(screen, fromSel, toPane, label){
