@@ -650,6 +650,25 @@
   @keyframes speakPulse{50%{opacity:0.45;}}
   @media (prefers-reduced-motion:reduce){ .speak.playing{animation:none;} }
   .audio-note{font-size:0.78rem; color:var(--muted); margin:0 0 12px;}
+  /* 🔊 у примеров в правилах: маленькая круглая, прозрачная — на любой плашке видна */
+  .speak.speak-rule{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; margin:0 0 0 6px;
+    border:1.5px solid var(--line,#CFD8D4); border-radius:50%; font-size:0.66rem; opacity:0.85; vertical-align:middle;
+    font-family:var(--font-ru); font-weight:400; font-style:normal; letter-spacing:0; text-transform:none; line-height:1;}
+  body.dark .speak.speak-rule{border-color:#4A5A53;}
+  .speak.speak-rule.playing{border-color:var(--base); opacity:1;}
+  .rule-all{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:-4px 0 16px;}
+  .rule-all-btn{font-family:var(--font-ru); font-size:0.74rem; font-weight:600; padding:4px 11px; border:1px solid var(--line,#CFD8D4);
+    border-radius:999px; background:none; color:var(--muted); cursor:pointer;}
+  body.dark .rule-all-btn{border-color:#3A4741;}
+  .rule-all-btn.playing{border-color:var(--base); color:var(--ink);}
+  .rule-all-cap{font-family:var(--font-ru); font-size:0.78rem; color:var(--muted);}
+  .rule-voice-hint{font-family:var(--font-ru); font-size:0.8rem; line-height:1.45; color:var(--muted); margin:0 0 12px;}
+  .rule-voice-hint .rv-line{display:flex; justify-content:space-between; gap:8px; align-items:flex-start;}
+  .rule-voice-hint .rv-how{background:none; border:none; padding:0; font:inherit; color:var(--base); text-decoration:underline; cursor:pointer;}
+  body.dark .rule-voice-hint .rv-how{color:#5FBF97;}
+  .rule-voice-hint .rv-close{background:none; border:none; padding:0 4px; font-size:1.1rem; line-height:1; color:var(--muted); cursor:pointer;}
+  .rule-voice-hint .rv-steps{margin-top:4px;}
+  .rule-voice-hint .rv-steps[hidden]{display:none;}
 
   /* ---------- ЗАДАНИЯ ---------- */
   .quiz-instruction{font-size:0.86rem; color:var(--muted); margin:0 0 14px;}
@@ -1366,7 +1385,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-11-30.4";
+var APP_VERSION = "2026-11-30.5";
 </script>
 
 <script>
@@ -9684,6 +9703,7 @@ var APP_VERSION = "2026-11-30.4";
     // Z5: подписи и колонка слов рисуются кодом и язык сами не меняют.
     renderCrumbs();
     document.querySelectorAll(".topic-screen[data-prepared]").forEach(buildWordsCol);
+    document.querySelectorAll(".topic-screen[data-prepared]").forEach(syncRuleVoice);
     relabelImages();
     renderBairro();
   }
@@ -11090,6 +11110,7 @@ var APP_VERSION = "2026-11-30.4";
   }
   function stopAll(){
     if(revListenBtn) revListenReset();
+    if(ruleAllBtn) ruleAllReset();
     stopSound();
   }
 
@@ -11154,6 +11175,7 @@ var APP_VERSION = "2026-11-30.4";
   // кнопки «медленнее» применяется к нему через playbackRate.
   function speak(text, rate, audio, btn){
     if(revListenBtn) revListenReset();
+    if(ruleAllBtn) ruleAllReset();
     stopSound();
     var tok = playTok;
     if(btn){
@@ -11189,11 +11211,11 @@ var APP_VERSION = "2026-11-30.4";
     return clone.textContent.replace(/\s+/g," ").trim();
   }
 
-  function addSpeakButton(host, text){
+  function addSpeakButton(host, text, cls){
     if(!host || host.querySelector(":scope > .speak")) return;
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "speak";
+    b.className = "speak" + (cls ? " " + cls : "");
     b.dataset.say = text;
     if(host.dataset.audio) b.dataset.audio = host.dataset.audio;
     b.title = L("Прослушать","Listen");
@@ -11223,7 +11245,152 @@ var APP_VERSION = "2026-11-30.4";
     if(ptVoice) screen.querySelectorAll(".shift-say").forEach(function(h){
       addSpeakButton(h, h.dataset.sayText);
     });
+    syncRuleVoice(screen);
   }
+
+  /* ---------- 🔊 в правилах (30.11) ----------
+     У португальских примеров вкладки Regra — 🔊, на блок примеров — «▶ Все
+     примеры» (очередью, с паузой, чтобы повторить вслух). Озвучивается только
+     португальское, русские объяснения — нет (эффект избыточности). Кнопки
+     рисуются кодом и только при голосе pt-PT или файле data-audio: в правилах
+     учат окончания (-agem, безударное -e), бразильское произношение им вредит
+     (для реплик pickVoice по-прежнему откатывается на pt-BR). Если есть только
+     pt-BR — одна тихая строка с подсказкой, как поставить европейский голос. */
+  var RULE_SEL = ".pt, .p-big, .sound-ex, .sound-when b, ul.examples li";
+  var RULE_HINT_KEY = "ptRuleVoiceHintV1", RULE_QUEUE_MAX = 12, RULE_GAP_MS = 1200;
+  var RULE_PRONOUNS = ["eu", "tu", "ele", "ela", "você", "nós", "vós", "eles", "elas", "vocês", "a gente"];
+  var LATIN_RUN =/[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'’\- ]*/g;
+
+  function ruleVoiceEu(){ return !!ptVoice && /pt[-_]?PT/i.test(ptVoice.lang || ""); }
+
+  // Португальский текст примера без русского (и английского) пояснения. Язык
+  // берём из исходной разметки (ruHtml): в EN у ячейки с data-en лежит
+  // английское пояснение, отделить его от португальского по буквам нельзя.
+  function ruleSayText(el){
+    var box = document.createElement("div");
+    box.innerHTML = el.dataset.ruHtml !== undefined ? el.dataset.ruHtml : el.innerHTML;
+    box.querySelectorAll(".speak").forEach(function(x){ x.remove(); });
+    box.querySelectorAll("br").forEach(function(b){ b.replaceWith(document.createTextNode(", ")); });
+    var t = box.textContent.replace(/\s+/g, " ").trim();
+    if(/[Ѐ-ӿ]/.test(t)){
+      var q = t.indexOf("«");
+      if(q > 0) t = t.slice(0, q);   // «слово «чтение» — пояснение»: слово до первой кавычки
+      else t = (t.match(LATIN_RUN) || []).map(function(r){ return r.trim(); }).filter(Boolean).join(", ");
+    }
+    t = t.replace(/[()\[\]«»"]/g, "").replace(/\s*(?:\/|→|\+|=|·|—)\s*/g, ", ")
+         .replace(/(?:,\s*){2,}/g, ", ").replace(/\s+/g, " ").replace(/^[\s,.\-]+|[\s,]+$/g, "");
+    // Окончания и обрывки («-agem», «-o») не произносят: голос прочтёт их буквами.
+    if(!/[A-Za-zÀ-ÿ]/.test(t) || /^-/.test(box.textContent.trim())) return "";
+    // Колонка местоимений в таблицах спряжения — не пример: форма рядом звучит сама.
+    if(t.split(/\s*,\s*/).every(function(w){ return RULE_PRONOUNS.indexOf(w.toLowerCase()) !== -1; })) return "";
+    return t;
+  }
+
+  function ruleHintDismissed(){ try{ return localStorage.getItem(RULE_HINT_KEY) === "1"; }catch(e){ return false; } }
+
+  function syncRuleVoice(screen){
+    var pane = screen.querySelector(".pane-rule");
+    if(!pane) return;
+    var eu = ruleVoiceEu();
+    pane.querySelectorAll(RULE_SEL).forEach(function(el){
+      if(el.querySelector(":scope > .speak-rule")) return;
+      var say = ruleSayText(el);
+      if(!say) return;
+      // Короткое слово внутри фразы — не отдельный пример: тап уже переводит,
+      // а кнопка у каждого слова превратила бы абзац в частокол.
+      var inline = el.tagName === "SPAN" && el.classList.contains("pt");
+      if(inline && say.split(/\s+/).length < 3) return;
+      if(!eu && !el.dataset.audio) return;
+      addSpeakButton(el, say, "speak-rule");
+    });
+    if(!eu) pane.querySelectorAll(".speak-rule:not([data-audio])").forEach(function(b){ b.remove(); });
+    pane.querySelectorAll(".speak-rule:not(.playing)").forEach(function(b){ b.title = L("Прослушать", "Listen"); });
+
+    // «▶ Все примеры» под таблицей, списком примеров, блоком звуков.
+    pane.querySelectorAll(":scope > table, :scope > ul.examples, :scope > .sound-list, :scope > .reading-block").forEach(function(c){
+      var n = c.querySelectorAll(".speak-rule").length;
+      var nx = c.nextElementSibling;
+      var node = nx && nx.classList.contains("rule-all") ? nx : null;
+      if(n < 3){ if(node) node.remove(); return; }
+      if(!node){
+        node = document.createElement("div");
+        node.className = "rule-all";
+        node.innerHTML = '<button type="button" class="rule-all-btn"></button><span class="rule-all-cap"></span>';
+        c.insertAdjacentElement("afterend", node);
+      }
+      node._src = c;
+      var btn = node.querySelector(".rule-all-btn");
+      if(!btn.classList.contains("playing"))
+        btn.textContent = n > RULE_QUEUE_MAX ? L("▶ Первые " + RULE_QUEUE_MAX + " примеров", "▶ First " + RULE_QUEUE_MAX + " examples")
+                                             : L("▶ Все примеры", "▶ All examples");
+      node.querySelector(".rule-all-cap").textContent = L("Скажи вслух за голосом", "Say it aloud after the voice");
+    });
+
+    // Есть только бразильский голос: одна тихая строка, закрывается и не возвращается.
+    var hint = pane.querySelector(":scope > .rule-voice-hint");
+    if(!ptVoice || eu || ruleHintDismissed() || !pane.querySelector(RULE_SEL)){ if(hint) hint.remove(); return; }
+    if(!hint){
+      hint = document.createElement("div");
+      hint.className = "rule-voice-hint";
+      pane.insertBefore(hint, pane.firstChild);
+    }
+    var open = hint.querySelector(".rv-steps") && !hint.querySelector(".rv-steps").hidden;
+    hint.innerHTML = '<div class="rv-line"><span>' + L("Чтобы слушать примеры, поставь европейский голос: ", "To hear the examples, install a European Portuguese voice: ") +
+      '<button type="button" class="rv-how">' + L("как это сделать", "how") + '</button></span>' +
+      '<button type="button" class="rv-close" aria-label="' + L("Закрыть", "Close") + '" title="' + L("Больше не показывать", "Do not show again") + '">×</button></div>' +
+      '<div class="rv-steps"' + (open ? '' : ' hidden') + '>' +
+      L("Windows: Параметры → Время и язык → Речь → Добавить голоса → Português (Portugal).<br>Android: Google Синтез речи → португальский (Португалия).",
+        "Windows: Settings → Time &amp; language → Speech → Add voices → Português (Portugal).<br>Android: Google Text-to-speech → Portuguese (Portugal).") + '</div>';
+  }
+
+  var ruleAllBtn = null;
+  function ruleAllReset(){
+    document.querySelectorAll(".speak-rule.playing").forEach(function(x){ x.classList.remove("playing"); });
+    if(!ruleAllBtn) return;
+    var b = ruleAllBtn; ruleAllBtn = null;
+    b.classList.remove("playing");
+    var sc = b.closest(".topic-screen");
+    if(sc) syncRuleVoice(sc);
+  }
+  // Очередь: пример → пауза (его длительность + 1,2 с, чтобы повторить вслух) → следующий.
+  function ruleAll(btn){
+    var was = btn.classList.contains("playing");
+    stopAll();
+    if(was) return;
+    var node = btn.closest(".rule-all");
+    var items = node && node._src ? [].slice.call(node._src.querySelectorAll(".speak-rule")).slice(0, RULE_QUEUE_MAX) : [];
+    if(!items.length) return;
+    ruleAllBtn = btn;
+    btn.classList.add("playing");
+    btn.textContent = L("■ Стоп", "■ Stop");
+    var tok = playTok;
+    function step(k){
+      if(tok !== playTok) return;
+      document.querySelectorAll(".speak-rule.playing").forEach(function(x){ x.classList.remove("playing"); });
+      if(k >= items.length){ ruleAllReset(); return; }
+      var b = items[k], t0 = Date.now();
+      b.classList.add("playing");
+      try{ b.scrollIntoView({block:"nearest"}); }catch(e){}
+      function done(){
+        if(tok !== playTok) return;
+        setTimeout(function(){ step(k + 1); }, (Date.now() - t0) + RULE_GAP_MS);
+      }
+      if(b.dataset.audio) playFile(b.dataset.audio, 1, done, function(){ if(tok === playTok) speakTts(b.dataset.say, 0.9, done); });
+      else speakTts(b.dataset.say, 0.9, done);
+    }
+    step(0);
+  }
+  document.addEventListener("click", function(e){
+    var all = e.target.closest && e.target.closest(".rule-all-btn");
+    if(all){ ruleAll(all); return; }
+    var how = e.target.closest && e.target.closest(".rv-how");
+    if(how){ var st = how.closest(".rule-voice-hint").querySelector(".rv-steps"); st.hidden = !st.hidden; return; }
+    var cl = e.target.closest && e.target.closest(".rv-close");
+    if(cl){
+      try{ localStorage.setItem(RULE_HINT_KEY, "1"); }catch(x){}
+      document.querySelectorAll(".rule-voice-hint").forEach(function(h){ h.remove(); });
+    }
+  });
 
   function initAudio(){
     if(!("speechSynthesis" in window)) { voiceChecked = true; document.querySelectorAll(".topic-screen[data-prepared]").forEach(addSpeakButtons); return; }

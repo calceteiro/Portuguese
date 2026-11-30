@@ -282,3 +282,49 @@ async function checkLeituras() {
   console.log(out.join('\n'));
   return out;
 }
+
+/* ---------------------------------------------------------------------------
+ * 5. 🔊 В ПРАВИЛАХ
+ *
+ * Кнопки у португальских примеров вкладки Regra рисуются кодом и только при
+ * европейском голосе (или файле data-audio). Проверка подставляет голоса и
+ * смотрит три состояния: pt-PT — в каждой теме есть озвучиваемый пример и
+ * «Все примеры»; только pt-BR — кнопок нет, строка-подсказка есть; голоса
+ * нет — ничего. Заодно: в тексте для озвучки нет кириллицы.
+ *
+ * Вызов: checkRuleSpeak()   (в русском режиме: в EN закрытые темы не открываются;
+ * страницу перезагружать не нужно, настоящий getVoices возвращается в конце)
+ * -------------------------------------------------------------------------*/
+function checkRuleSpeak() {
+  const out = [];
+  const ss = window.speechSynthesis;
+  const real = ss.getVoices;
+  const setVoices = (langs) => { ss.getVoices = () => langs.map((l) => ({ lang: l, name: 'fake ' + l })); if (ss.onvoiceschanged) ss.onvoiceschanged(); };
+  const ids = [...document.querySelectorAll('.topic-row[data-open]')].map((r) => r.dataset.open);
+  const open = () => ids.forEach((id) => { document.querySelector(`.topic-row[data-open="${id}"]`).click(); });
+  localStorage.removeItem('ptRuleVoiceHintV1');
+
+  setVoices(['pt-PT']);
+  open();
+  ids.forEach((id) => {
+    const s = document.getElementById('screen-' + id);
+    const n = s.querySelectorAll('.pane-rule .speak-rule').length;
+    // rev04: в правилах главы только отдельные слова в подсказке — кнопок нет по замыслу.
+    if (!n && id !== 'rev04') out.push(`${id}: pt-PT, а озвучиваемых примеров нет`);
+    s.querySelectorAll('.speak-rule').forEach((b) => { if (/[\u0400-\u04FF]/.test(b.dataset.say)) out.push(`${id}: кириллица в озвучке «${b.dataset.say}»`); });
+  });
+  setVoices(['pt-BR']);
+  ids.forEach((id) => {
+    const s = document.getElementById('screen-' + id);
+    if (s.querySelector('.pane-rule .speak-rule:not([data-audio])')) out.push(`${id}: pt-BR, а кнопки остались`);
+    if (!s.querySelector('.pane-rule > .rule-voice-hint')) out.push(`${id}: pt-BR, а подсказки про европейский голос нет`);
+  });
+  setVoices([]);
+  ids.forEach((id) => {
+    const s = document.getElementById('screen-' + id);
+    if (s.querySelector('.pane-rule .speak-rule:not([data-audio]), .pane-rule .rule-voice-hint')) out.push(`${id}: голоса нет, а кнопки или подсказка на месте`);
+  });
+  ss.getVoices = real;
+  console.log(out.length ? out.join('\n') : 'Правила: pt-PT — кнопки везде, pt-BR — подсказка, без голоса — тишина.');
+  return out;
+}
