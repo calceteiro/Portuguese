@@ -1,0 +1,429 @@
+{
+  "version": "2026-11-30",
+  "about": "Банк контрольного среза «Где я относительно A1»: 41 задание, за раз — 15, ~15 минут. Весь португальский взят дословно из курса (qbuild, реплики тем и глав, сцены Diálogos, «Переделай фразу» Z8, Frases); у каждого задания source говорит откуда. Нового португальского текста нет. Варианты в ear — переводы реплик из той же сцены или темы. Задания с соседкой и кузеном (имена меняются) не брались.",
+  "types": {
+    "qbuild": "Сначала поле «Напиши сам»; «Не помню» → банк: слова answer + extras (2 лишних); в банке «Показать ответ». Как Z1 / Z8, движок initBuild / buildOk / revealBuild. Сверка — partNorm с answer или любым alt; совпадение по partFlat — «знаки».",
+    "blank": "Поле в фразе; подсказка hint видна всегда после поля (правило ROADMAP: у пропуска всегда видно, что вписывать). Сверка — partNorm, регистр не важен, «знаки» засчитываются с пометкой.",
+    "mc": "Выбор из трёх; один ответ, без второй попытки. В выборке не больше 5 из 15.",
+    "ear": "Реплика только звучит (audio → assets/audio/<id>.mp3, иначе TTS через speak), текст скрыт; «🔊 Ещё раз» и «🐢 Медленнее» есть; выбрать перевод из трёх. Движок earOpts / earListenHtml (Z7). Без голоса pt и без audio задание не выдаётся.",
+    "shift": "«Переделай фразу» как Z8: исходная фраза src, подсказка cue, ученик пишет новую; «Не помню» → банк из слов answers[0] + extras."
+  },
+  "grading": {
+    "ok": "typed, accent («знаки») или bank (собрано из слов — это ступень «Собираю», планка A1) — верно; shown («Показать ответ») и неверный выбор — неверно",
+    "store": "ptSrezV1 = {runs:[{ts, items:[{id, canDo, ok, how}]}]}, хранить 6 последних прогонов; how — typed | accent | bank | shown | pick",
+    "show": "Итог: «N из 15» мелко; крупно — пункты can-do, затронутые срезом: ✓ держится (≥50% верных по пункту) / ↺ стоит повторить (<50%) со ссылкой на тему или сцену из source. Без сравнения с прошлым срезом, без очков."
+  },
+  "selection": {
+    "size": 15,
+    "offer": "Предлагать, когда с последнего среза прошло ≥14 дней, или срезов не было и topicStage ≥1 хотя бы у 4 тем.",
+    "eligible": "Все requires выполнены: topics — topicStage ≥1; revs — запись в ptRevV1 есть; scenes — в ptDialogV1[id] есть хоть один режим. Для ear ещё нужен голос pt или поле audio.",
+    "lastTouch": "Для темы — max(ptProgressV1[t].ts, ptPartV1[t][*].ts, ptListenV1[t][*].ts, ptShiftV1[t].ts); для главы — max(ptRevV1[id].quiz.ts, ptListenV1[id][*].ts); у сцен дат нет (пока не появится ptEarLogV1) — считать нетронутыми. lastTouch задания — самая поздняя из его requires.",
+    "order": [
+      "1. Отбросить задания, верно решённые в последнем срезе, если без них остаётся ≥15 подходящих (ротация).",
+      "2. Свежесть = дни с lastTouch задания (без даты — 30). Сначала задания со свежестью ≥3 дней — темы, которые ученик не повторял последние дни; если их меньше 15, добрать остальными по убыванию свежести.",
+      "3. Внутри — по убыванию свежести, равные — случайно.",
+      "4. Ограничения при наборе: mc ≤5; ear 3–5 (если ear вообще доступны); не больше 2 заданий на один пункт can-do; хотя бы по одному на каждый навык, где есть подходящие задания; задание, которое нарушает ограничение, пропускается.",
+      "5. Перемешать (интерливинг): два подряд не из одного пункта can-do и не из одного source.id."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "s01", "type": "qbuild", "canDo": "fala.cafe",
+      "requires": { "scenes": ["cafe"] },
+      "source": { "kind": "scene", "id": "cafe", "step": 1 },
+      "ru": "Утро, кафе. Поздоровайся и закажи один кофе.",
+      "en": "Morning, a café. Say hello and order one coffee.",
+      "answer": "Bom dia. Um café, se faz favor.",
+      "alt": ["Bom dia. Um café, por favor."],
+      "extras": ["chá", "obrigado"]
+    },
+    {
+      "id": "s02", "type": "qbuild", "canDo": "fala.escudo",
+      "requires": { "scenes": ["cafe"] },
+      "source": { "kind": "scene", "id": "cafe", "step": 4 },
+      "ru": "Сумму на слух ты не разобрал. Попроси повторить.",
+      "en": "You didn't catch the total. Ask them to repeat it.",
+      "answer": "Pode repetir, se faz favor?",
+      "alt": ["Pode repetir, por favor?"],
+      "extras": ["falar", "mais"]
+    },
+    {
+      "id": "s03", "type": "qbuild", "canDo": "fala.escudo",
+      "requires": { "scenes": ["rua"] },
+      "source": { "kind": "scene", "id": "rua", "step": 2 },
+      "ru": "Ты не поймал одно слово — semáforos. Спроси, что оно значит.",
+      "en": "You missed one word — semáforos. Ask what it means.",
+      "answer": "O que significa semáforos?",
+      "extras": ["como", "é"]
+    },
+    {
+      "id": "s04", "type": "ear", "canDo": "escuta.servico",
+      "requires": { "scenes": ["cafe"] },
+      "source": { "kind": "scene", "id": "cafe", "step": 3, "who": "npc" },
+      "pt": "É para levar ou para aqui?",
+      "audio": "cafe-03-npc",
+      "options": ["С собой или здесь?", "Что-нибудь ещё?", "Пакет нужен?"],
+      "optionsEn": ["To take away or to have here?", "Anything else?", "Do you need a bag?"],
+      "answer": 0
+    },
+    {
+      "id": "s05", "type": "ear", "canDo": "escuta.numeros",
+      "requires": { "scenes": ["cafe"], "topics": ["numeros"] },
+      "source": { "kind": "scene", "id": "cafe", "step": 4, "who": "npc" },
+      "pt": "Com certeza. São dois euros e quarenta.",
+      "audio": "cafe-04-npc",
+      "options": ["Конечно. С вас два евро сорок.", "С вас двенадцать евро тридцать.", "С вас семь восемьдесят."],
+      "optionsEn": ["Of course. That is two euros forty.", "That's twelve euros thirty.", "That's seven eighty."],
+      "answer": 0
+    },
+    {
+      "id": "s06", "type": "ear", "canDo": "escuta.servico",
+      "requires": { "scenes": ["caixa"] },
+      "source": { "kind": "scene", "id": "caixa", "step": 3, "who": "npc" },
+      "pt": "Contribuinte?",
+      "options": ["Налоговый номер?", "Пакет нужен?", "Это всё?"],
+      "optionsEn": ["Tax number?", "Do you need a bag?", "Is that all?"],
+      "answer": 0
+    },
+    {
+      "id": "s07", "type": "mc", "canDo": "fala.loja",
+      "requires": { "scenes": ["cafe"] },
+      "source": { "kind": "scene", "id": "cafe", "step": 5, "note": "верный ответ сцены и два её неверных варианта" },
+      "ru": "Как спросить, принимают ли здесь карту?",
+      "en": "How do you ask whether they take cards?",
+      "options": ["Aceita multibanco?", "Tem multibanco?", "Posso pagar?"],
+      "answer": 0
+    },
+    {
+      "id": "s08", "type": "qbuild", "canDo": "fala.saudar",
+      "requires": { "scenes": ["cafe"] },
+      "source": { "kind": "scene", "id": "cafe", "step": 6 },
+      "ru": "Расплатился. Поблагодари и попрощайся, как местные: пожелай хорошего продолжения.",
+      "en": "You've paid. Thank them and say goodbye the local way: wish them a good rest of the day.",
+      "answer": "Obrigado. Boa continuação!",
+      "alt": ["Obrigada. Boa continuação!"],
+      "extras": ["adeus", "dia"]
+    },
+    {
+      "id": "s09", "type": "mc", "canDo": "fala.saudar",
+      "requires": { "topics": ["alfabeto"] },
+      "source": { "kind": "frases", "id": "fr-cortesia", "note": "Bom dia — ровно до 12:00" },
+      "ru": "12:30, ты заходишь в магазин. Как поздороваться?",
+      "en": "It's 12:30 and you walk into a shop. How do you greet them?",
+      "options": ["Boa tarde.", "Bom dia.", "Boa noite."],
+      "answer": 0
+    },
+    {
+      "id": "s10", "type": "blank", "canDo": "fala.saudar",
+      "requires": { "topics": ["nasais"] },
+      "source": { "kind": "topic", "id": "nasais", "where": "диалог, реплики 5–6" },
+      "pt": "— Muito obrigada! — De ___. Até logo!",
+      "answer": "nada",
+      "hint": "(«не за что» — второе слово)",
+      "hintEn": "(«you're welcome» — the second word)"
+    },
+    {
+      "id": "s11", "type": "qbuild", "canDo": "fala.apresentar",
+      "requires": { "scenes": ["conhecer"] },
+      "source": { "kind": "scene", "id": "conhecer", "step": 3 },
+      "ru": "Тебя спросили, чем занимаешься. Скажи, что учишься в университете.",
+      "en": "Someone asks what you do. Say you study at the university.",
+      "answer": "Estudo na universidade.",
+      "extras": ["trabalho", "casa"]
+    },
+    {
+      "id": "s12", "type": "blank", "canDo": "fala.apresentar",
+      "requires": { "topics": ["ser"] },
+      "source": { "kind": "topic", "id": "ser", "where": "диалог, реплика 2" },
+      "pt": "Sou o João. Sou ___ Lisboa.",
+      "answer": "de",
+      "hint": "(из)",
+      "hintEn": "(from)"
+    },
+    {
+      "id": "s13", "type": "shift", "canDo": "escrita.frases",
+      "requires": { "topics": ["ser"] },
+      "source": { "kind": "z8", "id": "ser", "n": 1 },
+      "src": "A Ana é russa.",
+      "cue": "→ я (говорит Ана)",
+      "cueEn": "→ I (Ana speaking)",
+      "answers": ["Sou russa.", "Eu sou russa."],
+      "tr": "Я русская.",
+      "trEn": "I'm Russian.",
+      "extras": ["és", "russo"]
+    },
+    {
+      "id": "s14", "type": "ear", "canDo": "escuta.pessoal",
+      "requires": { "scenes": ["conhecer"] },
+      "source": { "kind": "scene", "id": "conhecer", "step": 2, "who": "npc" },
+      "pt": "De onde é que és?",
+      "options": ["А ты откуда?", "А чем занимаешься?", "Здорово! А Лиссабон нравится?"],
+      "optionsEn": ["Where are you from?", "And what do you do?", "Nice! And do you like Lisbon?"],
+      "answer": 0
+    },
+    {
+      "id": "s15", "type": "qbuild", "canDo": "fala.caminho",
+      "requires": { "scenes": ["rua"] },
+      "source": { "kind": "scene", "id": "rua", "step": 1 },
+      "ru": "Человек на улице обернулся. Спроси, где станция метро.",
+      "en": "A passer-by has turned round. Ask where the metro station is.",
+      "answer": "Onde é a estação de metro, se faz favor?",
+      "alt": ["Onde é a estação de metro, por favor?"],
+      "extras": ["perto", "aqui"]
+    },
+    {
+      "id": "s16", "type": "ear", "canDo": "fala.caminho",
+      "requires": { "scenes": ["rua"] },
+      "source": { "kind": "scene", "id": "rua", "step": 2, "who": "npc" },
+      "pt": "É já ali. Vira à direita nos semáforos.",
+      "options": ["Да вот прямо там. Поверните направо у светофора.", "Нет, пять минут пешком.", "Именно. Направо, а потом всё время прямо."],
+      "optionsEn": ["It's just there. Turn right at the traffic lights.", "No, it's five minutes on foot.", "That's it. Right, and then straight on."],
+      "answer": 0
+    },
+    {
+      "id": "s17", "type": "blank", "canDo": "fala.caminho",
+      "requires": { "topics": ["preposicoes"] },
+      "source": { "kind": "z8", "id": "preposicoes", "n": 2 },
+      "pt": "O museu é ao lado ___ ponte.",
+      "answer": "da",
+      "hint": "(de + a)",
+      "hintEn": "(de + a)"
+    },
+    {
+      "id": "s18", "type": "qbuild", "canDo": "fala.casa",
+      "requires": { "topics": ["preposicoes"] },
+      "source": { "kind": "qbuild", "id": "preposicoes" },
+      "ru": "Собери фразу: «Книга на столе».",
+      "en": "Build the sentence: «The book is on the table».",
+      "answer": "O livro está sobre a mesa",
+      "alt": ["O livro está na mesa"],
+      "extras": ["cama", "é"]
+    },
+    {
+      "id": "s19", "type": "mc", "canDo": "fala.casa",
+      "requires": { "topics": ["negacao"] },
+      "source": { "kind": "z8", "id": "negacao", "n": 4 },
+      "ru": "Как сказать: «В кондитерской никого нет»?",
+      "en": "How do you say «There's nobody in the pastry shop»?",
+      "options": ["Não há ninguém na pastelaria.", "Não há alguém na pastelaria.", "Há ninguém na pastelaria."],
+      "answer": 0
+    },
+    {
+      "id": "s20", "type": "blank", "canDo": "fala.casa",
+      "requires": { "topics": ["ter"] },
+      "source": { "kind": "topic", "id": "ter", "where": "диалог, реплика 3" },
+      "pt": "___ uma pastelaria aqui perto.",
+      "answer": "Há",
+      "hint": "(есть — о том, что где-то имеется)",
+      "hintEn": "(there is)"
+    },
+    {
+      "id": "s21", "type": "shift", "canDo": "escrita.frases",
+      "requires": { "topics": ["estar"] },
+      "source": { "kind": "z8", "id": "estar", "n": 1 },
+      "src": "Estou cansada.",
+      "cue": "→ мы (Ана и Жуан)",
+      "cueEn": "→ we (Ana and João)",
+      "answers": ["Estamos cansados.", "Nós estamos cansados."],
+      "tr": "Мы устали.",
+      "trEn": "We're tired.",
+      "extras": ["cansadas", "estão"]
+    },
+    {
+      "id": "s22", "type": "shift", "canDo": "fala.registo",
+      "requires": { "topics": ["pronomes"] },
+      "source": { "kind": "z8", "id": "pronomes", "n": 5 },
+      "src": "Como está?",
+      "cue": "→ ты (другу)",
+      "cueEn": "→ informal you (to a friend)",
+      "answers": ["Como estás?", "Como estás tu?"],
+      "tr": "Как ты?",
+      "trEn": "How are you?",
+      "extras": ["estão", "bem"]
+    },
+    {
+      "id": "s23", "type": "mc", "canDo": "fala.registo",
+      "requires": { "topics": ["pronomes"] },
+      "source": { "kind": "topic", "id": "pronomes", "where": "диалог 1, реплика 1 и Z8 n5" },
+      "ru": "Пожилой соседке на лестнице: «Как вы?»",
+      "en": "To an older neighbour on the stairs: «How are you?»",
+      "options": ["Como está?", "Como estás?", "Tudo bem, e tu?"],
+      "answer": 0
+    },
+    {
+      "id": "s24", "type": "qbuild", "canDo": "fala.dia",
+      "requires": { "topics": ["verbosar"] },
+      "source": { "kind": "topic", "id": "verbosar", "where": "диалог, реплика 5" },
+      "ru": "Расскажи про свой рабочий день: «Начинаю в девять и остаюсь до шести».",
+      "en": "Describe your working day: «I start at nine and stay until six».",
+      "answer": "Começo às nove e fico até às seis.",
+      "extras": ["sete", "trabalho"]
+    },
+    {
+      "id": "s25", "type": "blank", "canDo": "fala.dia",
+      "requires": { "topics": ["reflexivos"] },
+      "source": { "kind": "topic", "id": "reflexivos", "where": "диалог, реплика 4" },
+      "pt": "___-me às oito.",
+      "answer": "Levanto",
+      "hint": "(встаю — levantar-se, я)",
+      "hintEn": "(I get up — levantar-se)"
+    },
+    {
+      "id": "s26", "type": "qbuild", "canDo": "fala.dia",
+      "requires": { "topics": ["irregularesi"] },
+      "source": { "kind": "qbuild", "id": "irregularesi" },
+      "ru": "Собери фразу: «Хочешь пойти в кино?»",
+      "en": "Build the sentence: «Do you want to go to the cinema?»",
+      "answer": "Queres ir ao cinema",
+      "extras": ["vais", "hoje"]
+    },
+    {
+      "id": "s27", "type": "qbuild", "canDo": "fala.combinar",
+      "requires": { "topics": ["irinfinitivo"] },
+      "source": { "kind": "qbuild", "id": "irinfinitivo" },
+      "ru": "Собери фразу: «Завтра я буду работать дома».",
+      "en": "Build the sentence: «Tomorrow I'm going to work from home».",
+      "answer": "Amanhã vou trabalhar em casa",
+      "extras": ["trabalho", "no"]
+    },
+    {
+      "id": "s28", "type": "blank", "canDo": "fala.combinar",
+      "requires": { "topics": ["numeros"] },
+      "source": { "kind": "topic", "id": "numeros", "where": "диалог, реплика 3" },
+      "pt": "A aula é ___ dez, não é?",
+      "answer": "às",
+      "hint": "(в — о времени: a + as)",
+      "hintEn": "(at — for time: a + as)"
+    },
+    {
+      "id": "s29", "type": "shift", "canDo": "fala.combinar",
+      "requires": { "topics": ["numeros"] },
+      "source": { "kind": "z8", "id": "numeros", "n": 5 },
+      "src": "O autocarro é às nove e um quarto.",
+      "cue": "→ 9:30",
+      "cueEn": "→ 9:30",
+      "answers": ["O autocarro é às nove e meia."],
+      "tr": "Автобус в половине десятого.",
+      "trEn": "The bus is at half past nine.",
+      "extras": ["dez", "quarto"]
+    },
+    {
+      "id": "s30", "type": "ear", "canDo": "escuta.numeros",
+      "requires": { "topics": ["numeros"] },
+      "source": { "kind": "topic", "id": "numeros", "where": "диалог, реплика 5" },
+      "pt": "Um euro e vinte. Tenho dois euros, o troco é oitenta cêntimos.",
+      "options": ["Евро двадцать. У меня два евро, сдача восемьдесят центов.", "Семьдесят центов.", "Двенадцать тридцать. Картой или наличными?"],
+      "optionsEn": ["One euro twenty. I've got two euros, the change is eighty cents.", "Seventy cents.", "Twelve thirty. Card or cash?"],
+      "answer": 0
+    },
+    {
+      "id": "s31", "type": "ear", "canDo": "escuta.dialogo",
+      "requires": { "topics": ["estar"] },
+      "source": { "kind": "topic", "id": "estar", "where": "диалог, реплика 2" },
+      "pt": "Estou no restaurante, perto da praia. E tu?",
+      "options": ["Я в ресторане, рядом с пляжем. А ты?", "Я дома. Я устала.", "Ладно. Ресторан открыт допоздна!"],
+      "optionsEn": ["I'm at the restaurant, near the beach. And you?", "I'm at home. I'm tired.", "OK. The restaurant is open until late!"],
+      "answer": 0
+    },
+    {
+      "id": "s32", "type": "ear", "canDo": "escuta.dialogo",
+      "requires": { "revs": ["rev08"] },
+      "source": { "kind": "rev", "id": "rev08", "where": "диалог, реплика 5" },
+      "pt": "Hoje não, está fechado. Mas os cafés da praça estão abertos.",
+      "audio": "rev08-d-05",
+      "options": ["Сегодня нет, закрыт. Но кафе на площади открыты.", "Нет, близко, на улице у пляжа.", "Вот, пожалуйста. Номер готов."],
+      "optionsEn": ["Not today, it's closed. But the cafés on the square are open.", "No, they're close, on the beach street.", "Here you are. The room is ready."],
+      "answer": 0
+    },
+    {
+      "id": "s33", "type": "mc", "canDo": "leitura.placas",
+      "requires": { "topics": ["estar"] },
+      "source": { "kind": "topic", "id": "estar", "where": "Palavras: aberto / fechado" },
+      "ru": "На двери кафе табличка: FECHADO. Что это значит?",
+      "en": "The sign on the café door says FECHADO. What does it mean?",
+      "options": ["закрыто", "открыто", "готово"],
+      "optionsEn": ["closed", "open", "ready"],
+      "answer": 0
+    },
+    {
+      "id": "s34", "type": "mc", "canDo": "leitura.placas",
+      "requires": { "scenes": ["tasca"] },
+      "source": { "kind": "scene", "id": "tasca", "step": 2 },
+      "ru": "На доске у таски написано: PRATO DO DIA. Что это?",
+      "en": "The board outside a tasca says PRATO DO DIA. What is it?",
+      "options": ["блюдо дня", "десерт", "счёт"],
+      "optionsEn": ["dish of the day", "dessert", "the bill"],
+      "answer": 0
+    },
+    {
+      "id": "s35", "type": "mc", "canDo": "leitura.texto",
+      "requires": { "revs": ["rev16"] },
+      "source": { "kind": "rev", "id": "rev16", "where": "две сборки из текста главы" },
+      "text": "Não está ninguém na paragem. O autocarro é às dez e um quarto.",
+      "ru": "Во сколько автобус?",
+      "en": "What time is the bus?",
+      "options": ["в 10:15", "в 10:45", "в 9:15"],
+      "optionsEn": ["at 10:15", "at 10:45", "at 9:15"],
+      "answer": 0
+    },
+    {
+      "id": "s36", "type": "mc", "canDo": "leitura.texto",
+      "requires": { "topics": ["genero"] },
+      "source": { "kind": "topic", "id": "genero", "where": "Texto · A casa da Ana, предложения 1, 2, 5" },
+      "text": "A casa da Ana é na rua do jardim. Na sala está a mesa com o computador. O telefone está na cozinha, com a chave do carro.",
+      "ru": "Где телефон?",
+      "en": "Where is the telephone?",
+      "options": ["на кухне", "в гостиной", "в машине"],
+      "optionsEn": ["in the kitchen", "in the living room", "in the car"],
+      "answer": 0
+    },
+    {
+      "id": "s37", "type": "qbuild", "canDo": "fala.farmacia",
+      "requires": { "scenes": ["farmacia"] },
+      "source": { "kind": "scene", "id": "farmacia", "step": 1 },
+      "ru": "Ты в аптеке. Скажи, что у тебя болит голова.",
+      "en": "You're at the pharmacy. Say you have a headache.",
+      "answer": "Tenho dores de cabeça.",
+      "extras": ["muita", "fome"]
+    },
+    {
+      "id": "s38", "type": "qbuild", "canDo": "fala.transporte",
+      "requires": { "scenes": ["transporte"] },
+      "source": { "kind": "scene", "id": "transporte", "step": 3 },
+      "ru": "Ты у автобуса. Спроси водителя, идёт ли он до Belém.",
+      "en": "You're at the bus. Ask the driver whether it goes to Belém.",
+      "answer": "Este autocarro vai para Belém?",
+      "extras": ["comboio", "onde"]
+    },
+    {
+      "id": "s39", "type": "shift", "canDo": "escrita.ficha",
+      "requires": { "topics": ["adjetivos"] },
+      "source": { "kind": "z8", "id": "adjetivos", "n": 6 },
+      "src": "É alemão.",
+      "cue": "→ она",
+      "cueEn": "→ she",
+      "answers": ["É alemã.", "Ela é alemã."],
+      "tr": "Она немка.",
+      "trEn": "She's German.",
+      "extras": ["alemão", "portuguesa"]
+    },
+    {
+      "id": "s40", "type": "blank", "canDo": "escrita.ficha",
+      "requires": { "topics": ["numeros"] },
+      "source": { "kind": "z8", "id": "numeros", "n": 2 },
+      "pt": "O João tem vinte e ___ anos.",
+      "answer": "dois",
+      "hint": "(два — 22 года)",
+      "hintEn": "(two — he's 22)"
+    },
+    {
+      "id": "s41", "type": "qbuild", "canDo": "fala.cafe",
+      "requires": { "scenes": ["tasca"] },
+      "source": { "kind": "scene", "id": "tasca", "step": 3 },
+      "ru": "Ты не очень голоден. Спроси, бывает ли полпорции.",
+      "en": "You're not very hungry. Ask whether they do half portions.",
+      "answer": "Há meia dose?",
+      "extras": ["uma", "tem"]
+    }
+  ]
+}
