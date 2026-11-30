@@ -234,17 +234,17 @@
 | nasais-d1-05 | ana-f | Muito obrigada! |
 | nasais-d1-06 | homem-m | De nada. Até logo! |
 
-### digrafos · тема 0.4 · диалог 1 (Ana — ana-f, João — joao-m)
+### digrafos · тема 0.4 · диалог 1 (Maria — maria-f, Paulo — homem-m; соседи Аны, с 30.11 вместо Аны и Жуана)
 
 | id | роль | текст |
 |---|---|---|
-| digrafos-d1-01 | ana-f | Olá! A chave da casa? |
-| digrafos-d1-02 | joao-m | A chave está na cozinha, na mesa. |
-| digrafos-d1-03 | ana-f | E a roupa da filha? |
-| digrafos-d1-04 | joao-m | Está na caixa, com a roupa do filho. |
-| digrafos-d1-05 | ana-f | Ah, bem. E o almoço? |
-| digrafos-d1-06 | joao-m | O almoço é na praça, com a mãe. |
-| digrafos-d1-07 | ana-f | Muito bem! Um chá, por favor. |
+| digrafos-d1-01 | maria-f | Olá! A chave da casa? |
+| digrafos-d1-02 | homem-m | A chave está na cozinha, na mesa. |
+| digrafos-d1-03 | maria-f | E a roupa da filha? |
+| digrafos-d1-04 | homem-m | Está na caixa, com a roupa do filho. |
+| digrafos-d1-05 | maria-f | Ah, bem. E o almoço? |
+| digrafos-d1-06 | homem-m | O almoço é na praça, com a mãe. |
+| digrafos-d1-07 | maria-f | Muito bem! Um chá, por favor. |
 
 ### rev04 · тема 0.1–0.4 (сводная) · диалог 1 (Empregado — empregado-m, Ana — ana-f)
 

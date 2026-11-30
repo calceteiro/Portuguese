@@ -56,7 +56,7 @@ Character reference sheet, aspect ratio 3:2, in the STYLE above. All characters 
 These are the recurring characters of the whole series. In every later image keep their faces, hair, glasses, clothes and colours exactly as on this sheet.
 ```
 
-**Rita (позже).** Подруга Аны из тем 1.1, 1.5, 2.1–2.4: в текстах её пока зовут Maria, хаб переименует. В пилот и на лист не входит. Когда понадобится, отдельным промптом с прикреплённым `cast.png`:
+**Rita (позже).** Подруга Аны из тем 1.5, 2.1–2.4 (переименована из Maria 30.11). В пилот и на лист не входит. Когда понадобится, отдельным промптом с прикреплённым `cast.png`:
 
 ```
 Add one new character in the same style as the attached sheet, standing alone on the cream background, full body, no text: RITA — 24, Portuguese, Ana's friend and fellow student. Short, energetic. Black wavy hair in a short bob, dark eyes, light-brown skin, small hoop earrings. Sage-green oversized shirt over a coral top, wide beige trousers, yellow sneakers, a crossbody bag. Lively, talkative expression. She must look clearly different from Ana and from Senhora Maria.
@@ -150,14 +150,14 @@ ANA lies on one bed reading a book, a bit tired after the journey. JOÃO stands 
 No text, no letters, no numbers anywhere.
 ```
 
-### REV04-DIA: утро Аны — рисовать после решения хаба
+### REV04-DIA: утро Аны
 
-Сначала хаб решает противоречия 1 и 2: живёт ли мать с Аной. Промпт ниже исходит из того, что живёт.
+Решено 30.11 (`plan.md`, раздел 2): мать с Аной не живёт — семья живёт на той же улице, мама зашла утром на чай; машина на улице — мамина.
 
 ```
 Use the characters exactly as on the attached character sheet; the neighbourhood is the one on the attached map. Scene in the STYLE above, aspect ratio 4:3.
 
-Morning in ANA's small yellow kitchen. ANA'S MOTHER (about 50, Russian, short light hair, a grey cardigan, kind face) sits at the table with a cup of tea and bread with butter. ANA, with her tote bag on her shoulder, is about to leave. A house key lies on the table. Through the window: the square with a bus and the small railway station, and an old red car parked in the street.
+Morning in ANA's small yellow kitchen. ANA'S MOTHER (about 50, Russian, a school teacher, short light hair, a grey cardigan, kind face), who has dropped in for morning tea, sits at the table with a cup of tea and bread with butter. ANA, with her tote bag on her shoulder, is about to leave. A house key lies on the table. Through the window: the square with a bus and the small railway station, and her mother's small car parked in the street.
 
 No text, no letters, no numbers anywhere.
 ```
@@ -294,14 +294,14 @@ Use the characters exactly as on the attached character sheet. Scene in the STYL
 Porto, a sunny day: the Douro river, colourful tall houses on the riverbank, the big iron arch bridge. ANA and JOÃO sit at a little outdoor table of a pastelaria by the river; on the table a plate with three pastries and two coffees; a backpack with bread and cheese sticking out next to João. Happy, slightly tired. No text, no letters, no numbers.
 ```
 
-### T-ESTACAO: встреча на станции (2.4) — рисовать после решения хаба
+### T-ESTACAO: встреча на станции (2.4)
 
-Сначала хаб решает противоречие 8: где Ана познакомилась с Жуаном.
+Решено 30.11: познакомились раньше, в университете; на станции у них начинается роман. Станция провинциальная, не в квартале и не в Лиссабоне; утро.
 
 ```
 Use the characters exactly as on the attached character sheet. Scene in the STYLE above, aspect ratio 4:3.
 
-A cold Friday at a small railway station. Empty tracks, no train. Many people wait on the platform in coats and scarves, looking at their phones and the empty tracks. ANA, with a travel bag, stands alone, tired after a long wait. Next to her, JOÃO (they have just met) is holding up car keys with a friendly, helpful smile. The station clock has no numbers. No departure boards, no text, no letters, no numbers.
+A cold Friday morning at a small provincial railway station. Empty tracks, no train. Many people wait on the platform in coats and scarves, looking at their phones and the empty tracks. ANA, with a travel bag, stands alone, tired after a long wait. Next to her, JOÃO (they know each other a little from the university, not a couple yet) is holding up his car keys with a friendly, helpful smile. The station clock has no numbers. No departure boards, no text, no letters, no numbers.
 ```
 
 ---
