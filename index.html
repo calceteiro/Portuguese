@@ -1346,10 +1346,11 @@
     body:has(.topic-screen.active.has-words){padding-right:calc(var(--words-w) + 2*var(--z5-gap));}
     .topic-screen.has-words > .words-col{display:block; position:fixed; top:28px; right:var(--z5-gap); width:var(--words-w); margin:0;
       max-height:calc(100vh - 56px); overflow:auto; scrollbar-width:thin; z-index:3;}
-    .topic-screen.has-words .pane-texts .reading-block.has-wordset .wordset{display:none;}
+    /* Набор прячем только там, где в Textos нечего к нему привязать. Если рядом «Почему так»
+       разбирает слова набора (mãe, irmã…), слова остаются в центре и дублируют колонку справа. */
+    .topic-screen.has-words .pane-texts .reading-block.has-wordset:not(:has(.why-note)) .wordset{display:none;}
     .topic-screen.has-words .pane-texts .reading-block.has-wordset .mini-text:not(:has(.why-note)){display:none;}
     .topic-screen.has-words .pane-texts .reading-block.has-wordset:not(:has(.why-note)) .text-label{display:none;}
-    .topic-screen.has-words .pane-texts .reading-block.has-wordset .why-note{border-top:none; margin-top:0; padding-top:0;}
     .wbox{background:var(--card); border-radius:14px; padding:14px 16px 6px; margin:0 0 14px;}
     .wbox h3{font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; display:flex; justify-content:space-between; gap:8px;}
     .wrow{display:grid; grid-template-columns:1fr auto; gap:0 6px; padding:6px 0; border-top:1px solid var(--line); align-items:center;}
@@ -1385,7 +1386,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-11-30.6";
+var APP_VERSION = "2026-12-01.1";
 </script>
 
 <script>
@@ -13475,8 +13476,6 @@ var APP_VERSION = "2026-11-30.6";
     r.pick = idx;
     if(r.opts[idx].ok) r.first++;
     partRender(st);
-    var ln = st.lines[r.i];
-    speak(ln.text, null, ln.audio);
   }
   function earNext(st){
     var r = st.earRun;
