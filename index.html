@@ -1379,6 +1379,94 @@
     .wc-note{font-size:0.8rem; color:var(--muted); margin:8px 0 0;}
   }
   @media (min-width:1440px){ :root{--z5-gap:48px;} }
+
+  /* ---------- Срез A1 и «Моё зачем» ---------- */
+  #screen-srez{padding-top:12px;}
+  #srezBody{max-width:760px;}
+  .a1-h{font-family:var(--font-ru); font-size:1.02rem; font-weight:800; margin:26px 0 10px;}
+  .a1-note{font-family:var(--font-ru); font-size:0.84rem; line-height:1.45; color:var(--muted); margin:6px 0 0;}
+  .a1-hero{display:flex; gap:16px; align-items:center; background:var(--card); border-radius:var(--radius); padding:16px 18px; margin:6px 0 0;}
+  .a1-big{display:flex; flex-direction:column; align-items:center; min-width:84px;}
+  .a1-pct{font-family:var(--font-lat); font-size:2.3rem; font-weight:800; line-height:1.05; color:var(--base);}
+  body.dark .a1-pct{color:#5FBF97;}
+  .a1-cap{font-family:var(--font-lat); font-size:0.74rem; font-weight:800; letter-spacing:0.12em; color:var(--muted);}
+  .a1-hero-t{flex:1; min-width:0;}
+  .a1-line{font-family:var(--font-ru); font-size:0.95rem; margin:0;}
+  .a1-bar{height:8px; border-radius:6px; background:var(--bg); overflow:hidden; margin:6px 0 0;}
+  .a1-bar i{display:block; height:100%; border-radius:6px; background:var(--base);}
+  body.dark .a1-bar i{background:#3FA37E;}
+  .a1-goals{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .a1-goal{background:var(--card); border-radius:12px; padding:12px 13px; min-width:0;}
+  .a1-goal-h b{font-family:var(--font-ru); font-size:0.9rem; font-weight:800;}
+  .a1-goal-n{font-family:var(--font-lat); font-size:1.05rem; font-weight:800; margin-top:4px;}
+  .a1-skill{background:var(--card); border-radius:12px; padding:11px 13px; margin:0 0 8px;}
+  .a1-skill-h{display:flex; justify-content:space-between; font-family:var(--font-ru); font-size:0.92rem;}
+  .a1-skill-h span{font-family:var(--font-lat); font-weight:800;}
+  .a1-toggle{display:inline-flex; border:1.5px solid var(--line); border-radius:10px; overflow:hidden; margin:0 0 6px;}
+  .a1-toggle button{font-family:var(--font-ru); font-size:0.82rem; font-weight:700; padding:6px 14px; border:0; background:transparent; color:var(--muted); cursor:pointer;}
+  .a1-toggle button.on{background:var(--base); color:#fff;}
+  .a1-grp{font-family:var(--font-ru); font-size:0.78rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px;}
+  .a1-list{list-style:none; margin:0; padding:0;}
+  .a1-item{display:flex; gap:11px; align-items:flex-start; background:var(--card); border-radius:12px; padding:10px 12px; margin:0 0 7px;}
+  .a1-mark{flex:0 0 auto; min-width:46px; text-align:center; font-family:var(--font-lat); font-size:0.78rem; font-weight:800; padding:3px 7px; border-radius:14px; background:var(--bg); color:var(--muted); margin-top:1px;}
+  .a1-mark.ok{background:var(--ok-tint); color:#1B6B4E;}
+  .a1-mark.redo{background:var(--bad-tint); color:#8A2A22;}
+  .a1-mark.none{background:transparent;}
+  .a1-it{min-width:0; flex:1;}
+  .a1-t{font-family:var(--font-ru); font-size:0.9rem; line-height:1.4; margin:0;}
+  .a1-tag{display:inline-block; font-family:var(--font-lat); font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:8px; border:1px solid var(--line); color:var(--muted); vertical-align:1px;}
+  .a1-sub{font-family:var(--font-ru); font-size:0.8rem; line-height:1.4; color:var(--muted); margin:4px 0 0; overflow-wrap:anywhere;}
+  .a1-sub.gap{font-size:0.76rem;}
+  .a1-next{font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--base); background:none; border:0; padding:0; cursor:pointer; text-align:left;}
+  body.dark .a1-next{color:#5FBF97;}
+  .a1-next.off{color:var(--muted); font-weight:600; cursor:default;}
+  .a1-forecast{font-family:var(--font-ru); font-size:0.92rem; margin:0;}
+  .a1-chart{width:100%; height:auto; max-width:420px; display:block; margin:10px 0 0;}
+  .a1-ax{stroke:var(--line); stroke-width:1;}
+  .a1-tx{fill:var(--muted); font-family:var(--font-lat); font-size:9px;}
+  path.a1-pth{fill:none; stroke:var(--base); stroke-width:1.5;}
+  .a1-dot{fill:var(--base);}
+  .a1-live-dot{fill:none; stroke:var(--muted); stroke-width:1.5;}
+  body.dark path.a1-pth{stroke:#5FBF97;}
+  body.dark .a1-dot{fill:#5FBF97;}
+  .a1-form{background:var(--card); border-radius:12px; padding:12px 13px; margin:0 0 10px;}
+  .a1-form label{display:block; font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--muted); margin:0 0 8px;}
+  .a1-form input, .a1-form textarea{display:block; width:100%; box-sizing:border-box; margin-top:4px; font-family:var(--font-pt); font-size:1rem; padding:8px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);}
+  .a1-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px;}
+  .a1-chips button{font-family:var(--font-ru); font-size:0.78rem; padding:4px 10px; border-radius:14px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer;}
+  .a1-goalpick{display:flex; gap:8px; margin:0 0 10px;}
+  .a1-goalpick button{font-size:1.2rem; line-height:1; padding:6px 10px; border-radius:10px; border:1.5px solid var(--line); background:transparent; cursor:pointer;}
+  .a1-goalpick button.on{border-color:var(--base); background:var(--base-tint);}
+  .a1-acts{display:flex; gap:8px;}
+  .a1-feed{list-style:none; margin:10px 0 0; padding:0;}
+  .a1-feed li{display:flex; gap:11px; align-items:flex-start; border-top:1px solid var(--line); padding:9px 0;}
+  .a1-fd{flex:0 0 auto; min-width:52px; font-family:var(--font-lat); font-size:0.74rem; font-weight:700; color:var(--muted); padding-top:2px;}
+  .a1-feed li div{flex:1; min-width:0; font-family:var(--font-ru); font-size:0.9rem;}
+  .a1-feed p{margin:2px 0 0; font-family:var(--font-pt); overflow-wrap:anywhere;}
+  .a1-del{flex:0 0 auto; border:0; background:none; color:var(--muted); font-size:0.9rem; cursor:pointer; padding:2px 6px;}
+  .a1-run .part-card{margin-top:10px;}
+  .a1-blank{font-size:1.05rem; margin:6px 0 4px; line-height:1.9;}
+  .a1-inline{display:inline-block; width:auto; min-width:70px; max-width:40vw; margin:0 5px; padding:4px 8px;}
+  .a1-hint{font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin:2px 0 6px;}
+  .a1-text{font-size:1rem; margin:0 0 8px; line-height:1.5;}
+  .a1-opts{display:flex; flex-direction:column; gap:7px; margin:8px 0 4px;}
+  .a1-opt{text-align:left; font-family:var(--font-ru); font-size:0.95rem; padding:9px 12px; border-radius:9px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;}
+  .a1-opt.pt{font-family:var(--font-pt);}
+  .a1-opt.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink-fixed);}
+  .a1-opt.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .a1-opt:disabled{cursor:default;}
+
+  .why-block{margin:0 0 12px;}
+  .why-row{display:flex; align-items:baseline; gap:10px;}
+  .why-text{flex:1; font-family:var(--font-ru); font-style:italic; font-size:0.86rem; line-height:1.4; color:var(--muted); margin:0; cursor:pointer; overflow-wrap:anywhere;}
+  .why-del{flex:0 0 auto; font-family:var(--font-ru); font-size:0.74rem; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:0;}
+  .why-link{font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:0;}
+  .why-link.live{display:block; margin-top:8px;}
+  .why-ta{width:100%; box-sizing:border-box; font-family:var(--font-ru); font-size:0.9rem; padding:8px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);}
+  .why-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .why-slot{margin:0 0 14px;}
+  .why-slot:empty{display:none;}
+  @media (max-width:420px){ .a1-goals{grid-template-columns:1fr;} .a1-hero{flex-direction:column; align-items:flex-start;} }
 </style>
 </head>
 <body>
@@ -1386,7 +1474,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-01.1";
+var APP_VERSION = "2026-12-01.2";
 </script>
 
 <script>
@@ -1427,6 +1515,7 @@ var APP_VERSION = "2026-12-01.1";
 
   <p class="hero-facts" id="heroFacts"></p>
 
+  <div class="why-block" id="whyBlock"></div>
   <div class="continue-block" id="continueBlock" style="display:none;"></div>
   <!-- Z4: вход в очередь повторения фраз; на ноутбуке то же живёт в «Сегодня». -->
   <div class="continue-block phrase-block" id="phraseBlock" style="display:none;"></div>
@@ -1507,6 +1596,11 @@ var APP_VERSION = "2026-12-01.1";
         <span class="tool-icon">🗂</span>
         <span class="row-title" data-en="Dicionário · the dictionary&lt;span class='row-title-ru'&gt;every word in the course, with a spaced-repetition trainer&lt;/span&gt;">Dicionário · словарь<span class="row-title-ru">все слова курса и тренажёр с повторениями</span></span>
         <span class="row-vocab-due" id="vocabDueBadge"></span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tool-row" data-open="srez">
+        <span class="tool-icon">🧭</span>
+        <span class="row-title" data-en="A1 check-in · where I stand&lt;span class='row-title-ru'&gt;how much of A1 you cover, what leads to your goals, and what the course doesn&rsquo;t teach yet&lt;/span&gt;">Срез A1 · где я сейчас<span class="row-title-ru">сколько A1 покрыто, что ведёт к твоим целям и чего курс пока не учит</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
     </div>
@@ -1926,6 +2020,19 @@ var APP_VERSION = "2026-12-01.1";
     <p class="hero-note" style="color:var(--muted); font-size:0.85rem;" data-en="Code &mdash; MIT, course content &mdash; CC BY-NC-SA 4.0, Golos Text and Manrope fonts &mdash; SIL OFL 1.1.">Код — MIT, учебное содержание — CC BY-NC-SA 4.0, шрифты Golos Text и Manrope — SIL OFL 1.1.</p>
     <p class="credit" style="text-align:left;" data-en="Created by &lt;a href='https://www.linkedin.com/in/stanislavsidorovich/' target='_blank' rel='noopener'&gt;Stanislav Sidorovich&lt;/a&gt;">Создано: <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></p>
   </div>
+</div>
+
+<!-- ============ СРЕЗ A1 ============
+     Экран без data-topic, как Situações и Leituras: всё рисует код из данных
+     design/a1 (A1_CANDO, A1_SREZ), разметки с португальским текстом здесь нет. -->
+<div class="screen topic-screen" id="screen-srez" style="--tint-color:var(--base)">
+  <div class="topic-topbar"><button type="button" class="back-btn" data-back data-en="← All topics">← Все темы</button><div class="lang-switch"><button type="button" data-lang="ru">РУ</button><button type="button" data-lang="en">EN</button></div></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--base)"></span>
+    <h2 data-en="A1 check-in · where I stand">Срез A1 · где я сейчас</h2>
+  </div>
+  <div class="topic-subtitle" data-en="How much of A1 you cover, what leads to your goals in Lisbon, and what the course doesn&rsquo;t teach yet. No points, no streaks: only what is checked.">Сколько A1 ты покрыл, что ведёт к твоим целям в Лиссабоне и чего курс пока не учит. Без очков и серий: считается только проверенное.</div>
+  <div class="pane active"><div id="srezBody"></div></div>
 </div>
 
 <!-- ============ O BAIRRO DA ANA ============ -->
@@ -9746,6 +9853,8 @@ var APP_VERSION = "2026-12-01.1";
       e.textContent = L("Нажимай на слова ниже", "Tap the words below");
     });
     relabelShift();
+    renderWhy();
+    if(document.getElementById("screen-srez").classList.contains("active")) renderSrez();
   }
 
   /* ================= CONJUGADOR ================= */
@@ -9969,6 +10078,7 @@ var APP_VERSION = "2026-12-01.1";
   }
   function saveProgress(p){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }catch(e){}
+    a1StepsQueue();
   }
   function isDone(v){ return !!(v === true || (v && typeof v === "object" && v.done)); }
 
@@ -10086,6 +10196,7 @@ var APP_VERSION = "2026-12-01.1";
   }
   function saveRev(r){
     try{ localStorage.setItem(REV_KEY, JSON.stringify(r)); }catch(e){}
+    a1StepsQueue();
   }
   function revParts(id, r){
     var x = (r || loadRev())[id] || {};
@@ -11611,9 +11722,12 @@ var APP_VERSION = "2026-12-01.1";
     return { b: b, d: Date.now() + BOX_INTERVAL[b] };
   }
 
-  function gradeWord(word, ok){
-    var state = loadVocab();
-    var st = leitnerStep(state[word] || { b:0, d:0 }, ok);
+  // rp — сколько раз слово верно вспомнено в направлении RU → PT (шкала «Слова» среза A1).
+  function gradeWord(word, ok, dir){
+    var state = loadVocab(), prev = state[word] || { b:0, d:0 };
+    var st = leitnerStep(prev, ok);
+    if(prev.rp) st.rp = prev.rp;
+    if(ok && dir === "ru-pt") st.rp = (st.rp || 0) + 1;
     state[word] = st;
     saveVocab(state);
   }
@@ -11733,7 +11847,7 @@ var APP_VERSION = "2026-12-01.1";
       session.revealed = true;
     } else if(action === "good" || action === "bad"){
       var card = session.queue[session.i];
-      gradeWord(card.w, action === "good");
+      gradeWord(card.w, action === "good", session.dir);
       session.done++;
       session.revealed = false;
       // Забытое слово возвращается в конец этой же сессии, а не через сутки.
@@ -11759,7 +11873,7 @@ var APP_VERSION = "2026-12-01.1";
     mc.picked = idx;
     var ok = mc.options[idx] === mc.correct;
     var card = session.queue[session.i];
-    gradeWord(card.w, ok);
+    gradeWord(card.w, ok, session.dir);
     session.done++;
     if(!ok) session.queue.push(card);
     renderVocabStats();
@@ -12724,6 +12838,7 @@ var APP_VERSION = "2026-12-01.1";
   }
   function saveDialogProgress(p){
     try{ localStorage.setItem(DIALOG_KEY, JSON.stringify(p)); }catch(e){}
+    a1StepsQueue();
   }
 
   function dialogById(id){
@@ -13198,6 +13313,7 @@ var APP_VERSION = "2026-12-01.1";
     if(!p[dgRun.id]) p[dgRun.id] = {};
     p[dgRun.id][dgRun.mode] = 1;
     saveDialogProgress(p);
+    if(dgRun.mode === "ear"){ var dn = dialogById(dgRun.id).steps.length; a1EarLog("dlg:" + dgRun.id, Math.max(0, dn - dgRun.wrong), dn); }
   }
 
   /* ================= ЗАДАНИЯ ================= */
@@ -13289,6 +13405,7 @@ var APP_VERSION = "2026-12-01.1";
 
   function savePart(p){
     try{ localStorage.setItem(PART_KEY, JSON.stringify(p)); }catch(e){}
+    a1StepsQueue();
   }
 
   function partEl(tag, cls, text){
@@ -13499,6 +13616,8 @@ var APP_VERSION = "2026-12-01.1";
     if(!p[key]) p[key] = {};
     p[key][idx] = {ts: Date.now(), firstTry: st.earRun.first, n: st.lines.length};
     try{ localStorage.setItem(LISTEN_KEY, JSON.stringify(p)); }catch(e){}
+    a1EarLog(key, st.earRun.first, st.lines.length);
+    a1StepsQueue();
   }
   function earRender(st, stage){
     var r = st.earRun, ln = st.lines[r.i], answered = r.pick >= 0;
@@ -13879,6 +13998,7 @@ var APP_VERSION = "2026-12-01.1";
   }
   function saveShift(p){
     try{ localStorage.setItem(SHIFT_KEY, JSON.stringify(p)); }catch(e){}
+    a1StepsQueue();
   }
   function inShift(el){ return !!(el.closest && el.closest(".shift-block")); }
   function shiftVariants(q){
@@ -14402,6 +14522,7 @@ var APP_VERSION = "2026-12-01.1";
     if(id === "situacoes"){ renderSituacoes(); }
     if(id === "leituras"){ renderLeituras(); }
     if(id === "bairro"){ renderBairro(); }
+    if(id === "srez"){ renderSrez(); }
     prepareScreen(el);
     syncWords(el);
     renderSide();
@@ -14796,6 +14917,7 @@ var APP_VERSION = "2026-12-01.1";
   }
   function saveSitProgress(p){
     try{ localStorage.setItem(SIT_KEY, JSON.stringify(p)); }catch(e){}
+    a1StepsQueue();
   }
   function sitById(id){
     for(var i = 0; i < SITUACOES.length; i++){ if(SITUACOES[i].id === id) return SITUACOES[i]; }
@@ -15218,6 +15340,7 @@ var APP_VERSION = "2026-12-01.1";
   }
   function saveLtProgress(p){
     try{ localStorage.setItem(LT_KEY, JSON.stringify(p)); }catch(e){}
+    a1StepsQueue();
   }
   function ltById(id){
     for(var i = 0; i < LEITURAS.length; i++){ if(LEITURAS[i].id === id) return LEITURAS[i]; }
@@ -15574,6 +15697,863 @@ var APP_VERSION = "2026-12-01.1";
     }
   }
 
+  /* ================= СРЕЗ A1: «ГДЕ Я ОТНОСИТЕЛЬНО A1» =================
+     Содержание и формулы — design/a1/ (can-do.json, srez.json, metrics.md);
+     здесь они вставлены данными и подсчёт портирован с design/a1/reference.js
+     (числа обязаны совпадать с `node design/a1/reference.js` на тех же данных).
+     Ступень темы берётся из topicStage, не из isDone. Тон — как у всего курса:
+     без очков, серий и сравнений; ничто не уменьшается от паузы в занятиях.
+     Ключи: ptSrezV1 (результаты среза), ptEarLogV1 (журнал «На слух»),
+     ptStepsV1 (когда шаг выполнен впервые — для прогноза) стираются
+     «Сбросить прогресс»; ptWhyV1 («Моё зачем») и ptLiveV1 («Сказал вживую»)
+     — нет, это не прогресс, у каждого своя кнопка удаления.
+     Новых движков заданий нет: сборка — initBuild/buildOk/revealBuild,
+     сверка — partNorm/partFlat, «На слух» — earListenHtml. */
+
+  var A1_CANDO = {"coverageCap":{"full":1,"partial":0.6,"none":0},"skills":{"fala":{"ru":"Говорю","en":"Speaking"},"escuta":{"ru":"На слух","en":"Listening"},"leitura":{"ru":"Читаю","en":"Reading"},"escrita":{"ru":"Пишу","en":"Writing"}},"goals":{"uni":{"icon":"🏫","ru":"Универ и Quaera","en":"University and Quaera"},"kid":{"icon":"👧","ru":"Дочь","en":"My daughter"},"home":{"icon":"🏠","ru":"Быт","en":"Everyday life"},"papers":{"icon":"📄","ru":"Документы","en":"Paperwork"}},"items":[{"id":"fala.saudar","skill":"fala","level":"A1","goal":["home","uni","kid","papers"],"coverage":"full","ru":"Здороваюсь и прощаюсь по времени суток, благодарю, извиняюсь, прошу пропустить.","en":"I can greet and say goodbye at the right time of day, thank, apologise and ask to get past.","need":[{"type":"topic","id":"alfabeto","stage":2},{"type":"topic","id":"acento","stage":2},{"type":"topic","id":"genero","stage":2},{"type":"scene","id":"cafe","mode":"build"},{"type":"scene","id":"caixa","mode":"build"}]},{"id":"fala.apresentar","skill":"fala","level":"A1","goal":["uni","home","kid"],"coverage":"full","ru":"Представляюсь и расспрашиваю собеседника: имя, откуда, где живу, чем занимаюсь, сколько лет.","en":"I can introduce myself and ask the same back: name, where I'm from, where I live, what I do, my age.","need":[{"type":"topic","id":"ser","stage":2},{"type":"topic","id":"verbosar","stage":2},{"type":"topic","id":"reflexivos","stage":2},{"type":"topic","id":"interrogativas","stage":2},{"type":"rev","id":"rev08"},{"type":"scene","id":"conhecer","mode":"build"}]},{"id":"fala.cafe","skill":"fala","level":"A1","goal":["home"],"coverage":"full","ru":"Заказываю в кафе и в таске, уточняю «с собой или здесь», плачу и прошу счёт.","en":"I can order in a café or a tasca, answer «to take away or here», pay and ask for the bill.","need":[{"type":"topic","id":"numeros","stage":2},{"type":"topic","id":"plural","stage":2},{"type":"scene","id":"cafe","mode":"build"},{"type":"scene","id":"tasca","mode":"build"},{"type":"sit","id":"comer","step":"dialogo"}]},{"id":"fala.loja","skill":"fala","level":"A1","goal":["home"],"coverage":"full","ru":"Покупаю в магазине и на рынке: сколько стоит, это / вон то, это всё, пакет, картой или наличными.","en":"I can buy things in a shop or market: how much, this one / that one, that's all, a bag, card or cash.","need":[{"type":"topic","id":"demonstrativos","stage":2},{"type":"topic","id":"numeros","stage":2},{"type":"rev","id":"rev16"},{"type":"scene","id":"caixa","mode":"build"},{"type":"scene","id":"talho","mode":"build"},{"type":"sit","id":"mercado","step":"dialogo"}]},{"id":"fala.escudo","skill":"fala","level":"A1","goal":["home","uni","kid","papers"],"coverage":"full","ru":"Когда не понял — прошу повторить, говорить медленнее, написать; спрашиваю, что значит слово.","en":"When I don't understand, I can ask people to repeat, slow down or write it down, and ask what a word means.","need":[{"type":"scene","id":"cafe","mode":"build"},{"type":"scene","id":"caixa","mode":"build"},{"type":"scene","id":"rua","mode":"build"}],"gap":"Отметки «прочитал / повторил щит» в Frases нет; если появится — добавить сюда."},{"id":"fala.caminho","skill":"fala","level":"A1","goal":["home"],"coverage":"full","ru":"Спрашиваю дорогу и понимаю короткий ответ: направо, прямо, рядом, напротив, далеко ли.","en":"I can ask the way and follow a short answer: right, straight on, next to, opposite, is it far.","need":[{"type":"topic","id":"nasais","stage":2},{"type":"topic","id":"preposicoes","stage":2},{"type":"topic","id":"interrogativas","stage":2},{"type":"scene","id":"rua","mode":"build"}]},{"id":"fala.transporte","skill":"fala","level":"A1","goal":["home"],"coverage":"partial","ru":"Покупаю и пополняю проездной, спрашиваю, идёт ли автобус туда, прошу предупредить об остановке.","en":"I can buy and top up a travel card, ask if a bus goes somewhere and ask to be told when to get off.","need":[{"type":"topic","id":"irregularesi","stage":2},{"type":"scene","id":"transporte","mode":"build"}],"gap":"Пакет S3 «Transportes · Navegante» не сделан: carregar o passe, validar, linha, sentido, entrada / saída, greve, atraso."},{"id":"fala.farmacia","skill":"fala","level":"A1","goal":["home","kid"],"coverage":"partial","ru":"Говорю в аптеке, что болит и сколько дней, понимаю, как и сколько раз принимать.","en":"I can say at a pharmacy what hurts and for how long, and understand how often to take something.","need":[{"type":"topic","id":"ter","stage":2},{"type":"scene","id":"farmacia","mode":"build"}],"gap":"Врача и centro de saúde нет (пакет S6: número de utente, marcação, consulta, SNS 24, receita)."},{"id":"fala.registo","skill":"fala","level":"A1","goal":["uni","papers","kid"],"coverage":"full","ru":"Обращаюсь вежливо к незнакомому и старшему — o senhor / a senhora и третье лицо, без você; с другом — на tu.","en":"I can address strangers and older people politely — o senhor / a senhora and the third person, no você — and use tu with friends.","need":[{"type":"topic","id":"pronomes","stage":2},{"type":"rev","id":"rev12"},{"type":"shift","id":"pronomes"}]},{"id":"fala.dia","skill":"fala","level":"A1","goal":["uni","home"],"coverage":"full","ru":"Рассказываю о своём обычном дне и что делаю сейчас: во сколько встаю, где работаю или учусь, что люблю и хочу.","en":"I can describe my usual day and what I'm doing now: when I get up, where I work or study, what I like and want.","need":[{"type":"topic","id":"verbosar","stage":2},{"type":"topic","id":"verboseir","stage":2},{"type":"topic","id":"irregularesi","stage":2},{"type":"topic","id":"irregularesii","stage":2},{"type":"topic","id":"reflexivos","stage":2},{"type":"topic","id":"estarainf","stage":2}]},{"id":"fala.combinar","skill":"fala","level":"A1","goal":["uni","kid"],"coverage":"partial","ru":"Договариваюсь о времени и месте: когда, во сколько, завтра, в субботу, что будем делать.","en":"I can arrange a time and place: when, at what time, tomorrow, on Saturday, what we'll do.","need":[{"type":"topic","id":"numeros","stage":2},{"type":"topic","id":"irinfinitivo","stage":2},{"type":"topic","id":"porpara","stage":2},{"type":"rev","id":"rev16"}],"gap":"Сцены «договориться» нет (пакет S11: combinar, marcar, atrasar-se, desmarcar)."},{"id":"fala.casa","skill":"fala","level":"A1","goal":["home"],"coverage":"full","ru":"Описываю, где что находится и что есть рядом: дома, на улице, в районе (há, perto de, ao lado de).","en":"I can say where things are and what there is nearby: at home, in the street, in the neighbourhood (há, perto de, ao lado de).","need":[{"type":"topic","id":"genero","stage":2},{"type":"topic","id":"adjetivos","stage":2},{"type":"topic","id":"ter","stage":2},{"type":"topic","id":"preposicoes","stage":2},{"type":"leitura","id":"casa"}]},{"id":"fala.balcao","skill":"fala","level":"A1","goal":["papers"],"coverage":"none","ru":"У окошка (AIMA, Finanças, Junta, банк): беру номерок, говорю, зачем пришёл, диктую NIF, адрес и телефон.","en":"At a service desk (AIMA, Finanças, Junta, bank) I can take a ticket, say why I'm there and give my NIF, address and phone number.","need":[],"gap":"Пакеты S7 (Burocracia: senha, marcação, comprovativo de morada, NISS), S8 (банк), F7 — числа на слух (NIF парами, телефон)."},{"id":"escuta.numeros","skill":"escuta","level":"A1","goal":["papers","home"],"coverage":"partial","ru":"Понимаю на слух цены, время и короткие номера: dois e quarenta, às nove e meia.","en":"I can catch prices, times and short numbers by ear: dois e quarenta, às nove e meia.","need":[{"type":"topic","id":"numeros","stage":2},{"type":"listen","id":"numeros","min":0.67},{"type":"listen","id":"rev16","min":0.67},{"type":"scene","id":"cafe","mode":"ear"},{"type":"scene","id":"caixa","mode":"ear"}],"gap":"F7 «числа на слух» не сделан: беглые суммы, номер телефона и NIF парами цифр. «На слух» выбирает перевод реплики целиком, а не число."},{"id":"escuta.servico","skill":"escuta","level":"A1","goal":["home"],"coverage":"full","ru":"Узнаю на слух типовые вопросы обслуживания: Mais alguma coisa?, É para levar?, Contribuinte?, Precisa de saco?, É tudo junto?","en":"I can recognise standard service questions by ear: Mais alguma coisa?, É para levar?, Contribuinte?, Precisa de saco?, É tudo junto?","need":[{"type":"scene","id":"cafe","mode":"ear"},{"type":"scene","id":"caixa","mode":"ear"},{"type":"scene","id":"talho","mode":"ear"},{"type":"scene","id":"tasca","mode":"ear"}]},{"id":"escuta.pessoal","skill":"escuta","level":"A1","goal":["uni","home"],"coverage":"full","ru":"Понимаю, когда меня расспрашивают о себе: откуда, чем занимаешься, нравится ли Лиссабон.","en":"I can follow when someone asks about me: where I'm from, what I do, whether I like Lisbon.","need":[{"type":"scene","id":"conhecer","mode":"ear"},{"type":"listen","id":"ser","min":0.67},{"type":"listen","id":"pronomes","min":0.67}]},{"id":"escuta.dialogo","skill":"escuta","level":"A1","goal":["home","uni"],"coverage":"full","ru":"Понимаю короткий медленный диалог о знакомом: кто, где, когда, что делает.","en":"I can follow a short, slow dialogue on familiar topics: who, where, when, what they're doing.","need":[{"type":"listen","id":"estar","min":0.67},{"type":"listen","id":"ter","min":0.67},{"type":"listen","id":"negacao","min":0.67},{"type":"listen","id":"verbosar","min":0.67},{"type":"listen","id":"irinfinitivo","min":0.67},{"type":"listen","id":"rev08","min":0.67}]},{"id":"escuta.avisos","skill":"escuta","level":"A1","goal":["home","papers"],"coverage":"none","ru":"Понимаю короткое объявление и голосовое сообщение: метро, вокзал, автоответчик, «перезвоните».","en":"I can follow a short announcement or voice message: metro, station, answering machine, «call back».","need":[],"gap":"Нужны короткие записи-объявления (S3 транспорт, S6 запись к врачу) с вопросом на одну деталь — формат аудирования ACESSO."},{"id":"leitura.placas","skill":"leitura","level":"A1","goal":["home"],"coverage":"partial","ru":"Читаю вывески, ценники и меню: aberto / fechado, prato do dia, цены, время работы.","en":"I can read signs, price tags and menus: aberto / fechado, prato do dia, prices, opening hours.","need":[{"type":"topic","id":"estar","stage":2},{"type":"topic","id":"numeros","stage":2},{"type":"sit","id":"mercado","step":"texto"},{"type":"sit","id":"comer","step":"texto"}],"gap":"Вывесок как жанра нет: entrada / saída, puxe / empurre, horário, saldos, proibido — ждут S3, S12."},{"id":"leitura.texto","skill":"leitura","level":"A1","goal":["home"],"coverage":"full","ru":"Понимаю короткий простой текст о людях и быте (80–200 слов) и отвечаю на вопросы по нему.","en":"I can understand a short simple text about people and everyday life (80–200 words) and answer questions on it.","need":[{"type":"leitura","id":"casa"},{"type":"leitura","id":"vizinha"},{"type":"leitura","id":"gato"},{"type":"rev","id":"rev12"},{"type":"rev","id":"rev16"}]},{"id":"leitura.mensagem","skill":"leitura","level":"A1","goal":["kid","uni"],"coverage":"none","ru":"Читаю короткое сообщение или записку: кто пишет, где и во сколько встречаемся, что купить.","en":"I can read a short text message or note: who it's from, where and when we meet, what to buy.","need":[],"gap":"Эпизод 5 Leituras (R2, ворота 0.16) задуман с адресом и временем из сообщения — закроет пункт частично; нужны и 2–3 коротких записки в заданиях."},{"id":"escrita.ficha","skill":"escrita","level":"A1","goal":["papers","kid"],"coverage":"partial","ru":"Заполняю простую анкету: имя, национальность, возраст, адрес, телефон, NIF.","en":"I can fill in a simple form: name, nationality, age, address, phone number, NIF.","need":[{"type":"topic","id":"ser","stage":3},{"type":"topic","id":"adjetivos","stage":3},{"type":"topic","id":"numeros","stage":3}],"gap":"Слов анкеты нет: nome, apelido, morada, código postal, data de nascimento, estado civil, nacionalidade — пакет S7; самой анкеты как задания нет."},{"id":"escrita.frases","skill":"escrita","level":"A1","goal":["uni"],"coverage":"full","ru":"Сам пишу простые фразы о себе и других, меняя лицо, число, род и отрицание — не только заученные.","en":"I can write simple sentences about myself and others on my own, changing person, number, gender and negation — not just memorised ones.","need":[{"type":"topic","id":"ser","stage":3},{"type":"topic","id":"estar","stage":3},{"type":"shift","id":"ser"},{"type":"shift","id":"estar"},{"type":"shift","id":"adjetivos"},{"type":"shift","id":"ter"},{"type":"shift","id":"negacao"},{"type":"shift","id":"numeros"}]},{"id":"escrita.recado","skill":"escrita","level":"A1","goal":["kid","uni"],"coverage":"partial","ru":"Пишу короткую записку или сообщение: где я, когда приду, что сделать или купить.","en":"I can write a short note or text: where I am, when I'll arrive, what to do or buy.","need":[{"type":"topic","id":"estarainf","stage":3},{"type":"topic","id":"irinfinitivo","stage":3}],"gap":"Свободного письма в курсе нет: все поля сверяются с готовой фразой. Нужно задание «напиши записку из 3 фраз» с образцом после попытки (как шаг «О себе» в Situações)."},{"id":"uni.secretaria","skill":"fala","level":"A1","goal":["uni"],"coverage":"none","ru":"В секретариате университета спрашиваю, что нужно: какие документы, до какого числа, где и во сколько открыто.","en":"At the university office I can ask what is needed: which documents, by what date, where and when it is open.","need":[],"gap":"Пакет S5 «Universidade · секретариат»: secretaria, inscrição, propina, prazo, horário; сцена у окошка."},{"id":"uni.projeto","skill":"fala","level":"A2","goal":["uni"],"coverage":"none","ru":"Тремя-четырьмя простыми фразами объясняю, что делает мой продукт, для кого он и что я предлагаю (пилот, встреча).","en":"In three or four simple sentences I can explain what my product does, who it is for and what I propose (a pilot, a meeting).","need":[],"gap":"Нет ни словаря (plataforma, alunos, professores, dados, experimentar, proposta), ни сцены. Путь — свой короткий рассказ ученика, собранный с Claude (Aulas) и выученный, плюс сцена «разговор с координатором»."},{"id":"uni.email","skill":"escrita","level":"A2","goal":["uni","papers"],"coverage":"none","ru":"Пишу короткое официальное письмо: обращение, кто я, о чём прошу, когда удобно встретиться, подпись.","en":"I can write a short formal e-mail: greeting, who I am, what I am asking for, when I can meet, sign-off.","need":[],"gap":"Формулы письма (Caro…, Exmo. Senhor…, Venho por este meio…, Com os melhores cumprimentos) — пакет S7; задание «письмо с образцом после попытки»."},{"id":"kid.escola","skill":"fala","level":"A1","goal":["kid"],"coverage":"none","ru":"В школе дочери называю её имя, возраст и класс, спрашиваю о расписании, что принести и кому звонить.","en":"At my daughter's school I can give her name, age and class, and ask about the timetable, what to bring and whom to call.","need":[],"gap":"Нужен пакет «Escola»: matrícula, turma, ano, horário, encarregado de educação, professora, recreio, cantina; сцена с учительницей. В списке S1–S18 его нет — добавить."},{"id":"kid.medico","skill":"fala","level":"A1","goal":["kid"],"coverage":"partial","ru":"У врача говорю, что с ребёнком, сколько ей лет и сколько дней это длится, понимаю, когда прийти снова.","en":"At the doctor's I can say what is wrong with my child, how old she is and how long it has lasted, and understand when to come back.","need":[{"type":"topic","id":"ter","stage":2},{"type":"topic","id":"numeros","stage":2},{"type":"scene","id":"farmacia","mode":"build"}],"gap":"Врача, centro de saúde и número de utente нет (S6); о ребёнке в третьем лице (a minha filha tem…) курс отдельно не тренирует."},{"id":"papers.marcacao","skill":"fala","level":"A2","goal":["papers"],"coverage":"none","ru":"Записываюсь на приём (AIMA, Finanças, Segurança Social): говорю, зачем нужна marcação, понимаю дату, время и что принести.","en":"I can book an appointment (AIMA, Finanças, Segurança Social): say what it is for and understand the date, time and what to bring.","need":[],"gap":"Пакет S7 «Burocracia» (marcação, comprovativo de morada, atestado, requerimento, NISS) и F7 (даты и номера на слух)."},{"id":"papers.carta","skill":"leitura","level":"A2","goal":["papers"],"coverage":"none","ru":"В письме или e-mail от Finanças, AIMA, банка нахожу главное: что от меня хотят, до какого числа, что приложить.","en":"In a letter or e-mail from Finanças, AIMA or the bank I can find the key points: what they want, by when, what to attach.","need":[],"gap":"S7 + чтение образцов писем с вопросом на одну деталь (prazo, documentos, morada)."}]};
+  var A1_SREZ = {"tasks":[{"id":"s01","type":"qbuild","canDo":"fala.cafe","requires":{"scenes":["cafe"]},"source":{"kind":"scene","id":"cafe","step":1},"ru":"Утро, кафе. Поздоровайся и закажи один кофе.","en":"Morning, a café. Say hello and order one coffee.","answer":"Bom dia. Um café, se faz favor.","alt":["Bom dia. Um café, por favor."],"extras":["chá","obrigado"]},{"id":"s02","type":"qbuild","canDo":"fala.escudo","requires":{"scenes":["cafe"]},"source":{"kind":"scene","id":"cafe","step":4},"ru":"Сумму на слух ты не разобрал. Попроси повторить.","en":"You didn't catch the total. Ask them to repeat it.","answer":"Pode repetir, se faz favor?","alt":["Pode repetir, por favor?"],"extras":["falar","mais"]},{"id":"s03","type":"qbuild","canDo":"fala.escudo","requires":{"scenes":["rua"]},"source":{"kind":"scene","id":"rua","step":2},"ru":"Ты не поймал одно слово — semáforos. Спроси, что оно значит.","en":"You missed one word — semáforos. Ask what it means.","answer":"O que significa semáforos?","extras":["como","é"]},{"id":"s04","type":"ear","canDo":"escuta.servico","requires":{"scenes":["cafe"]},"source":{"kind":"scene","id":"cafe","step":3,"who":"npc"},"pt":"É para levar ou para aqui?","audio":"cafe-03-npc","options":["С собой или здесь?","Что-нибудь ещё?","Пакет нужен?"],"optionsEn":["To take away or to have here?","Anything else?","Do you need a bag?"],"answer":0},{"id":"s05","type":"ear","canDo":"escuta.numeros","requires":{"scenes":["cafe"],"topics":["numeros"]},"source":{"kind":"scene","id":"cafe","step":4,"who":"npc"},"pt":"Com certeza. São dois euros e quarenta.","audio":"cafe-04-npc","options":["Конечно. С вас два евро сорок.","С вас двенадцать евро тридцать.","С вас семь восемьдесят."],"optionsEn":["Of course. That is two euros forty.","That's twelve euros thirty.","That's seven eighty."],"answer":0},{"id":"s06","type":"ear","canDo":"escuta.servico","requires":{"scenes":["caixa"]},"source":{"kind":"scene","id":"caixa","step":3,"who":"npc"},"pt":"Contribuinte?","options":["Налоговый номер?","Пакет нужен?","Это всё?"],"optionsEn":["Tax number?","Do you need a bag?","Is that all?"],"answer":0},{"id":"s07","type":"mc","canDo":"fala.loja","requires":{"scenes":["cafe"]},"source":{"kind":"scene","id":"cafe","step":5,"note":"верный ответ сцены и два её неверных варианта"},"ru":"Как спросить, принимают ли здесь карту?","en":"How do you ask whether they take cards?","options":["Aceita multibanco?","Tem multibanco?","Posso pagar?"],"answer":0},{"id":"s08","type":"qbuild","canDo":"fala.saudar","requires":{"scenes":["cafe"]},"source":{"kind":"scene","id":"cafe","step":6},"ru":"Расплатился. Поблагодари и попрощайся, как местные: пожелай хорошего продолжения.","en":"You've paid. Thank them and say goodbye the local way: wish them a good rest of the day.","answer":"Obrigado. Boa continuação!","alt":["Obrigada. Boa continuação!"],"extras":["adeus","dia"]},{"id":"s09","type":"mc","canDo":"fala.saudar","requires":{"topics":["alfabeto"]},"source":{"kind":"frases","id":"fr-cortesia","note":"Bom dia — ровно до 12:00"},"ru":"12:30, ты заходишь в магазин. Как поздороваться?","en":"It's 12:30 and you walk into a shop. How do you greet them?","options":["Boa tarde.","Bom dia.","Boa noite."],"answer":0},{"id":"s10","type":"blank","canDo":"fala.saudar","requires":{"topics":["nasais"]},"source":{"kind":"topic","id":"nasais","where":"диалог, реплики 5–6"},"pt":"— Muito obrigada! — De ___. Até logo!","answer":"nada","hint":"(«не за что» — второе слово)","hintEn":"(«you're welcome» — the second word)"},{"id":"s11","type":"qbuild","canDo":"fala.apresentar","requires":{"scenes":["conhecer"]},"source":{"kind":"scene","id":"conhecer","step":3},"ru":"Тебя спросили, чем занимаешься. Скажи, что учишься в университете.","en":"Someone asks what you do. Say you study at the university.","answer":"Estudo na universidade.","extras":["trabalho","casa"]},{"id":"s12","type":"blank","canDo":"fala.apresentar","requires":{"topics":["ser"]},"source":{"kind":"topic","id":"ser","where":"диалог, реплика 2"},"pt":"Sou o João. Sou ___ Lisboa.","answer":"de","hint":"(из)","hintEn":"(from)"},{"id":"s13","type":"shift","canDo":"escrita.frases","requires":{"topics":["ser"]},"source":{"kind":"z8","id":"ser","n":1},"src":"A Ana é russa.","cue":"→ я (говорит Ана)","cueEn":"→ I (Ana speaking)","answers":["Sou russa.","Eu sou russa."],"tr":"Я русская.","trEn":"I'm Russian.","extras":["és","russo"]},{"id":"s14","type":"ear","canDo":"escuta.pessoal","requires":{"scenes":["conhecer"]},"source":{"kind":"scene","id":"conhecer","step":2,"who":"npc"},"pt":"De onde é que és?","options":["А ты откуда?","А чем занимаешься?","Здорово! А Лиссабон нравится?"],"optionsEn":["Where are you from?","And what do you do?","Nice! And do you like Lisbon?"],"answer":0},{"id":"s15","type":"qbuild","canDo":"fala.caminho","requires":{"scenes":["rua"]},"source":{"kind":"scene","id":"rua","step":1},"ru":"Человек на улице обернулся. Спроси, где станция метро.","en":"A passer-by has turned round. Ask where the metro station is.","answer":"Onde é a estação de metro, se faz favor?","alt":["Onde é a estação de metro, por favor?"],"extras":["perto","aqui"]},{"id":"s16","type":"ear","canDo":"fala.caminho","requires":{"scenes":["rua"]},"source":{"kind":"scene","id":"rua","step":2,"who":"npc"},"pt":"É já ali. Vira à direita nos semáforos.","options":["Да вот прямо там. Поверните направо у светофора.","Нет, пять минут пешком.","Именно. Направо, а потом всё время прямо."],"optionsEn":["It's just there. Turn right at the traffic lights.","No, it's five minutes on foot.","That's it. Right, and then straight on."],"answer":0},{"id":"s17","type":"blank","canDo":"fala.caminho","requires":{"topics":["preposicoes"]},"source":{"kind":"z8","id":"preposicoes","n":2},"pt":"O museu é ao lado ___ ponte.","answer":"da","hint":"(de + a)","hintEn":"(de + a)"},{"id":"s18","type":"qbuild","canDo":"fala.casa","requires":{"topics":["preposicoes"]},"source":{"kind":"qbuild","id":"preposicoes"},"ru":"Собери фразу: «Книга на столе».","en":"Build the sentence: «The book is on the table».","answer":"O livro está sobre a mesa","alt":["O livro está na mesa"],"extras":["cama","é"]},{"id":"s19","type":"mc","canDo":"fala.casa","requires":{"topics":["negacao"]},"source":{"kind":"z8","id":"negacao","n":4},"ru":"Как сказать: «В кондитерской никого нет»?","en":"How do you say «There's nobody in the pastry shop»?","options":["Não há ninguém na pastelaria.","Não há alguém na pastelaria.","Há ninguém na pastelaria."],"answer":0},{"id":"s20","type":"blank","canDo":"fala.casa","requires":{"topics":["ter"]},"source":{"kind":"topic","id":"ter","where":"диалог, реплика 3"},"pt":"___ uma pastelaria aqui perto.","answer":"Há","hint":"(есть — о том, что где-то имеется)","hintEn":"(there is)"},{"id":"s21","type":"shift","canDo":"escrita.frases","requires":{"topics":["estar"]},"source":{"kind":"z8","id":"estar","n":1},"src":"Estou cansada.","cue":"→ мы (Ана и Жуан)","cueEn":"→ we (Ana and João)","answers":["Estamos cansados.","Nós estamos cansados."],"tr":"Мы устали.","trEn":"We're tired.","extras":["cansadas","estão"]},{"id":"s22","type":"shift","canDo":"fala.registo","requires":{"topics":["pronomes"]},"source":{"kind":"z8","id":"pronomes","n":5},"src":"Como está?","cue":"→ ты (другу)","cueEn":"→ informal you (to a friend)","answers":["Como estás?","Como estás tu?"],"tr":"Как ты?","trEn":"How are you?","extras":["estão","bem"]},{"id":"s23","type":"mc","canDo":"fala.registo","requires":{"topics":["pronomes"]},"source":{"kind":"topic","id":"pronomes","where":"диалог 1, реплика 1 и Z8 n5"},"ru":"Пожилой соседке на лестнице: «Как вы?»","en":"To an older neighbour on the stairs: «How are you?»","options":["Como está?","Como estás?","Tudo bem, e tu?"],"answer":0},{"id":"s24","type":"qbuild","canDo":"fala.dia","requires":{"topics":["verbosar"]},"source":{"kind":"topic","id":"verbosar","where":"диалог, реплика 5"},"ru":"Расскажи про свой рабочий день: «Начинаю в девять и остаюсь до шести».","en":"Describe your working day: «I start at nine and stay until six».","answer":"Começo às nove e fico até às seis.","extras":["sete","trabalho"]},{"id":"s25","type":"blank","canDo":"fala.dia","requires":{"topics":["reflexivos"]},"source":{"kind":"topic","id":"reflexivos","where":"диалог, реплика 4"},"pt":"___-me às oito.","answer":"Levanto","hint":"(встаю — levantar-se, я)","hintEn":"(I get up — levantar-se)"},{"id":"s26","type":"qbuild","canDo":"fala.dia","requires":{"topics":["irregularesi"]},"source":{"kind":"qbuild","id":"irregularesi"},"ru":"Собери фразу: «Хочешь пойти в кино?»","en":"Build the sentence: «Do you want to go to the cinema?»","answer":"Queres ir ao cinema","extras":["vais","hoje"]},{"id":"s27","type":"qbuild","canDo":"fala.combinar","requires":{"topics":["irinfinitivo"]},"source":{"kind":"qbuild","id":"irinfinitivo"},"ru":"Собери фразу: «Завтра я буду работать дома».","en":"Build the sentence: «Tomorrow I'm going to work from home».","answer":"Amanhã vou trabalhar em casa","extras":["trabalho","no"]},{"id":"s28","type":"blank","canDo":"fala.combinar","requires":{"topics":["numeros"]},"source":{"kind":"topic","id":"numeros","where":"диалог, реплика 3"},"pt":"A aula é ___ dez, não é?","answer":"às","hint":"(в — о времени: a + as)","hintEn":"(at — for time: a + as)"},{"id":"s29","type":"shift","canDo":"fala.combinar","requires":{"topics":["numeros"]},"source":{"kind":"z8","id":"numeros","n":5},"src":"O autocarro é às nove e um quarto.","cue":"→ 9:30","cueEn":"→ 9:30","answers":["O autocarro é às nove e meia."],"tr":"Автобус в половине десятого.","trEn":"The bus is at half past nine.","extras":["dez","quarto"]},{"id":"s30","type":"ear","canDo":"escuta.numeros","requires":{"topics":["numeros"]},"source":{"kind":"topic","id":"numeros","where":"диалог, реплика 5"},"pt":"Um euro e vinte. Tenho dois euros, o troco é oitenta cêntimos.","options":["Евро двадцать. У меня два евро, сдача восемьдесят центов.","Семьдесят центов.","Двенадцать тридцать. Картой или наличными?"],"optionsEn":["One euro twenty. I've got two euros, the change is eighty cents.","Seventy cents.","Twelve thirty. Card or cash?"],"answer":0},{"id":"s31","type":"ear","canDo":"escuta.dialogo","requires":{"topics":["estar"]},"source":{"kind":"topic","id":"estar","where":"диалог, реплика 2"},"pt":"Estou no restaurante, perto da praia. E tu?","options":["Я в ресторане, рядом с пляжем. А ты?","Я дома. Я устала.","Ладно. Ресторан открыт допоздна!"],"optionsEn":["I'm at the restaurant, near the beach. And you?","I'm at home. I'm tired.","OK. The restaurant is open until late!"],"answer":0},{"id":"s32","type":"ear","canDo":"escuta.dialogo","requires":{"revs":["rev08"]},"source":{"kind":"rev","id":"rev08","where":"диалог, реплика 5"},"pt":"Hoje não, está fechado. Mas os cafés da praça estão abertos.","audio":"rev08-d-05","options":["Сегодня нет, закрыт. Но кафе на площади открыты.","Нет, близко, на улице у пляжа.","Вот, пожалуйста. Номер готов."],"optionsEn":["Not today, it's closed. But the cafés on the square are open.","No, they're close, on the beach street.","Here you are. The room is ready."],"answer":0},{"id":"s33","type":"mc","canDo":"leitura.placas","requires":{"topics":["estar"]},"source":{"kind":"topic","id":"estar","where":"Palavras: aberto / fechado"},"ru":"На двери кафе табличка: FECHADO. Что это значит?","en":"The sign on the café door says FECHADO. What does it mean?","options":["закрыто","открыто","готово"],"optionsEn":["closed","open","ready"],"answer":0},{"id":"s34","type":"mc","canDo":"leitura.placas","requires":{"scenes":["tasca"]},"source":{"kind":"scene","id":"tasca","step":2},"ru":"На доске у таски написано: PRATO DO DIA. Что это?","en":"The board outside a tasca says PRATO DO DIA. What is it?","options":["блюдо дня","десерт","счёт"],"optionsEn":["dish of the day","dessert","the bill"],"answer":0},{"id":"s35","type":"mc","canDo":"leitura.texto","requires":{"revs":["rev16"]},"source":{"kind":"rev","id":"rev16","where":"две сборки из текста главы"},"text":"Não está ninguém na paragem. O autocarro é às dez e um quarto.","ru":"Во сколько автобус?","en":"What time is the bus?","options":["в 10:15","в 10:45","в 9:15"],"optionsEn":["at 10:15","at 10:45","at 9:15"],"answer":0},{"id":"s36","type":"mc","canDo":"leitura.texto","requires":{"topics":["genero"]},"source":{"kind":"topic","id":"genero","where":"Texto · A casa da Ana, предложения 1, 2, 5"},"text":"A casa da Ana é na rua do jardim. Na sala está a mesa com o computador. O telefone está na cozinha, com a chave do carro.","ru":"Где телефон?","en":"Where is the telephone?","options":["на кухне","в гостиной","в машине"],"optionsEn":["in the kitchen","in the living room","in the car"],"answer":0},{"id":"s37","type":"qbuild","canDo":"fala.farmacia","requires":{"scenes":["farmacia"]},"source":{"kind":"scene","id":"farmacia","step":1},"ru":"Ты в аптеке. Скажи, что у тебя болит голова.","en":"You're at the pharmacy. Say you have a headache.","answer":"Tenho dores de cabeça.","extras":["muita","fome"]},{"id":"s38","type":"qbuild","canDo":"fala.transporte","requires":{"scenes":["transporte"]},"source":{"kind":"scene","id":"transporte","step":3},"ru":"Ты у автобуса. Спроси водителя, идёт ли он до Belém.","en":"You're at the bus. Ask the driver whether it goes to Belém.","answer":"Este autocarro vai para Belém?","extras":["comboio","onde"]},{"id":"s39","type":"shift","canDo":"escrita.ficha","requires":{"topics":["adjetivos"]},"source":{"kind":"z8","id":"adjetivos","n":6},"src":"É alemão.","cue":"→ она","cueEn":"→ she","answers":["É alemã.","Ela é alemã."],"tr":"Она немка.","trEn":"She's German.","extras":["alemão","portuguesa"]},{"id":"s40","type":"blank","canDo":"escrita.ficha","requires":{"topics":["numeros"]},"source":{"kind":"z8","id":"numeros","n":2},"pt":"O João tem vinte e ___ anos.","answer":"dois","hint":"(два — 22 года)","hintEn":"(two — he's 22)"},{"id":"s41","type":"qbuild","canDo":"fala.cafe","requires":{"scenes":["tasca"]},"source":{"kind":"scene","id":"tasca","step":3},"ru":"Ты не очень голоден. Спроси, бывает ли полпорции.","en":"You're not very hungry. Ask whether they do half portions.","answer":"Há meia dose?","extras":["uma","tem"]}]};
+
+  var SREZ_KEY = "ptSrezV1", WHY_KEY = "ptWhyV1", LIVE_KEY = "ptLiveV1",
+      EARLOG_KEY = "ptEarLogV1", STEPS_KEY = "ptStepsV1";
+  var A1_READ_PLAN_EP = 10, A1_READ_PLAN_REV = 8;   // план R2–R4 и Z3 блока 1, ROADMAP 3е и 8
+  var A1_SREZ_SIZE = 15, A1_SREZ_DAYS = 14;
+
+  // Пункты без опоры в курсе — короткими именами (для фраз «ещё N пунктов курс пока не закрывает»).
+  var A1_SHORT = {
+    "fala.balcao":      ["окошко", "the counter"],
+    "escuta.avisos":    ["объявления на слух", "announcements by ear"],
+    "leitura.mensagem": ["сообщение", "a message"],
+    "uni.secretaria":   ["секретариат", "the university office"],
+    "uni.projeto":      ["рассказ о продукте", "telling about the product"],
+    "uni.email":        ["официальное письмо", "a formal email"],
+    "kid.escola":       ["школа дочери", "my daughter's school"],
+    "papers.marcacao":  ["запись на приём", "booking appointments"],
+    "papers.carta":     ["письмо от учреждения", "a letter from an office"]
+  };
+  // `gap` в can-do.json — по-русски; английский — здесь (португальские слова те же).
+  var A1_GAP_EN = {
+    "fala.escudo": "There is no “read / repeated the shield” mark in Frases; if one appears, add it here.",
+    "fala.transporte": "Pack S3 “Transportes · Navegante” isn't built yet: carregar o passe, validar, linha, sentido, entrada / saída, greve, atraso.",
+    "fala.farmacia": "No doctor or centro de saúde yet (pack S6: número de utente, marcação, consulta, SNS 24, receita).",
+    "fala.combinar": "No “arrange to meet” scene yet (pack S11: combinar, marcar, atrasar-se, desmarcar).",
+    "fala.balcao": "Packs S7 (Burocracia: senha, marcação, comprovativo de morada, NISS), S8 (the bank) and F7 — numbers by ear (NIF in pairs of digits, phone numbers).",
+    "escuta.numeros": "F7 “numbers by ear” isn't built: running totals, a phone number and a NIF in pairs of digits. “By ear” picks the translation of a whole line, not the number.",
+    "escuta.avisos": "Needs short recorded announcements (S3 transport, S6 booking a doctor) with a question about one detail — the ACESSO listening format.",
+    "leitura.placas": "Signs as a genre aren't covered: entrada / saída, puxe / empurre, horário, saldos, proibido — waiting for S3 and S12.",
+    "leitura.mensagem": "Leituras episode 5 (R2, gate 0.16) is planned around an address and a time taken from a message — it will close the item in part; 2–3 short notes in the exercises are needed too.",
+    "escrita.ficha": "Form vocabulary isn't there: nome, apelido, morada, código postal, data de nascimento, estado civil, nacionalidade — pack S7; and there is no form-filling exercise yet.",
+    "escrita.recado": "The course has no free writing: every field is checked against a ready-made phrase. It needs a “write a 3-sentence note” exercise with a model shown after the attempt (like the “About you” step in Situações).",
+    "uni.secretaria": "Pack S5 “University · the office”: secretaria, inscrição, propina, prazo, horário; a scene at the counter.",
+    "uni.projeto": "No vocabulary and no scene yet (plataforma, alunos, professores, dados, experimentar, proposta). The way: your own short story about the product, built with Claude (Aulas) and learned, plus a scene “talking to the coordinator”.",
+    "uni.email": "Letter formulas (Caro…, Exmo. Senhor…, Venho por este meio…, Com os melhores cumprimentos) — pack S7; an exercise “a letter with a model shown after the attempt”.",
+    "kid.escola": "Needs a pack “Escola”: matrícula, turma, ano, horário, encarregado de educação, professora, recreio, cantina; a scene with the teacher. It isn't in the S1–S18 list yet — to be added.",
+    "kid.medico": "No doctor, centro de saúde or número de utente (S6); talking about a child in the third person (a minha filha tem…) isn't drilled separately.",
+    "papers.marcacao": "Pack S7 “Burocracia” (marcação, comprovativo de morada, atestado, requerimento, NISS) and F7 (dates and numbers by ear).",
+    "papers.carta": "S7 plus reading model letters with a question about one detail (prazo, documentos, morada)."
+  };
+
+  function a1Load(key, def){
+    try{ var v = JSON.parse(localStorage.getItem(key)); return (v === null || v === undefined) ? def : v; }catch(e){ return def; }
+  }
+  function a1Save(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+  function a1Day(offset){
+    var d = new Date(); d.setDate(d.getDate() - (offset || 0));
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function a1Itm(id){
+    for(var i = 0; i < A1_CANDO.items.length; i++) if(A1_CANDO.items[i].id === id) return A1_CANDO.items[i];
+    return null;
+  }
+
+  /* ---------- подсчёт пунктов (порт design/a1/reference.js) ---------- */
+  function a1State(){
+    var p = loadProgress(), pp = loadPart(), rev = loadRev(), stage = {}, closed = {};
+    TOPICS.forEach(function(t){ stage[t] = topicStage(t, p, pp); });
+    REVISOES.forEach(function(rv){ if(revClosed(rv.id, rev)) closed[rv.id] = true; });
+    return { stage: stage, rev: { closed: closed }, dialog: loadDialogProgress(), listen: loadListen(), shift: loadShift(),
+             lt: loadLtProgress(), sit: loadSitProgress(), srez: a1Load(SREZ_KEY, { runs: [] }) };
+  }
+  function a1UnitMet(u, s){
+    switch(u.type){
+      case "topic": return (s.stage[u.id] || 0) >= u.stage;
+      case "rev":   return !!(s.rev && s.rev.closed && s.rev.closed[u.id]);
+      case "scene": return !!(s.dialog && s.dialog[u.id] && s.dialog[u.id][u.mode]);
+      case "listen": {
+        var scr = (s.listen || {})[u.id] || {}, ok = 0, n = 0;
+        for(var k in scr){ ok += scr[k].firstTry || 0; n += scr[k].n || 0; }
+        return n > 0 && ok / n >= u.min;
+      }
+      case "shift": { var r = (s.shift || {})[u.id]; return !!(r && r.n && r.typed >= r.n - 2); }
+      case "leitura": { var q = (s.lt || {})[u.id]; return !!(q && (q === true || q.done)); }
+      case "sit": return !!(s.sit && s.sit[u.id] && s.sit[u.id][u.step]);
+    }
+    return false;
+  }
+  function a1LastSrez(id, s){
+    var runs = (s.srez && s.srez.runs) || [];
+    for(var i = runs.length - 1; i >= 0; i--){
+      var its = runs[i].items.filter(function(x){ return x.canDo === id; });
+      if(its.length) return its.filter(function(x){ return x.ok; }).length / its.length;
+    }
+    return null;
+  }
+  function a1ItemScore(item, s){
+    var cap = A1_CANDO.coverageCap[item.coverage], total = item.need.length;
+    var met = item.need.filter(function(u){ return a1UnitMet(u, s); }).length;
+    var credit = cap * (total ? met / total : 0), sr = a1LastSrez(item.id, s), sank = sr !== null && sr < 0.5;
+    if(sank) credit *= 0.5;
+    return { id: item.id, item: item, skill: item.skill, level: item.level, goal: item.goal, coverage: item.coverage,
+             met: met, total: total, credit: credit, counted: total > 0 && met === total && !sank, sank: sank, srez: sr };
+  }
+  function a1Score(s){
+    var every = A1_CANDO.items.map(function(it){ return a1ItemScore(it, s); });
+    var items = every.filter(function(x){ return x.level === "A1"; });
+    var sum = items.reduce(function(a, x){ return a + x.credit; }, 0);
+    var byGoal = {}, bySkill = {};
+    Object.keys(A1_CANDO.goals).forEach(function(g){
+      var gs = every.filter(function(x){ return x.goal.indexOf(g) !== -1; });
+      byGoal[g] = { counted: gs.filter(function(x){ return x.counted; }).length, total: gs.length,
+                    pct: Math.round(100 * gs.reduce(function(a, x){ return a + x.credit; }, 0) / gs.length),
+                    none: gs.filter(function(x){ return x.coverage === "none"; }) };
+    });
+    items.forEach(function(x){
+      var b = bySkill[x.skill] || (bySkill[x.skill] = { credit: 0, n: 0 });
+      b.credit += x.credit; b.n++;
+    });
+    return {
+      pct: Math.round(100 * sum / items.length),
+      ceiling: Math.round(100 * items.reduce(function(a, x){ return a + A1_CANDO.coverageCap[x.coverage]; }, 0) / items.length),
+      counted: items.filter(function(x){ return x.counted; }).length, total: items.length,
+      noneA1: items.filter(function(x){ return x.coverage === "none"; }),
+      partialA1: items.filter(function(x){ return x.coverage === "partial"; }).length,
+      byGoal: byGoal, bySkill: bySkill, items: every, S: s
+    };
+  }
+
+  /* ---------- шаги и прогноз (metrics.md §4, ключ ptStepsV1) ---------- */
+  function a1UnitKey(u){
+    return u.type + ":" + u.id + (u.type === "topic" ? ":" + u.stage : u.type === "scene" ? ":" + u.mode
+      : u.type === "listen" ? ":" + u.min : u.type === "sit" ? ":" + u.step : "");
+  }
+  // Шаг — одно условие пункта, которому курс умеет учить (coverage ≠ none); одинаковые — один шаг.
+  function a1Units(){
+    var seen = {}, out = [];
+    A1_CANDO.items.forEach(function(it){
+      if(it.coverage === "none") return;
+      it.need.forEach(function(u){ var k = a1UnitKey(u); if(!seen[k]){ seen[k] = 1; out.push(u); } });
+    });
+    return out;
+  }
+  var a1StepsTimer = null;
+  // Вызывается после каждой записи прогресса: дописывает дату тем шагам, что стали
+  // выполнены впервые. Выполненное до начала учёта получает "0" («до учёта»).
+  function a1StepsQueue(){
+    if(a1StepsTimer) return;
+    a1StepsTimer = setTimeout(function(){ a1StepsTimer = null; a1StepsSync(); }, 50);
+  }
+  function a1StepsSync(){
+    var st = a1Load(STEPS_KEY, null), fresh = !st, changed = fresh, today = a1Day(0);
+    if(!st) st = {};
+    if(!st._start){ st._start = today; changed = true; }
+    var S = a1State();
+    a1Units().forEach(function(u){
+      var k = a1UnitKey(u);
+      if(st[k] || !a1UnitMet(u, S)) return;
+      st[k] = fresh ? "0" : today; changed = true;
+    });
+    if(changed) a1Save(STEPS_KEY, st);
+  }
+  function a1Forecast(){
+    var st = a1Load(STEPS_KEY, null), units = a1Units(), S = a1State();
+    var left = units.filter(function(u){ return !a1UnitMet(u, S); }).length;
+    var days = st && st._start ? Math.floor((Date.now() - new Date(st._start + "T00:00:00").getTime()) / 864e5) : 0;
+    var d28 = a1Day(27), d56 = a1Day(55), n28 = 0, n56 = 0, dated = 0;
+    if(st) units.forEach(function(u){
+      var d = st[a1UnitKey(u)];
+      if(!d || d === "0") return;
+      dated++;
+      if(d >= d28) n28++;
+      if(d >= d56) n56++;
+    });
+    if(!left) return L("Всё, чему курс сейчас умеет учить, пройдено. Дальше — новые пакеты.", "Everything the course can teach right now is done. New packs are next.");
+    if(!st || days < 21 || dated < 4)
+      return L("Прогноз появится, когда наберётся три недели занятий — пока я не считаю.", "The forecast appears after three weeks of study — I'm not estimating yet.");
+    var t4 = n28 / 4, t8 = n56 / 8;
+    if(!t4) return L("За последние четыре недели новых шагов не было — прогноз не считаю. Повторение (Repetição) идёт в зачёт навыков, но не шагов.",
+                      "There were no new steps in the last four weeks, so I'm not estimating. Review (Repetição) counts towards the skills, not towards steps.");
+    var hi = Math.max(t4, t8), lo = Math.min(t4, t8), wMin = Math.ceil(left / hi);
+    var tail = L(" до потолка курса (осталось шагов: " + left + ").", " to the course ceiling (steps left: " + left + ").");
+    if(!lo) return L("В твоём темпе не меньше " + wMin + " " + plural(wMin, "недели", "недель", "недель") + tail, "At your pace, no fewer than " + wMin + " weeks" + tail);
+    var wMax = Math.ceil(left / lo);
+    var span = wMin === wMax ? String(wMin) : wMin + "–" + wMax;
+    return L("В твоём темпе ≈ " + span + " " + plural(wMax, "неделя", "недели", "недель") + tail, "At your pace ≈ " + span + " weeks" + tail);
+  }
+
+  /* ---------- четыре шкалы (metrics.md §2) ---------- */
+  function a1Phrases(){   // очередь фраз блоков 0–1 без оглядки на язык интерфейса
+    var p = loadProgress(), pp = loadPart(), rr = loadRev(), ids = [], seen = {}, out = [];
+    TOPICS.forEach(function(t){ if(topicStage(t, p, pp) >= 1) ids.push(t); });
+    REVISOES.forEach(function(rv){ var x = rr[rv.id] || {}; if((x.quiz && x.quiz.done) || (x.dlg && x.dlg.lvl >= 1)) ids.push(rv.id); });
+    ids.forEach(function(id){
+      screenPhrases(id).forEach(function(c){ if(c.key && !seen[c.key]){ seen[c.key] = 1; out.push(c); } });
+    });
+    return out;
+  }
+  function a1Scales(sc){
+    var S = sc.S, blk = BASE_TOPICS.concat(PRESENTE_TOPICS), out = {};
+    // Слова: ядро ≈ 451 (наборы блоков 0–1 + слова пакетов mercado и comer; сочетания не считаются).
+    var core = {}, nCore = 0, vs = loadVocab(), act = 0, recall = 0;
+    function addW(w){ if(core[w]) return; core[w] = 1; nCore++; var s = vs[w]; if(s && s.b >= 3){ act++; if(s.rp >= 1) recall++; } }
+    vocabSets().forEach(function(set){ if(blk.indexOf(set.topic) !== -1) set.words.forEach(function(x){ addW(x.w); }); });
+    ["mercado", "comer"].forEach(function(id){ var sit = sitById(id); if(sit) sit.words.forEach(function(x){ addW(x.w); }); });
+    out.words = { pct: nCore ? Math.round(100 * act / nCore) : 0, act: act, total: nCore, recall: recall };
+    // Чтение: 0,7 × эпизоды / 10 + 0,3 × закрытые главы / 8 (знаменатели — плановые).
+    var ladder = LEITURAS.filter(function(ep){ return !ep.draft && blk.indexOf(ep.gate) !== -1; }), eps = 0;
+    ladder.forEach(function(ep){
+      var r = S.lt[ep.id];
+      if(r && (r === true || r.done)) eps += (r.total && r.stars / r.total >= 0.8) ? 1 : 0.75;
+    });
+    var chapters = REVISOES.filter(function(rv){ return S.rev.closed[rv.id]; }).length;
+    out.read = { pct: Math.round(100 * (0.7 * eps / A1_READ_PLAN_EP + 0.3 * chapters / A1_READ_PLAN_REV)),
+                 eps: ladder.length, chapters: REVISOES.length,
+                 cap: Math.round(100 * (0.7 * ladder.length / A1_READ_PLAN_EP + 0.3 * REVISOES.length / A1_READ_PLAN_REV)) };
+    // На слух: окно 14 дней по ptEarLogV1; пока журнала нет — последние проходы ptListenV1.
+    var log = a1Load(EARLOG_KEY, null), ok = 0, n = 0, d14 = a1Day(13), lastPct = null, lastD = "", fallback = false;
+    if(log){
+      log.forEach(function(r){
+        if(r.d >= d14){ ok += r.ok; n += r.n; }
+        else if(r.n){ lastPct = Math.round(100 * r.ok / r.n); lastD = r.d; }
+      });
+    } else {
+      fallback = true;
+      var cut = Date.now() - 14 * 864e5;
+      Object.keys(S.listen).forEach(function(scr){ Object.keys(S.listen[scr]).forEach(function(k){
+        var r = S.listen[scr][k];
+        if(r.ts >= cut){ ok += r.firstTry || 0; n += r.n || 0; }
+      }); });
+    }
+    out.ear = { n: n, ok: ok, pct: n >= 20 ? Math.round(100 * ok / n) : null, need: Math.max(0, 20 - n), idle: !n, lastPct: lastPct, lastD: lastD, fallback: fallback };
+    // Пишу: 0,5 × P + 0,3 × S + 0,2 × F.
+    var withPart = blk.filter(topicHasPart), p3 = withPart.filter(function(t){ return S.stage[t] === 3; }).length;
+    var P = withPart.length ? p3 / withPart.length : 0;
+    var nQ = document.querySelectorAll(".qshift").length, typed = 0;
+    Object.keys(S.shift).forEach(function(t){ typed += S.shift[t].typed || 0; });
+    var Sx = nQ ? Math.min(1, typed / nQ) : 0;
+    var phr = a1Phrases(), phs = loadPhr(), fOk = phr.filter(function(c){ return phs[c.key] && phs[c.key].b >= 3; }).length;
+    var F = phr.length ? fOk / phr.length : 0;
+    out.write = { pct: Math.round(100 * (0.5 * P + 0.3 * Sx + 0.2 * F)), P: p3, nP: withPart.length, typed: typed, nQ: nQ, F: fOk, nF: phr.length };
+    return out;
+  }
+
+  /* ---------- экран: список пунктов, цели, шкалы ---------- */
+  var a1View = "skill";          // переключатель списка: skill | goal
+  var a1LiveOpen = false;        // открыта ли форма «Сказал вживую»
+  var a1Run = null;              // идущий срез: {tasks, i, res, cur, phase}
+
+  function a1GoalName(g){
+    var n = { uni: ["Универ и Quaera", "University and Quaera"], kid: ["Для дочери", "For my daughter"],
+              home: ["Быт", "Everyday life"], papers: ["Документы", "Paperwork"] }[g];
+    return n ? L(n[0], n[1]) : g;
+  }
+  function a1Short(id){ var s = A1_SHORT[id]; return s ? L(s[0], s[1]) : id; }
+  function a1GapText(it){ return it.gap ? (LANG === "en" ? (A1_GAP_EN[it.id] || "") : it.gap) : ""; }
+  function a1Pct(n){ return Math.max(0, Math.min(100, n)); }
+  function a1BarHtml(pct, cls){ return '<div class="a1-bar' + (cls ? " " + cls : "") + '"><i style="width:' + a1Pct(pct) + '%"></i></div>'; }
+
+  // Ближайший невыполненный шаг пункта: ссылка в тему, диалог, сцену, главу или эпизод.
+  function a1NextStep(item, S){
+    var u = null;
+    for(var i = 0; i < item.need.length; i++) if(!a1UnitMet(item.need[i], S)){ u = item.need[i]; break; }
+    if(!u) return "";
+    var tm = topicTitleMap(), lab = "", attr = "", enOk = true;
+    function topicLabel(id){ return tm[id] || id; }
+    function enReady(id){ var rv = revById(id); return LANG !== "en" || (rv ? revEnReady(rv) : EN_READY_TOPICS.indexOf(id) !== -1); }
+    if(u.type === "topic"){
+      var st = S.stage[u.id] || 0;
+      enOk = enReady(u.id);
+      if(st >= 1 && topicHasPart(u.id)){ lab = L("Диалог: ", "Dialogue: ") + topicLabel(u.id); attr = 'data-dlg="' + u.id + '"'; }
+      else { lab = L("Задания: ", "Exercises: ") + topicLabel(u.id); attr = 'data-open="' + u.id + '"'; }
+    } else if(u.type === "rev"){
+      var rv = revById(u.id);
+      enOk = enReady(u.id);
+      lab = L("Глава ", "Chapter ") + (rv ? rv.n + " · " + rv.range : u.id); attr = 'data-open="' + u.id + '"';
+    } else if(u.type === "scene"){
+      var sc = dialogById(u.id), md = { ear: ["На слух", "By ear"], mc: ["Выбор", "Choice"], build: ["Сборка", "Build"] }[u.mode];
+      lab = L("Сцена: ", "Scene: ") + (sc ? L(sc.title, sc.titleEn) : u.id) + " · " + L(md[0], md[1]);
+      attr = 'data-a1go="scene|' + u.id + '|' + u.mode + '"';
+    } else if(u.type === "listen"){
+      enOk = enReady(u.id);
+      lab = L("«На слух»: ", "By ear: ") + (revById(u.id) ? L("глава ", "chapter ") + revById(u.id).range : topicLabel(u.id)); attr = 'data-open="' + u.id + '"';
+    } else if(u.type === "shift"){
+      enOk = enReady(u.id);
+      lab = L("«Переделай фразу»: ", "Rework the phrase: ") + topicLabel(u.id); attr = 'data-a1go="shift|' + u.id + '"';
+    } else if(u.type === "leitura"){
+      var ep = ltById(u.id);
+      if(ep && !ltUnlocked(ep)){ lab = L("Сначала тема-ворота: ", "First the gate topic: ") + topicLabel(ep.gate); attr = 'data-open="' + ep.gate + '"'; enOk = enReady(ep.gate); }
+      else { lab = L("Эпизод: ", "Episode: ") + (ep ? L(ep.title, ep.titleEn) : u.id); attr = 'data-a1go="leitura|' + u.id + '"'; }
+    } else if(u.type === "sit"){
+      var pk = sitById(u.id), step = SIT_STEPS.filter(function(x){ return x.id === u.step; })[0];
+      lab = L("Пакет: ", "Pack: ") + (pk ? L(pk.title, pk.titleEn).split(" · ")[0] : u.id) + (step ? " · " + L(step.ru, step.en) : "");
+      attr = 'data-a1go="sit|' + u.id + '"';
+    }
+    if(!lab) return "";
+    if(!enOk) return '<span class="a1-next off">' + escapeHtml(lab) + " — " + L("скоро по-английски", "not yet in English") + '</span>';
+    return '<button type="button" class="a1-next" ' + attr + '>' + escapeHtml(lab) + ' →</button>';
+  }
+
+  function a1ItemRow(x, S){
+    var it = x.item, gap = a1GapText(it), sub = "", mark;
+    var tag = it.level === "A2" ? '<span class="a1-tag">A2</span>' : "";
+    if(it.coverage === "none"){
+      mark = '<span class="a1-mark none">—</span>';
+      sub = '<p class="a1-sub"><b>' + L("в курсе пока нечем", "the course has nothing for this yet") + '</b>' + (gap ? " · " + escapeHtml(gap) : "") + '</p>';
+    } else if(x.counted){
+      mark = '<span class="a1-mark ok">✓</span>';
+      if(it.coverage === "partial") sub = '<p class="a1-sub">' + L("Курс закрывает это умение не целиком", "The course covers this skill only in part") + (gap ? ": " + escapeHtml(gap) : "") + '</p>';
+    } else {
+      mark = '<span class="a1-mark">' + x.met + L(" из ", " of ") + x.total + '</span>';
+      sub = '<p class="a1-sub">' + (x.sank ? '<b>↺ ' + L("стоит повторить", "worth a repeat") + '</b> · ' : "") + a1NextStep(it, S) + '</p>';
+      if(it.coverage === "partial" && gap) sub += '<p class="a1-sub gap">' + escapeHtml(gap) + '</p>';
+    }
+    return '<li class="a1-item' + (x.counted ? " done" : "") + '">' + mark + '<div class="a1-it"><p class="a1-t">' + escapeHtml(L(it.ru, it.en)) + ' ' + tag + '</p>' + sub + '</div></li>';
+  }
+
+  function a1ListHtml(sc){
+    var groups = [], S = sc.S;
+    if(a1View === "goal"){
+      Object.keys(A1_CANDO.goals).forEach(function(g){
+        groups.push({ name: A1_CANDO.goals[g].icon + " " + a1GoalName(g), rows: sc.items.filter(function(x){ return x.goal.indexOf(g) !== -1; }) });
+      });
+    } else {
+      Object.keys(A1_CANDO.skills).forEach(function(k){
+        groups.push({ name: L(A1_CANDO.skills[k].ru, A1_CANDO.skills[k].en), rows: sc.items.filter(function(x){ return x.skill === k; }) });
+      });
+    }
+    return groups.map(function(g){
+      if(!g.rows.length) return "";
+      return '<h4 class="a1-grp">' + escapeHtml(g.name) + '</h4><ul class="a1-list">' + g.rows.map(function(x){ return a1ItemRow(x, S); }).join("") + '</ul>';
+    }).join("");
+  }
+
+  function a1ScalesHtml(sc){
+    var w = sc.scales;
+    function row(name, pct, cap, note){
+      return '<div class="a1-skill"><div class="a1-skill-h"><b>' + name + '</b><span>' + (pct === null ? "—" : pct + "%") + '</span></div>' +
+             a1BarHtml(pct || 0) + '<p class="a1-note">' + note + '</p></div>';
+    }
+    var wn = L(w.words.act + " из " + w.words.total + " слов — в коробке 3 и выше. Направление RU → PT пока не учитывается",
+               w.words.act + " of " + w.words.total + " words are in box 3 or higher. The RU → PT direction isn't counted yet") +
+             (w.words.recall ? L(" (с русского вспоминаешь: " + w.words.recall + ").", " (recalled from Russian: " + w.words.recall + ").") : ".");
+    var rn = L("Сейчас в курсе " + w.read.eps + " " + plural(w.read.eps, "эпизод", "эпизода", "эпизодов") + " из " + A1_READ_PLAN_EP + " и " + w.read.chapters + " " +
+               plural(w.read.chapters, "глава", "главы", "глав") + " из " + A1_READ_PLAN_REV + " — потолок шкалы " + w.read.cap + "%.",
+               "The course has " + w.read.eps + " of " + A1_READ_PLAN_EP + " episodes and " + w.read.chapters + " of " + A1_READ_PLAN_REV + " chapters so far — the scale tops out at " + w.read.cap + "%.");
+    var e = w.ear, en;
+    if(e.idle) en = L("За две недели «На слух» не открывался", "“By ear” hasn't been opened for two weeks") +
+                    (e.lastPct !== null ? L(" · последнее число: " + e.lastPct + "% (" + e.lastD + ")", " · last figure: " + e.lastPct + "% (" + e.lastD + ")") : ".");
+    else if(e.pct === null) en = L("Послушай ещё " + e.need + " " + plural(e.need, "реплику", "реплики", "реплик") + " — и здесь появится число.", "Listen to " + e.need + " more lines and a figure will appear here.");
+    else en = L("С первого раза: " + e.ok + " из " + e.n + " реплик за 14 дней" + (e.fallback ? " (по последним проходам)." : "."),
+                "First try: " + e.ok + " of " + e.n + " lines in 14 days" + (e.fallback ? " (from the latest runs)." : "."));
+    var wr = w.write;
+    var wn2 = L("Темы на «Пишу»: " + wr.P + " из " + wr.nP + " · «Переделай фразу» сам: " + wr.typed + " из " + wr.nQ + " · фразы в Repetição, коробка 3+: " + wr.F + " из " + wr.nF + ". Говорю — появится с повтором за диктором (Z9).",
+                "Topics at “Write”: " + wr.P + " of " + wr.nP + " · “Rework the phrase” on my own: " + wr.typed + " of " + wr.nQ + " · Repetição phrases, box 3+: " + wr.F + " of " + wr.nF + ". Speaking will appear with shadowing (Z9).");
+    return row(L("Слова · узнаю", "Words · recognise"), w.words.pct, 0, wn) + row(L("Чтение", "Reading"), w.read.pct, 0, rn) +
+           row(L("На слух", "Listening"), e.pct, 0, en) + row(L("Пишу", "Writing"), wr.pct, 0, wn2);
+  }
+
+  function a1GoalsHtml(sc){
+    return '<div class="a1-goals">' + Object.keys(A1_CANDO.goals).map(function(g){
+      var d = sc.byGoal[g], n = d.none.length;
+      var miss = n ? '<p class="a1-note">' + L("Ещё " + n + " " + plural(n, "пункт", "пункта", "пунктов") + " курс пока не закрывает: ", n + (n === 1 ? " item" : " items") + " the course doesn't cover yet: ") +
+                 escapeHtml(d.none.map(function(x){ return a1Short(x.id); }).join(", ")) + '.</p>' : "";
+      return '<div class="a1-goal"><div class="a1-goal-h"><b>' + A1_CANDO.goals[g].icon + " " + escapeHtml(a1GoalName(g)) + '</b></div>' +
+             '<div class="a1-goal-n">' + d.counted + L(" из ", " of ") + d.total + ' · ' + d.pct + '%</div>' + a1BarHtml(d.pct) + miss + '</div>';
+    }).join("") + '</div>';
+  }
+
+  function a1CeilHtml(sc){
+    var names = sc.noneA1.map(function(x){ return a1Short(x.id); }).join(", "), k = sc.noneA1.length, m = sc.partialA1;
+    var s = L("Выше " + sc.ceiling + "% курс пока не поднимет: " + k + " " + plural(k, "пункт", "пункта", "пунктов") + " из " + sc.total + " он ещё не учит (" + names + ") и " + m + " закрывает не целиком. Это очередь новых пакетов, а не твоя вина.",
+              "The course can't take you above " + sc.ceiling + "% yet: it doesn't teach " + k + " of " + sc.total + " items (" + names + ") and covers " + m + " only in part. That's the queue of new packs, not your fault.");
+    return s;
+  }
+
+  /* ---------- срез: когда пора, график ---------- */
+  function a1RunsAll(){ return (a1Load(SREZ_KEY, { runs: [] }).runs) || []; }
+  function a1SrezDue(runs){
+    if(runs.length) return (Date.now() - runs[runs.length - 1].ts) >= A1_SREZ_DAYS * 864e5;
+    var p = loadProgress(), pp = loadPart();
+    return TOPICS.filter(function(t){ return topicStage(t, p, pp) >= 1; }).length >= 4;
+  }
+  function a1Held(run){   // сколько пунктов «держится» в прогоне: ≥ 50% верных по пункту
+    var by = {};
+    run.items.forEach(function(x){ var b = by[x.canDo] || (by[x.canDo] = { ok: 0, n: 0 }); b.n++; if(x.ok) b.ok++; });
+    var held = 0, n = 0;
+    Object.keys(by).forEach(function(k){ n++; if(by[k].ok / by[k].n >= 0.5) held++; });
+    return { held: held, n: n };
+  }
+  function a1ChartHtml(runs, live){
+    if(!runs.length && !live.length)
+      return '<p class="a1-note">' + L("Здесь появится график: точки — срезы, кружки внизу — то, что ты сказал вживую.", "A chart will appear here: dots are check-ins, circles at the bottom are things you said in real life.") + '</p>';
+    var W = 320, H = 132, padL = 22, padR = 10, top = 14, base = 98, liveY = 118;
+    var times = runs.map(function(r){ return r.ts; }).concat(live.map(function(x){ return Number(x.ts); }));
+    var t0 = Math.min.apply(null, times), t1 = Math.max(Date.now(), Math.max.apply(null, times));
+    if(t1 - t0 < 14 * 864e5) t0 = t1 - 14 * 864e5;
+    var X = function(t){ return padL + (W - padL - padR) * (t - t0) / (t1 - t0); };
+    var ymax = Math.max(4, Math.max.apply(null, runs.map(function(r){ return a1Held(r).n; }).concat([0])));
+    var Y = function(v){ return base - (base - top) * v / ymax; };
+    var fmt = function(t){ return new Date(t).toLocaleDateString(LANG === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "short" }); };
+    var s = '<svg class="a1-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + L("График срезов", "Check-in chart") + '">' +
+      '<line class="a1-ax" x1="' + padL + '" y1="' + base + '" x2="' + (W - padR) + '" y2="' + base + '"/>' +
+      '<line class="a1-ax" x1="' + padL + '" y1="' + Y(ymax) + '" x2="' + padL + '" y2="' + base + '"/>' +
+      '<text class="a1-tx" x="' + (padL - 4) + '" y="' + (Y(ymax) + 4) + '" text-anchor="end">' + ymax + '</text>' +
+      '<text class="a1-tx" x="' + (padL - 4) + '" y="' + (base + 4) + '" text-anchor="end">0</text>' +
+      '<text class="a1-tx" x="' + padL + '" y="' + (H - 2) + '">' + fmt(t0) + '</text>' +
+      '<text class="a1-tx" x="' + (W - padR) + '" y="' + (H - 2) + '" text-anchor="end">' + fmt(t1) + '</text>';
+    var path = runs.map(function(r, i){ return (i ? "L" : "M") + X(r.ts).toFixed(1) + " " + Y(a1Held(r).held).toFixed(1); }).join(" ");
+    if(runs.length > 1) s += '<path class="a1-pth" d="' + path + '"/>';
+    runs.forEach(function(r){
+      var h = a1Held(r);
+      s += '<circle class="a1-dot" cx="' + X(r.ts).toFixed(1) + '" cy="' + Y(h.held).toFixed(1) + '" r="4.5"/>' +
+           '<text class="a1-tx" x="' + X(r.ts).toFixed(1) + '" y="' + (Y(h.held) - 8).toFixed(1) + '" text-anchor="middle">' + h.held + '</text>';
+    });
+    live.forEach(function(x){ s += '<circle class="a1-live-dot" cx="' + X(Number(x.ts)).toFixed(1) + '" cy="' + liveY + '" r="3.5"/>'; });
+    s += '</svg>';
+    return s + '<p class="a1-note">' + L("Точки — срезы: сколько пунктов держится. Кружки внизу — записи «Сказал вживую»: жизнь идёт и между срезами.",
+      "Dots are check-ins: how many items hold. Circles at the bottom are your “Said it live” entries: life goes on between check-ins.") + '</p>';
+  }
+
+  /* ---------- «Сказал вживую» (ptLiveV1) ---------- */
+  function a1LiveList(){ var v = a1Load(LIVE_KEY, []); return Array.isArray(v) ? v : []; }
+  var A1_CHIPS = [["кафе", "café"], ["магазин", "shop"], ["транспорт", "transport"], ["универ", "university"], ["школа", "school"], ["окошко", "counter"], ["соседи", "neighbours"]];
+  function a1LiveFormHtml(){
+    return '<div class="a1-form" id="a1LiveForm">' +
+      '<label>' + L("Где", "Where") + '<input type="text" class="a1-where" maxlength="60" autocomplete="off"></label>' +
+      '<div class="a1-chips">' + A1_CHIPS.map(function(c){ return '<button type="button" data-a1="chip" data-v="' + escapeHtml(L(c[0], c[1])) + '">' + escapeHtml(L(c[0], c[1])) + '</button>'; }).join("") + '</div>' +
+      '<label>' + L("Что сказал", "What I said") + '<textarea class="a1-said" maxlength="200" rows="2" placeholder="' + L("По-португальски или по-русски — как хочешь", "In Portuguese or English — whichever you like") + '"></textarea></label>' +
+      '<div class="a1-goalpick" role="group" aria-label="' + L("Цель", "Goal") + '">' + Object.keys(A1_CANDO.goals).map(function(g){
+        return '<button type="button" data-a1="goal" data-g="' + g + '" title="' + escapeHtml(a1GoalName(g)) + '" aria-pressed="false">' + A1_CANDO.goals[g].icon + '</button>'; }).join("") + '</div>' +
+      '<div class="a1-acts"><button type="button" class="part-btn go" data-a1="live-save">' + L("Сохранить", "Save") + '</button>' +
+      '<button type="button" class="part-btn quiet" data-a1="live-close">' + L("Отмена", "Cancel") + '</button></div></div>';
+  }
+  function a1LiveFeedHtml(live){
+    if(!live.length) return '<p class="a1-note">' + L("Записей пока нет. Сказал что-то вживую — запиши в одну строку: это твой дневник, он никуда не уходит и не оценивается.",
+      "No entries yet. Said something out loud? Jot it down in a line: it's your diary, it stays on this device and isn't graded.") + '</p>';
+    return '<ul class="a1-feed">' + live.slice().sort(function(a, b){ return Number(b.ts) - Number(a.ts); }).map(function(x){
+      var d = new Date(Number(x.ts)).toLocaleDateString(LANG === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "short" });
+      return '<li><span class="a1-fd">' + d + '</span><div><b>' + escapeHtml(x.where || "") + '</b> ' + (x.goal && A1_CANDO.goals[x.goal] ? A1_CANDO.goals[x.goal].icon : "") +
+             '<p>' + escapeHtml(x.said || "") + '</p></div><button type="button" class="a1-del" data-a1="live-del" data-id="' + escapeHtml(x.id) + '" aria-label="' + L("Удалить запись", "Delete entry") + '">✕</button></li>';
+    }).join("") + '</ul>';
+  }
+
+  /* ---------- «Моё зачем» (ptWhyV1) ---------- */
+  var whyEdit = false;
+  function a1Why(){ var v = a1Load(WHY_KEY, null); return v && typeof v.text === "string" && v.text ? v : null; }
+  function whyHtml(slot){
+    var w = a1Why(), ph = L("Поговорить в Nova о пилоте и устроить дочь в школу", "Talk to Nova about the pilot and get my daughter into school");
+    var h;
+    if(whyEdit){
+      h = '<div class="why-edit"><textarea class="why-ta" maxlength="160" rows="2" placeholder="' + escapeHtml(ph) + '" aria-label="' + L("Моё зачем", "My why") + '"></textarea>' +
+          '<div class="why-acts"><button type="button" class="part-btn go" data-why="save">' + L("Сохранить", "Save") + '</button>' +
+          '<button type="button" class="part-btn quiet" data-why="cancel">' + L("Отмена", "Cancel") + '</button>' +
+          (w ? '<button type="button" class="part-btn quiet" data-why="del">' + L("Удалить", "Delete") + '</button>' : "") + '</div></div>';
+    } else if(w){
+      h = '<div class="why-row"><p class="why-text" data-why="edit" role="button" tabindex="0" title="' + L("Нажми, чтобы поправить", "Tap to edit") + '">' + escapeHtml(w.text) + '</p>' +
+          '<button type="button" class="why-del" data-why="del">' + L("Удалить", "Delete") + '</button></div>';
+    } else {
+      h = '<button type="button" class="why-link" data-why="edit">' + L("Написать, зачем мне португальский", "Write down why I'm learning Portuguese") + '</button>';
+    }
+    if(slot) h += '<button type="button" class="why-link live" data-a1="live-open">+ ' + L("Сказал вживую", "Said it live") + '</button>';
+    return h;
+  }
+  function renderWhy(){
+    var box = document.getElementById("whyBlock");
+    if(box){ box.innerHTML = whyHtml(false); box.style.display = ""; }
+    document.querySelectorAll(".why-slot").forEach(function(s){ s.innerHTML = whyHtml(true); });
+    if(whyEdit){
+      var w = a1Why();
+      document.querySelectorAll(".why-ta").forEach(function(t){ t.value = w ? w.text : ""; });
+    }
+  }
+  function handleWhy(btn){
+    var a = btn.dataset.why;
+    if(a === "edit"){ whyEdit = true; renderWhy(); var vis = Array.prototype.filter.call(document.querySelectorAll(".why-ta"), function(t){ return t.offsetParent; })[0]; if(vis) vis.focus(); return; }
+    if(a === "cancel"){ whyEdit = false; renderWhy(); return; }
+    if(a === "del"){ try{ localStorage.removeItem(WHY_KEY); }catch(e){} whyEdit = false; renderWhy(); return; }
+    if(a === "save"){
+      var ta = btn.closest(".why-edit").querySelector(".why-ta"), v = ta.value.replace(/\s+$/g, "").slice(0, 160);
+      if(v.trim()) a1Save(WHY_KEY, { text: v.trim(), ts: Date.now() }); else { try{ localStorage.removeItem(WHY_KEY); }catch(e){} }
+      whyEdit = false; renderWhy();
+    }
+  }
+
+  /* ---------- контрольный срез: выборка (srez.json → selection) ---------- */
+  function a1Skill(t){ return t.canDo.split(".")[0]; }
+  function a1TaskTouch(t, S){   // самая поздняя дата среди requires; ноль — дат нет
+    var pr = loadProgress(), pp = S.part, ls = S.listen, sh = S.shift, rv = loadRev(), best = 0;
+    function up(ts){ if(typeof ts === "number" && ts > best) best = ts; }
+    var r = t.requires || {};
+    (r.topics || []).forEach(function(id){
+      up(pr[id] && pr[id].ts);
+      Object.keys(pp[id] || {}).forEach(function(k){ up(pp[id][k] && pp[id][k].ts); });
+      Object.keys(ls[id] || {}).forEach(function(k){ up(ls[id][k] && ls[id][k].ts); });
+      up(sh[id] && sh[id].ts);
+    });
+    (r.revs || []).forEach(function(id){
+      up(rv[id] && rv[id].quiz && rv[id].quiz.ts);
+      Object.keys(ls[id] || {}).forEach(function(k){ up(ls[id][k] && ls[id][k].ts); });
+    });
+    return best;   // у сцен дат нет — считаем нетронутыми
+  }
+  function a1Eligible(t, S, rev){
+    var r = t.requires || {};
+    if(!(r.topics || []).every(function(id){ return (S.stage[id] || 0) >= 1; })) return false;
+    if(!(r.revs || []).every(function(id){ return !!rev[id]; })) return false;
+    if(!(r.scenes || []).every(function(id){ var d = S.dialog[id]; return d && (d.ear || d.mc || d.build); })) return false;
+    if(t.type === "ear" && !(ptVoice || t.audio)) return false;
+    if(LANG === "en"){   // в EN — только то, что открыто по-английски
+      if(!(r.topics || []).every(function(id){ return EN_READY_TOPICS.indexOf(id) !== -1; })) return false;
+      if(!(r.revs || []).every(function(id){ var rv = revById(id); return rv && revEnReady(rv); })) return false;
+    }
+    return true;
+  }
+  function a1Pick(){
+    var S = a1State(), rev = loadRev(), now = Date.now(), runs = S.srez.runs || [];
+    S.part = loadPart();
+    var solved = {};
+    if(runs.length) runs[runs.length - 1].items.forEach(function(x){ if(x.ok) solved[x.id] = 1; });
+    var E = A1_SREZ.tasks.filter(function(t){ return a1Eligible(t, S, rev); });
+    var rest = E.filter(function(t){ return !solved[t.id]; });
+    if(rest.length >= A1_SREZ_SIZE) E = rest;
+    E.forEach(function(t){ var ts = a1TaskTouch(t, S); t._f = ts ? (now - ts) / 864e5 : 30; });
+    partShuffle(E);
+    E.sort(function(a, b){ return ((a._f >= 3 ? 0 : 1) - (b._f >= 3 ? 0 : 1)) || (b._f - a._f); });
+    var chosen = [], cnt = { mc: 0, ear: 0 }, per = {}, has = {};
+    function can(t){
+      if(has[t.id]) return false;
+      if(t.type === "mc" && cnt.mc >= 5) return false;
+      if(t.type === "ear" && cnt.ear >= 5) return false;
+      return (per[t.canDo] || 0) < 2;
+    }
+    function add(t){ chosen.push(t); has[t.id] = 1; per[t.canDo] = (per[t.canDo] || 0) + 1; if(cnt[t.type] !== undefined) cnt[t.type]++; }
+    var skills = [];
+    E.forEach(function(t){ if(skills.indexOf(a1Skill(t)) === -1) skills.push(a1Skill(t)); });
+    skills.forEach(function(sk){   // по одному заданию на каждый навык, где есть подходящие
+      for(var i = 0; i < E.length; i++) if(a1Skill(E[i]) === sk && can(E[i])){ add(E[i]); break; }
+    });
+    E.forEach(function(t){ if(t.type === "ear" && cnt.ear < 3 && chosen.length < A1_SREZ_SIZE && can(t)) add(t); });
+    E.forEach(function(t){ if(chosen.length < A1_SREZ_SIZE && can(t)) add(t); });
+    // Интерливинг: два подряд не из одного пункта и не из одного источника.
+    var pool = partShuffle(chosen.slice()), out = [];
+    while(pool.length){
+      var prev = out[out.length - 1], k = 0;
+      for(var j = 0; j < pool.length; j++){
+        if(!prev || (pool[j].canDo !== prev.canDo && pool[j].source.id !== prev.source.id)){ k = j; break; }
+      }
+      out.push(pool.splice(k, 1)[0]);
+    }
+    return out;
+  }
+  function a1Variants(t){
+    return t.type === "qbuild" ? [t.answer].concat(t.alt || []) : t.type === "shift" ? t.answers : [t.answer];
+  }
+  function a1AnswerText(t){
+    if(t.type === "blank") return t.pt.replace("___", t.answer);
+    if(t.type === "mc") return t.options[t.answer];
+    if(t.type === "ear") return t.pt;
+    return a1Variants(t)[0];
+  }
+  function a1Match(v, vars){
+    for(var i = 0; i < vars.length; i++) if(partNorm(v) === partNorm(vars[i])) return "typed";
+    for(var j = 0; j < vars.length; j++) if(partFlat(v) === partFlat(vars[j])) return "accent";
+    return null;
+  }
+  function a1Opts(t){
+    return (LANG === "en" && t.optionsEn) ? t.optionsEn : t.options;
+  }
+
+  function a1Start(){
+    var tasks = a1Pick();
+    if(tasks.length < 5) return false;
+    a1Run = { tasks: tasks, i: 0, res: [], phase: "ask", cur: null };
+    a1Prep();
+    return true;
+  }
+  function a1Prep(){
+    var t = a1Run.tasks[a1Run.i];
+    a1Run.cur = { sub: "write", words: null, done: false, how: null, ok: null, val: "", msg: "", note: "", pick: -1, spoken: false,
+                  order: (t.type === "mc" || t.type === "ear") ? partShuffle([0, 1, 2]) : null };
+  }
+
+  function a1CardHtml(){
+    var r = a1Run, t = r.tasks[r.i], c = r.cur, en = LANG === "en", h = "";
+    var ru = (en && t.en) ? t.en : t.ru;
+    h += '<div class="vocab-progress">' + (r.i + 1) + ' / ' + r.tasks.length + '</div><div class="part-card a1-card">';
+    function cue(lab, text){ return '<p class="part-cue"><b>' + lab + ': </b>' + escapeHtml(text) + '</p>'; }
+    function acts(a){ return '<div class="part-acts">' + a + '</div>'; }
+    function btn(label, act, cls){ return '<button type="button" class="part-btn' + (cls ? " " + cls : "") + '" data-a1="' + act + '">' + label + '</button>'; }
+    var done = c.done;
+    if(t.type === "qbuild" || t.type === "shift"){
+      if(t.type === "qbuild") h += cue(L("Напиши по-португальски", "Write it in Portuguese"), "«" + ru + "»");
+      else h += '<p class="shift-src"><span class="pt shift-pt">' + escapeHtml(t.src) + '</span></p><p class="shift-cue">' + escapeHtml(L(t.cue, t.cueEn)) + '</p><p class="shift-tr">«' + escapeHtml(L(t.tr, t.trEn)) + '»</p>';
+      if(!done){
+        if(c.sub === "write"){
+          h += '<input type="text" class="part-input a1-input" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="' +
+               (t.type === "shift" ? L("Напиши новую фразу", "Write the new sentence") : L("Напиши сам", "Write it yourself")) + '">' +
+               '<p class="part-msg">' + escapeHtml(c.msg) + '</p>' + acts(btn(L("Проверить", "Check"), "check", "go") + btn(L("Не помню", "I don't remember"), "forgot", "quiet"));
+        } else {
+          h += '<div class="qbuild a1-bank"></div><p class="part-msg">' + escapeHtml(c.msg) + '</p>' +
+               acts(btn(L("Проверить", "Check"), "check", "go") + btn(L("Показать ответ", "Show the answer"), "reveal", "quiet"));
+        }
+      }
+    } else if(t.type === "blank"){
+      var parts = t.pt.split("___");
+      h += cue(L("Впиши пропущенное", "Fill the gap"), "") +
+           '<p class="a1-blank"><span class="pt">' + escapeHtml(parts[0]) + '</span>' +
+           (done ? '<b class="pt">' + escapeHtml(t.answer) + '</b>' : '<input type="text" class="part-input a1-input a1-inline" size="6" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="' + L("Пропуск", "Gap") + '">') +
+           '<span class="pt">' + escapeHtml(parts[1] || "") + '</span></p>' +
+           '<p class="a1-hint">' + escapeHtml(L(t.hint, t.hintEn)) + '</p>';
+      if(!done) h += '<p class="part-msg">' + escapeHtml(c.msg) + '</p>' + acts(btn(L("Проверить", "Check"), "check", "go") + btn(L("Показать ответ", "Show the answer"), "reveal", "quiet"));
+    } else {   // mc и ear: один ответ, без второй попытки
+      var opts = a1Opts(t);
+      if(t.type === "ear"){
+        h += cue(L("Что сказали?", "What was said?"), L("Послушай и выбери смысл.", "Listen and pick the meaning.")) + earListenHtml(t.pt, t.audio, L("Ещё раз", "Once more"));
+      } else {
+        if(t.text) h += '<p class="a1-text pt">' + escapeHtml(t.text) + '</p>';
+        h += cue(L("Выбери", "Choose"), ru);
+      }
+      h += '<div class="a1-opts">' + c.order.map(function(k){
+        var cls = "a1-opt";
+        if(done){ if(k === t.answer) cls += " ok"; else if(k === c.pick) cls += " bad"; }
+        return '<button type="button" class="' + cls + (t.type === "mc" && /^[A-ZÀ-Ý]/.test(opts[k]) && !en ? " pt" : "") + '" data-a1="pick" data-k="' + k + '"' + (done ? " disabled" : "") + '>' + escapeHtml(opts[k]) + '</button>';
+      }).join("") + '</div>';
+    }
+    if(done){
+      var tags = { typed: ["✍ сам", "✍ on my own"], accent: ["✍ сам · знаки", "✍ on my own · marks"], bank: ["🧩 из слов", "🧩 from the words"],
+                   shown: ["👁 показано", "👁 shown"], pick: c.ok ? ["✓ верно", "✓ right"] : ["↺ вот как правильно", "↺ here's how it goes"] };
+      var ans = a1AnswerText(t);
+      h += '<p class="fila-ans">' + escapeHtml(ans) + ((ptVoice || t.audio) ? ' <button type="button" class="speak" data-say="' + escapeHtml(ans) + '"' + (t.audio ? ' data-audio="' + escapeHtml(t.audio) + '"' : "") + ' title="' + L("Прослушать", "Listen") + '">🔊</button>' : "") + '</p>' +
+           '<span class="fila-tag">' + L(tags[c.how][0], tags[c.how][1]) + '</span>' + (c.note ? '<p class="fila-meta">' + escapeHtml(c.note) + '</p>' : "");
+      h += acts(btn(r.i + 1 < r.tasks.length ? L("Дальше →", "Next →") : L("Итог", "Result"), "next", "go"));
+    }
+    return h + '</div>';
+  }
+
+  function a1RunRender(){
+    var box = document.getElementById("srezBody"), r = a1Run;
+    if(!box || !r) return;
+    if(r.phase === "end"){ box.innerHTML = a1EndHtml(); return; }
+    var c = r.cur, t = r.tasks[r.i], old = box.querySelector(".a1-input");
+    if(old && !c.done) c.val = old.value;
+    box.innerHTML = '<div class="a1-run"><p class="a1-note">' + L("Контрольный срез · ~15 минут. Это не оценка, а проверка, что выученное держится.", "Check-in · about 15 minutes. It isn't a grade, just a check that what you've learned holds.") + '</p>' + a1CardHtml() + '</div>';
+    var bank = box.querySelector(".a1-bank");
+    if(bank){
+      var ans = (t.type === "shift" ? t.answers[0] : t.answer), lw = partWords(ans);
+      if(!c.words) c.words = lw.concat(t.extras || []);
+      bank.dataset.answer = lw.join(" "); bank.dataset.words = c.words.join("|");
+      initBuild(bank);
+    }
+    var inp = box.querySelector(".a1-input");
+    if(inp){ inp.value = c.val || ""; try{ inp.focus({ preventScroll: true }); }catch(e){} }
+    if(t.type === "ear" && !c.done && !c.spoken){ c.spoken = true; speak(t.pt, null, t.audio); }
+  }
+
+  function a1Finish(how, ok, note){
+    var r = a1Run, t = r.tasks[r.i], c = r.cur;
+    c.done = true; c.how = how; c.ok = ok; c.note = note || "";
+    r.res[r.i] = { id: t.id, canDo: t.canDo, ok: ok, how: how };
+    a1RunRender();
+  }
+  function a1Msg(text){ var m = document.querySelector("#srezBody .part-msg"); if(m) m.textContent = text; }
+
+  function a1Check(){
+    var r = a1Run, t = r.tasks[r.i], c = r.cur, vars = a1Variants(t);
+    if(c.done) return;
+    var bankBox = document.querySelector("#srezBody .a1-bank");
+    if(bankBox){
+      var v = norm(buildValue(bankBox));
+      if(!v){ a1Msg(L("Нажимай на слова ниже.", "Tap the words below.")); return; }
+      if(vars.some(function(x){ return norm(x) === v; })) a1Finish("bank", true);
+      else { bankBox.querySelector(".qbuild-line").classList.add("bad"); a1Msg(L("Не то. Проверь порядок — и помни, что два слова лишние.", "Not quite. Check the order — and remember two words are extra.")); }
+      return;
+    }
+    var inp = document.querySelector("#srezBody .a1-input");
+    if(!inp) return;
+    if(!partNorm(inp.value)){ a1Msg(L("Впиши ответ или нажми «Не помню».", "Type an answer or press “I don't remember”.")); return; }
+    var m = a1Match(inp.value, vars);
+    if(m === "typed") a1Finish("typed", true);
+    else if(m === "accent") a1Finish("accent", true, L("Слова верные, но знаки над буквами — как в ответе.", "The words are right; check the marks over the letters."));
+    else { inp.classList.add("bad"); a1Msg(L("Пока не то. Попробуй ещё или нажми «" + (t.type === "blank" ? "Показать ответ" : "Не помню") + "».", "Not yet. Try again or press “" + (t.type === "blank" ? "Show the answer" : "I don't remember") + "”.")); }
+  }
+
+  function a1SaveRun(){
+    var runs = a1RunsAll();
+    runs.push({ ts: Date.now(), items: a1Run.res.filter(Boolean) });
+    a1Save(SREZ_KEY, { runs: runs.slice(-6) });
+  }
+  function a1SourceLink(t){
+    var r = t.requires || {};
+    if(r.scenes && r.scenes.length) return { attr: 'data-a1go="scene|' + r.scenes[0] + '|build"', lab: L("Сцена: ", "Scene: ") + (dialogById(r.scenes[0]) ? L(dialogById(r.scenes[0]).title, dialogById(r.scenes[0]).titleEn) : r.scenes[0]) };
+    if(r.revs && r.revs.length){ var rv = revById(r.revs[0]); return { attr: 'data-open="' + r.revs[0] + '"', lab: L("Глава ", "Chapter ") + (rv ? rv.range : r.revs[0]) }; }
+    if(r.topics && r.topics.length) return { attr: 'data-open="' + r.topics[0] + '"', lab: topicTitleMap()[r.topics[0]] || r.topics[0] };
+    return null;
+  }
+  function a1EndHtml(){
+    var r = a1Run, okN = r.res.filter(function(x){ return x && x.ok; }).length, by = {}, order = [];
+    r.tasks.forEach(function(t, i){
+      var x = r.res[i]; if(!x) return;
+      if(!by[t.canDo]){ by[t.canDo] = { ok: 0, n: 0, miss: null }; order.push(t.canDo); }
+      by[t.canDo].n++;
+      if(x.ok) by[t.canDo].ok++; else if(!by[t.canDo].miss) by[t.canDo].miss = t;
+    });
+    var h = '<div class="a1-run"><h3 class="a1-h">' + L("Срез сделан", "Check-in done") + '</h3><p class="a1-note">' + L(okN + " из " + r.tasks.length + " заданий", okN + " of " + r.tasks.length + " tasks") + '</p><ul class="a1-list">';
+    order.forEach(function(id){
+      var d = by[id], it = a1Itm(id), holds = d.ok / d.n >= 0.5, lk = (!holds && d.miss) ? a1SourceLink(d.miss) : null;
+      h += '<li class="a1-item' + (holds ? " done" : "") + '"><span class="a1-mark ' + (holds ? "ok" : "redo") + '">' + (holds ? "✓" : "↺") + '</span><div class="a1-it"><p class="a1-t">' + escapeHtml(L(it.ru, it.en)) + '</p>' +
+           '<p class="a1-sub">' + (holds ? L("держится", "holds") : L("стоит повторить", "worth a repeat")) + (lk ? ' · <button type="button" class="a1-next" ' + lk.attr + '>' + escapeHtml(lk.lab) + ' →</button>' : "") + '</p></div></li>';
+    });
+    return h + '</ul><div class="part-acts"><button type="button" class="part-btn go" data-a1="close">' + L("К срезу A1", "Back to the A1 check-in") + '</button></div></div>';
+  }
+
+  /* ---------- экран целиком ---------- */
+  function renderSrez(){
+    var box = document.getElementById("srezBody");
+    if(!box) return;
+    if(a1Run){ a1RunRender(); return; }
+    var sc = a1Score(a1State());
+    sc.scales = a1Scales(sc);
+    var runs = a1RunsAll(), live = a1LiveList(), due = a1SrezDue(runs), h = "";
+
+    h += '<section class="a1-hero"><div class="a1-big"><span class="a1-pct">' + sc.pct + '%</span><span class="a1-cap">A1</span></div>' +
+         '<div class="a1-hero-t"><p class="a1-line"><b>' + L("Засчитано пунктов: " + sc.counted + " из " + sc.total, "Items counted: " + sc.counted + " of " + sc.total) + '</b> · ' +
+         L("потолок курса сейчас " + sc.ceiling + "%", "the course's ceiling right now is " + sc.ceiling + "%") + '</p><p class="a1-note">' + escapeHtml(a1CeilHtml(sc)) + '</p>' +
+         (sc.pct === 0 ? '<p class="a1-note">' + L("Пока пусто: число вырастет с первыми темами, пройденными до «Собираю».", "Nothing yet: the figure grows with your first topics taken to “Build”.") + '</p>' : "") + '</div></section>';
+
+    h += '<h3 class="a1-h">' + L("К чему это ведёт", "What it leads to") + '</h3>' + a1GoalsHtml(sc);
+    h += '<h3 class="a1-h">' + L("Четыре навыка", "Four skills") + '</h3>' + a1ScalesHtml(sc);
+
+    h += '<h3 class="a1-h">' + L("Что я умею", "What I can do") + '</h3><div class="a1-toggle" role="group">' +
+         '<button type="button" data-a1="view" data-v="skill" class="' + (a1View === "skill" ? "on" : "") + '">' + L("по навыкам", "by skill") + '</button>' +
+         '<button type="button" data-a1="view" data-v="goal" class="' + (a1View === "goal" ? "on" : "") + '">' + L("по цели", "by goal") + '</button></div>' + a1ListHtml(sc);
+
+    h += '<h3 class="a1-h">' + L("Контрольный срез", "Check-in") + '</h3>';
+    var last = runs[runs.length - 1];
+    if(last){
+      var hh = a1Held(last), dt = new Date(last.ts).toLocaleDateString(LANG === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long" });
+      h += '<p class="a1-note">' + L("Последний — " + dt + ": держится " + hh.held + " из " + hh.n + " проверенных пунктов, остальное стоит повторить.",
+                                     "Last one — " + dt + ": " + hh.held + " of " + hh.n + " items checked hold, the rest are worth a repeat.") + '</p>';
+    }
+    var can = a1Pick().length >= 5;
+    if(!can) h += '<p class="a1-note">' + L("Срез собирается из пройденного: пройди ещё несколько тем — и он появится.", "The check-in is built from what you've done: finish a few more topics and it will appear.") + '</p>';
+    else if(due) h += '<div class="part-acts"><button type="button" class="part-btn go" data-a1="start">' + L("Пройти срез · ~15 мин", "Take the check-in · ~15 min") + '</button></div>';
+    else {
+      var left = Math.max(1, Math.ceil((A1_SREZ_DAYS * 864e5 - (Date.now() - last.ts)) / 864e5));
+      h += '<p class="a1-note">' + L("Следующий срез — примерно через " + left + " " + plural(left, "день", "дня", "дней") + ".", "The next check-in is due in about " + left + (left === 1 ? " day." : " days.")) + '</p>' +
+           '<div class="part-acts"><button type="button" class="part-btn quiet" data-a1="start">' + L("Пройти раньше", "Take it earlier") + '</button></div>';
+    }
+    h += a1ChartHtml(runs, live);
+
+    h += '<h3 class="a1-h">' + L("Сказал вживую", "Said it live") + '</h3>' +
+         (a1LiveOpen ? a1LiveFormHtml() : '<div class="part-acts"><button type="button" class="part-btn go" data-a1="live-open">+ ' + L("Сказал вживую", "Said it live") + '</button></div>') +
+         a1LiveFeedHtml(live) +
+         '<p class="a1-note">' + L("Записи хранятся только в этом браузере и не входят в проценты: это дневник, а не доказательство.", "Entries stay in this browser only and don't count towards the percentages: it's a diary, not proof.") + '</p>';
+
+    h += '<h3 class="a1-h">' + L("Прогноз", "Forecast") + '</h3><p class="a1-forecast">' + escapeHtml(a1Forecast()) + '</p>';
+    if(sc.noneA1.length) h += '<p class="a1-note">' + L("Ещё " + sc.noneA1.length + " " + plural(sc.noneA1.length, "пункт", "пункта", "пунктов") + " A1 курс пока не закрывает: ", sc.noneA1.length + " A1 items the course doesn't cover yet: ") +
+      escapeHtml(sc.noneA1.map(function(x){ return a1Short(x.id); }).join(", ")) + '.</p>';
+    box.innerHTML = h;
+  }
+
+  function a1GoTo(spec){
+    var p = spec.split("|");
+    if(p[0] === "scene"){ goTopic("dialogos"); dgStart(p[1], p[2]); return; }
+    if(p[0] === "shift"){
+      goTopic(p[1]);
+      var scr = document.getElementById("screen-" + p[1]);
+      if(scr){ goPane(scr, "quiz"); var b = scr.querySelector(".shift-block"); if(b) setTimeout(function(){ b.scrollIntoView({ block: "start" }); }, 80); }
+      return;
+    }
+    if(p[0] === "leitura"){ goTopic("leituras"); ltStart(p[1]); renderLeituras(); return; }
+    if(p[0] === "sit"){ goTopic("situacoes"); sitOpen = p[1]; renderSituacoes(); return; }
+  }
+
+  function handleA1Action(btn){
+    var a = btn.dataset.a1, r = a1Run;
+    if(a === "view"){ a1View = btn.dataset.v; renderSrez(); return; }
+    if(a === "start"){ if(a1Start()) { renderSrez(); window.scrollTo(0, 0); } return; }
+    if(a === "close"){ a1Run = null; renderSrez(); window.scrollTo(0, 0); return; }
+    if(a === "check"){ if(r) a1Check(); return; }
+    if(a === "forgot"){ if(r && !r.cur.done){ r.cur.sub = "bank"; r.cur.words = null; r.cur.msg = ""; a1RunRender(); } return; }
+    if(a === "reveal"){
+      if(!r || r.cur.done) return;
+      var bb = document.querySelector("#srezBody .a1-bank");
+      if(bb) revealBuild(bb);
+      a1Finish("shown", false);
+      return;
+    }
+    if(a === "pick"){
+      if(!r || r.cur.done) return;
+      var t = r.tasks[r.i], k = Number(btn.dataset.k);
+      r.cur.pick = k;
+      a1Finish("pick", k === t.answer);
+      return;
+    }
+    if(a === "next"){
+      if(!r || !r.cur.done) return;
+      stopAll();
+      r.i++;
+      if(r.i >= r.tasks.length){ r.phase = "end"; a1SaveRun(); }
+      else a1Prep();
+      a1RunRender();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if(a === "live-open"){
+      a1LiveOpen = true;
+      if(activeTopicId() !== "srez") goTopic("srez");
+      a1Run = a1Run && a1Run.phase !== "end" ? a1Run : null;
+      renderSrez();
+      var f = document.getElementById("a1LiveForm");
+      if(f){ f.scrollIntoView({ block: "center" }); var w = f.querySelector(".a1-where"); if(w) w.focus(); }
+      return;
+    }
+    if(a === "live-close"){ a1LiveOpen = false; renderSrez(); return; }
+    if(a === "chip"){ var wi = document.querySelector("#a1LiveForm .a1-where"); if(wi){ wi.value = btn.dataset.v; wi.focus(); } return; }
+    if(a === "goal"){
+      var on = btn.getAttribute("aria-pressed") === "true";
+      document.querySelectorAll("#a1LiveForm .a1-goalpick button").forEach(function(b){ b.setAttribute("aria-pressed", "false"); b.classList.remove("on"); });
+      if(!on){ btn.setAttribute("aria-pressed", "true"); btn.classList.add("on"); }
+      return;
+    }
+    if(a === "live-save"){
+      var form = document.getElementById("a1LiveForm");
+      var where = form.querySelector(".a1-where").value.trim().slice(0, 60), said = form.querySelector(".a1-said").value.trim().slice(0, 200);
+      if(!where && !said) return;
+      var g = form.querySelector(".a1-goalpick button.on"), ts = String(Date.now());
+      var list = a1LiveList(), entry = { id: ts, ts: ts, where: where, said: said };
+      if(g) entry.goal = g.dataset.g;
+      list.push(entry);
+      a1Save(LIVE_KEY, list);
+      a1LiveOpen = false;
+      renderSrez();
+      return;
+    }
+    if(a === "live-del"){
+      a1Save(LIVE_KEY, a1LiveList().filter(function(x){ return x.id !== btn.dataset.id; }));
+      renderSrez();
+      return;
+    }
+  }
+
+  // «На слух» пишет не только последний проход (ptListenV1), но и журнал по дням.
+  function a1EarLog(src, ok, n){
+    var log = a1Load(EARLOG_KEY, []);
+    if(!Array.isArray(log)) log = [];
+    log.push({ d: a1Day(0), src: src, ok: ok, n: n });
+    var cut = a1Day(89);
+    a1Save(EARLOG_KEY, log.filter(function(x){ return x.d >= cut; }));
+  }
+
+
   /* ================= СОБЫТИЯ ================= */
 
   document.addEventListener("click", function(e){
@@ -15631,6 +16611,15 @@ var APP_VERSION = "2026-12-01.1";
     var dgOpt = e.target.closest("[data-dgpick]");
     if(dgOpt && !dgOpt.disabled){ handleDgPick(Number(dgOpt.dataset.dgpick)); return; }
 
+    var a1Btn = e.target.closest("[data-a1]");
+    if(a1Btn){ handleA1Action(a1Btn); return; }
+
+    var a1Go = e.target.closest("[data-a1go]");
+    if(a1Go){ a1GoTo(a1Go.dataset.a1go); return; }
+
+    var whyBtn = e.target.closest("[data-why]");
+    if(whyBtn){ handleWhy(whyBtn); return; }
+
     var dlgLink = e.target.closest("[data-dlg]");
     if(dlgLink){ goDialog(dlgLink.dataset.dlg); return; }
 
@@ -15682,8 +16671,10 @@ var APP_VERSION = "2026-12-01.1";
   });
 
   document.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && e.target.classList && e.target.classList.contains("why-text")){ e.preventDefault(); handleWhy(e.target); return; }
     if(e.key !== "Enter" || !e.target.classList || !e.target.classList.contains("part-input")) return;
     e.preventDefault();
+    if(e.target.classList.contains("a1-input")){ if(a1Run) a1Check(); return; }
     if(e.target.classList.contains("fila-input")){ handleFilaAction("check"); return; }
     if(e.target.classList.contains("shift-input")){
       var sc = e.target.closest(".qshift").querySelector('[data-shift-act="check"]');
@@ -15734,7 +16725,13 @@ var APP_VERSION = "2026-12-01.1";
       localStorage.removeItem(REV_KEY);
       localStorage.removeItem(PHR_KEY);
       localStorage.removeItem(SHIFT_KEY);
+      localStorage.removeItem(SREZ_KEY);
+      localStorage.removeItem(EARLOG_KEY);
+      // Учёт шагов начинается заново с сегодняшнего дня; ptWhyV1 и ptLiveV1 — не прогресс, их сброс не трогает.
+      localStorage.setItem(STEPS_KEY, JSON.stringify({ _start: a1Day(0) }));
     }catch(e){}
+    a1Run = null;
+    if(document.getElementById("screen-srez").classList.contains("active")) renderSrez();
     document.querySelectorAll(".shift-block").forEach(function(block){
       block.querySelectorAll(".qshift").forEach(function(q){
         var st = SHIFT.get(q);
@@ -16221,7 +17218,7 @@ var APP_VERSION = "2026-12-01.1";
   // Три группы и «одиночка» внизу; тот же порядок стоит в разметке главной
   // (#tools) — телефон и панель показывают инструменты одинаково.
   var TOOL_GROUPS = [
-    { ru:"Каждый день", en:"Every day", ids:["fila","vocab"] },
+    { ru:"Каждый день", en:"Every day", ids:["fila","vocab","srez"] },
     { ru:"Практика",    en:"Practice",  ids:["dialogos","frases","leituras","situacoes"] },
     { ru:"Справка",     en:"Reference", ids:["tool-conjugador","cheat-sounds"] },
     { ru:"", en:"", ids:["bairro"] }
@@ -16433,9 +17430,10 @@ var APP_VERSION = "2026-12-01.1";
     wrap.innerHTML = '<div class="today-eyebrow">' + L("Сегодня", "Today") + ' · ' + escapeHtml(day) + '</div>' +
       '<h1>Olá! ' + L("Продолжим с ", "Let's pick up at ") + '<span class="pt">' + escapeHtml(title) + '</span></h1>' +
       '<p class="today-sub">' + L("Занятие на 30–40 минут: повторение → одна тема до ступени «Собираю» → сцена в Diálogos.", "A 30–40 minute session: review → one topic up to “Build” → a scene in Diálogos.") + '</p>' +
-      '<div class="today"><div class="tcard">' + (tth ? '<div class="thumbrow">' + tth + '<div>' : '') + '<span class="lab">' + L("Продолжить", "Continue") + '</span><h2><span class="n">' + escapeHtml(topicNum(t)) + '</span>' +
+      '<div class="why-slot"></div><div class="today"><div class="tcard">' + (tth ? '<div class="thumbrow">' + tth + '<div>' : '') + '<span class="lab">' + L("Продолжить", "Continue") + '</span><h2><span class="n">' + escapeHtml(topicNum(t)) + '</span>' +
       escapeHtml(title.replace(/^\S+\s+/, "")) + '</h2>' + (tth ? '</div></div>' : '') + '<div class="stage-steps">' + pills + '</div><div class="step">' + step + '</div><div class="go">' + go +
       (mins ? '<span class="mins">' + mins + '</span>' : '') + '</div></div>' + rep + '</div>' + fin;
+    renderWhy();
   }
 
   /* ---------- вкладка Diálogo и вкладки как tablist ---------- */
@@ -16973,6 +17971,8 @@ var APP_VERSION = "2026-12-01.1";
     renderVocabDueBadge();
     renderLtBadge();
     renderProgress();
+    renderWhy();
+    a1StepsQueue();
     // Открыли с хэшем (F5, «Обновить», закладка) — вернуть тот же экран и
     // вкладку. Запись уже в истории: i берём у неё, чтобы «назад» и goHome
     // шли как раньше. Без хэша или с неизвестным — главная, как всегда.
