@@ -301,6 +301,11 @@ function ptSpans(html) {
   }
   return out.sort();
 }
+function cyrGenderSpans(html) {
+  let n = 0;
+  for (const m of html.matchAll(/<span class\s*=\s*["'](?:[^"']*\s)?(m|f)(?:\s[^"']*)?["']\s*>((?:(?!<\/span>)[\s\S])*)<\/span>/g)) if (CYR.test(plain(m[2]))) n++;
+  return n;
+}
 function diacriticWords(html) {
   const text = stripTags(html);
   return [...text.matchAll(/[A-Za-z]*[ãõçáéíóúâêôàÃÕÇÁÉÍÓÚÂÊÔ][A-Za-zãõçáéíóúâêôàÃÕÇÁÉÍÓÚÂÊÔ-]*/g)].map((m) => m[0].toLowerCase());
@@ -324,6 +329,12 @@ function validate(item, en) {
   const brA = (item.ru.match(/<br\s*\/?>/gi) || []).length, brE = (en.match(/<br\s*\/?>/gi) || []).length;
   if (brA !== brE && !why.some((w) => w.startsWith('тег <br'))) why.push('<br>: в ru ' + brA + ', в en ' + brE);
   const pa = ptSpans(item.ru), pb = ptSpans(en);
+  // span .m/.f с кириллицей в ru — обозначение рода («ж»), не португальский: его можно переводить.
+  // Допускаем в en столько новых .m/.f-span, сколько таких в ru; латинские .m/.f остаются строгими.
+  const genderCyr = cyrGenderSpans(item.ru);
+  if (genderCyr) {
+    for (let i = 0; i < genderCyr; i++) { const j = pb.findIndex((x) => !pa.includes(x)); if (j >= 0) pb.splice(j, 1); }
+  }
   if (pa.join('|') !== pb.join('|')) {
     const miss = pa.filter((x) => !pb.includes(x)), extra = pb.filter((x) => !pa.includes(x));
     why.push('португальские span (.pt/.se/.es/.m/.f) изменены' + (miss.length ? '; пропали: ' + miss.join(', ') : '') + (extra.length ? '; новые: ' + extra.join(', ') : ''));
