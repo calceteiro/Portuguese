@@ -133,6 +133,12 @@
   body.dark .trap, body.dark .tip, body.dark .contrast .label,
   body.dark .contrast p,
   body.dark .pair-cell{ color:var(--ink-fixed); }
+  /* Буквы ser/estar и рода внутри этих же светлых плашек — закреплённой парой
+     -ink-fixed: перевёрнутый --ser-ink (#D9973F) на #EAF6EE даёт ~2:1. */
+  .tip .se, .trap .se, .contrast .se, .pair-cell .se{color:var(--ser-ink-fixed);}
+  .tip .es, .trap .es, .contrast .es, .pair-cell .es{color:var(--estar-ink-fixed);}
+  .tip .m, .trap .m, .contrast .m, .pair-cell .m{color:var(--masc-ink-fixed);}
+  .tip .f, .trap .f, .contrast .f, .pair-cell .f{color:var(--fem-ink-fixed);}
   /* Метки рода красятся парой --masc-ink / --fem-ink, и она переворачивается
      здесь же, вместе с --ser-ink / --estar-ink. Отдельных правил для .m и .f
      больше не нужно: базовые --masc и --fem остались нетронутыми и держат
@@ -472,6 +478,10 @@
      намеренно висит только на самом крупном шрифте: при обычном и 112%
      таблицы влезают, а display:block ломает растягивание на всю ширину. */
   html.font-plus-plus .pane table{display:block; width:100%; overflow-x:auto;}
+  /* При 112% таблица «ser/estar» в pronomes (четыре колонки, «вы (нескольким)»)
+     вылезала на 12px: зазоры между колонками ужимаем, прокрутка тут не нужна. */
+  html.font-plus .pane td, html.font-plus .pane th{padding-right:2px;}
+  html.font-plus .pane td:first-child, html.font-plus .pane th:first-child{overflow-wrap:anywhere;}
   th{text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:800; padding:6px 6px 6px 0;}
   td{padding:8px 6px 8px 0; border-bottom:1px solid #E3E9E6; vertical-align:top;}
 
@@ -795,7 +805,12 @@
     padding:9px 10px; border-radius:8px; border:1.5px solid #DAE1DE; background:var(--bg); color:var(--ink);
   }
   body.dark .part-input{border-color:#2F3A36;}
-  .part-input.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .accent-bar{display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 0;}
+  .accent-key{
+    font-family:var(--font-pt); font-size:0.9rem; font-weight:600; line-height:1; min-width:28px; padding:5px 6px;
+    border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer;
+  }
+  .accent-key:hover{background:var(--side-bg); color:var(--ink);}  .part-input.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
   .part-msg{font-family:var(--font-ru); font-size:0.84rem; margin:8px 0 0; min-height:1.2em; color:var(--muted);}
   .part-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
   .part-sum{list-style:none; margin:6px 0 10px; padding:0; font-family:var(--font-ru); font-size:0.92rem;}
@@ -1483,7 +1498,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-01.7";
+var APP_VERSION = "2026-12-01.8";
 </script>
 
 <script>
@@ -18783,6 +18798,59 @@ var APP_VERSION = "2026-12-01.7";
     if(document.visibilityState === "visible" && !updating && Date.now() - updLast > 30000) checkUpdate(false);
   });
   setTimeout(function(){ checkUpdate(false); }, 1200);
+
+  // Буквы á é í ó ú â ê ô ã õ à ç под полями «Участвую», «Пишу», «Переделай фразу»
+  // и среза: один делегированный помощник на все .part-input. Только там, где нет
+  // сенсорного ввода или экран ≥1024px; на телефоне буквы даёт клавиатура.
+  // Полоса остаётся под полем до перерисовки: если убрать её на blur, кнопка
+  // «Проверить» уедет из-под пальца между нажатием и отпусканием.
+  var ACCENTS = ["á","é","í","ó","ú","â","ê","ô","ã","õ","à","ç"];
+  var accentBar = null;
+  function accentsWanted(){
+    return window.innerWidth >= 1024 || !window.matchMedia("(pointer: coarse)").matches;
+  }
+  function dropAccentBar(){
+    if(accentBar && accentBar.parentNode) accentBar.parentNode.removeChild(accentBar);
+    accentBar = null;
+  }
+  function buildAccentBar(inp){
+    var bar = document.createElement("div");
+    bar.className = "accent-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "ã é ç");
+    ACCENTS.forEach(function(ch){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "accent-key"; b.textContent = ch;
+      b.setAttribute("aria-label", ch);
+      b.setAttribute("tabindex", "-1");
+      bar.appendChild(b);
+    });
+    bar._inp = inp;
+    return bar;
+  }
+  document.addEventListener("focusin", function(e){
+    var inp = e.target;
+    if(!inp.classList || !inp.classList.contains("part-input") || inp.tagName !== "INPUT") return;
+    if(accentBar && accentBar._inp === inp && accentBar.isConnected) return;
+    dropAccentBar();
+    if(!accentsWanted()) return;
+    var anchor = inp.classList.contains("a1-inline") ? (inp.closest("p") || inp) : inp;
+    accentBar = buildAccentBar(inp);
+    anchor.parentNode.insertBefore(accentBar, anchor.nextSibling);
+  });
+  document.addEventListener("mousedown", function(e){
+    if(e.target.closest && e.target.closest(".accent-key")) e.preventDefault();   // фокус остаётся в поле
+  });
+  document.addEventListener("click", function(e){
+    var k = e.target.closest && e.target.closest(".accent-key");
+    if(!k || !accentBar || !accentBar._inp) return;
+    var inp = accentBar._inp;
+    var s = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+    var en = inp.selectionEnd == null ? s : inp.selectionEnd;
+    inp.focus();
+    inp.setRangeText(k.textContent, s, en, "end");
+    inp.dispatchEvent(new Event("input", {bubbles:true}));
+  });
 
 })();
 </script>
