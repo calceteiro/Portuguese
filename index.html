@@ -764,6 +764,15 @@
   .part-btn.quiet{border-color:#DAE1DE; color:var(--muted); font-weight:600;}
   .part-btn.go{background:var(--tint-color,var(--base)); color:#fff; border-color:transparent;}
   body.dark .part-btn.quiet{border-color:#2F3A36;}
+  /* Z9: повтор за диктором — те же .part-*; «Записать» красным, пока идёт запись. */
+  .part-bar .part-btn[aria-pressed]{white-space:nowrap;}
+  .part-shadow .part-acts{margin-top:8px;}
+  .part-btn.rec{border-color:var(--bad); color:var(--ink);}
+  .part-btn.rec.on{background:var(--bad); border-color:var(--bad); color:#fff; animation:shPulse 1.2s ease-in-out infinite;}
+  .part-btn:disabled{opacity:0.45; cursor:default;}
+  .sh-note{font-family:var(--font-ru); font-size:0.76rem; line-height:1.4; color:var(--muted); margin:8px 0 0;}
+  @keyframes shPulse{50%{opacity:0.72;}}
+  @media (prefers-reduced-motion:reduce){ .part-btn.rec.on{animation:none;} }
   /* «Почему так» под диалогом разбирает его реплики — на ходу ученика это подсказка. */
   .mini-text.part-on > .dialogue, .mini-text.part-on > .btn-translate, .mini-text.part-on > .ru-translation, .mini-text.part-on > .why-note{display:none !important;}
   .part-stage{margin-top:2px;}
@@ -1474,7 +1483,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-01.4";
+var APP_VERSION = "2026-12-01.5";
 </script>
 
 <script>
@@ -9814,6 +9823,7 @@ var APP_VERSION = "2026-12-01.4";
     document.querySelectorAll(".topic-screen[data-prepared]").forEach(syncRuleVoice);
     relabelImages();
     renderBairro();
+    if(SH){ SH.h.trs = null; shRender(); }
   }
 
   function setLang(v){
@@ -11223,6 +11233,7 @@ var APP_VERSION = "2026-12-01.4";
   function stopAll(){
     if(revListenBtn) revListenReset();
     if(ruleAllBtn) ruleAllReset();
+    shadowEnd();
     stopSound();
   }
 
@@ -11230,6 +11241,11 @@ var APP_VERSION = "2026-12-01.4";
   function stopSound(){
     playTok++;
     clearNow();
+    // Z9: чужой звук или новый шаг обрывают запись и сбрасывают «играет» на карточке.
+    if(SH && SH.busy){
+      if(SH.busy === "rec" || SH.busy === "req") shRecAbort();
+      else { SH.busy = ""; shRender(); }
+    }
     if(curAudio){
       var a = curAudio; curAudio = null;
       a.onended = a.onerror = null;
@@ -13493,7 +13509,8 @@ var APP_VERSION = "2026-12-01.4";
     // В темах 0.1–0.4 (data-no-part) «Участвовать» нет, а «На слух» есть.
     var canPart = roles.length >= 2 && lines.length >= 2 && !dlg.hasAttribute("data-no-part");
     var canEar = lines.length >= 3;
-    if(!canPart && !canEar) return;
+    var canShadow = lines.length >= 2;
+    if(!canPart && !canEar && !canShadow) return;
 
     var bar = partEl("div", "part-bar");
     var row = partEl("div", "part-btns");
@@ -13514,6 +13531,12 @@ var APP_VERSION = "2026-12-01.4";
       ear.hidden = true;
       row.appendChild(ear);
     }
+    var shBtnEl = null;
+    if(canShadow){
+      // Z9: вторичная кнопка рядом; видимость — как у «На слух» (голос pt или файл).
+      shBtnEl = shMakeButton();
+      row.appendChild(shBtnEl);
+    }
     if(canPart){
       var cap = partEl("p", "part-cap", "Когда диалог читается без перевода — попробуй сыграть роль сам.");
       cap.dataset.en = "When you can read this dialogue without the translation, try playing a role yourself.";
@@ -13529,17 +13552,22 @@ var APP_VERSION = "2026-12-01.4";
     PART.set(dlg, {dlg: dlg, mini: mini, bar: bar, stage: stage, lines: lines, roles: roles,
                    ear: ear, canPart: canPart, hasAudio: lines.some(function(l){ return l.audio; }),
                    phase: "off", me: null, i: -1, hist: [], stats: null, sub: "write", words: null});
+    if(shBtnEl) PART.get(dlg).sh = shDlgHost(PART.get(dlg), shBtnEl);
     syncListenBtn(PART.get(dlg));
   }
 
   // «На слух» без голоса pt и без файлов не нужна: слушать нечего.
   function syncListenBtn(st){
-    if(!st || !st.ear) return;
-    st.ear.hidden = !(ptVoice || st.hasAudio);
-    st.bar.hidden = st.phase !== "off" || (!st.canPart && st.ear.hidden);
+    if(!st) return;
+    var can = !!(ptVoice || st.hasAudio), sh = st.sh;
+    if(st.ear) st.ear.hidden = !can;
+    if(sh) sh.btn.hidden = !can;
+    st.bar.hidden = st.phase !== "off" || !!(sh && sh.on) ||
+      (!st.canPart && (!st.ear || st.ear.hidden) && (!sh || sh.btn.hidden));
   }
   function syncListenBtns(screen){
     screen.querySelectorAll(".dialogue").forEach(function(d){ syncListenBtn(PART.get(d)); });
+    shSyncAll(screen);
   }
 
   /* Z7: проход «На слух» в диалогах тем и сводных глав. Реплика только
@@ -13978,6 +14006,416 @@ var APP_VERSION = "2026-12-01.4";
     }
     if(a === "next"){ partAdvance(st); return; }
   }
+
+  /* ================= ПОВТОР ЗА ДИКТОРОМ (Z9) =================
+     Shadowing: реплика звучит → ученик повторяет вслух (по желанию — с
+     записью голоса) → «Оба подряд»: сначала диктор, потом он сам. Без
+     распознавания речи и без оценки. Рисуется кодом: вторичная кнопка рядом
+     с «Участвовать» / «На слух» у диалогов тем и сводных глав и под текстами
+     (.storytext). Единица текста — как в «Слушать целиком»: абзац с data-audio
+     одним файлом, остальные — по предложению через TTS. Источник звука: файл
+     data-audio, иначе TTS (speakTts, тот же голос pt и скорость ученика);
+     «Медленнее» (0,75) действует на диктора. Запись живёт только в памяти
+     (Blob URL) до «Дальше» / «Ещё раз» / ухода с экрана (stopAll), микрофон
+     отпускается после каждого дубля (track.stop()), ничего не сохраняется
+     и не отправляется. Разрешение просится только по первому «Записать».
+     Тихая отметка — ptShadowV1 {экран: {n, d, u: {d0: [номера реплик]}}}:
+     её потом прочтёт ступень «Говорю»; на экране — ни очков, ни счётчиков. */
+  var SHADOW_KEY = "ptShadowV1";
+  var SHH = new WeakMap();     // .mini-text → хозяин кнопки
+  var SH = null;               // идущий проход (один на страницу)
+  var shRecBlocked = "";       // "denied" | "nomic" — до перезагрузки страницы
+  function shCanRec(){
+    return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+  // iOS Safari пишет audio/mp4, Chrome и Firefox — webm/ogg: берём первый, который умеет браузер.
+  function shPickMime(){
+    if(!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+    var c = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+    for(var i = 0; i < c.length; i++){ try{ if(MediaRecorder.isTypeSupported(c[i])) return c[i]; }catch(e){} }
+    return "";
+  }
+  function shLoad(){
+    try{ return JSON.parse(localStorage.getItem(SHADOW_KEY) || "{}") || {}; }catch(e){ return {}; }
+  }
+  function shToday(){
+    var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+  function shSave(h, idx){
+    var scr = h.mini.closest(".topic-screen");
+    var key = scr && (scr.dataset.topic || scr.dataset.rev);
+    if(!key) return;
+    var sub = (h.st ? "d" : "t") + Array.prototype.indexOf.call(
+      scr.querySelectorAll(h.st ? ".dialogue" : ".mini-text:not(:has(.dialogue))"), h.st ? h.st.dlg : h.mini);
+    var p = shLoad();
+    var e = p[key] || {n: 0, d: "", u: {}};
+    if(!e.u) e.u = {};
+    var u = e.u[sub] || [];
+    if(u.indexOf(idx) === -1) u.push(idx);
+    e.u[sub] = u;
+    e.n = Object.keys(e.u).reduce(function(s, k){ return s + e.u[k].length; }, 0);
+    e.d = shToday();
+    p[key] = e;
+    try{ localStorage.setItem(SHADOW_KEY, JSON.stringify(p)); }catch(err){}
+  }
+
+  function shMakeButton(){
+    var b = partBtn("Повтор за диктором", "shstart");
+    delete b.dataset.part;
+    b.dataset.shadow = "start";
+    b.dataset.en = "Repeat after the voice";
+    if(LANG === "en"){ b.dataset.ruHtml = "Повтор за диктором"; b.textContent = b.dataset.en; }
+    b.hidden = true;
+    return b;
+  }
+  function shDlgHost(st, btn){
+    var stage = partEl("div", "part-stage sh-stage");
+    stage.hidden = true;
+    st.stage.insertAdjacentElement("afterend", stage);
+    var h = {st: st, mini: st.mini, bar: st.bar, stage: stage, btn: btn, on: false,
+             all: st.lines.map(function(l, k){ return {text: l.text, audio: l.audio, who: l.who, idx: k}; })};
+    SHH.set(st.mini, h);
+    return h;
+  }
+  function initShadowText(mini){
+    if(SHH.has(mini) || mini.querySelector(".dialogue")) return;
+    var ps = mini.querySelectorAll(".storytext");
+    if(!ps.length) return;
+    var all = [];
+    ps.forEach(function(p, pi){
+      var t = lineText(p);
+      if(!t) return;
+      if(p.dataset.audio) all.push({text: t, audio: p.dataset.audio, para: pi, whole: true, idx: all.length});
+      else t.split(/(?<=[.!?])\s+/).forEach(function(x){
+        x = x.trim();
+        if(x) all.push({text: x, audio: "", para: pi, whole: false, idx: all.length});
+      });
+    });
+    if(!all.length) return;
+    var bar = partEl("div", "part-bar"), row = partEl("div", "part-btns");
+    bar.appendChild(row);
+    var btn = shMakeButton();
+    row.appendChild(btn);
+    var tr = mini.querySelector(":scope > .ru-translation");
+    (tr || ps[ps.length - 1]).insertAdjacentElement("afterend", bar);
+    var stage = partEl("div", "part-stage sh-stage");
+    stage.hidden = true;
+    bar.insertAdjacentElement("afterend", stage);
+    var h = {st: null, mini: mini, bar: bar, stage: stage, btn: btn, on: false, all: all, nPara: ps.length};
+    SHH.set(mini, h);
+    shSyncHost(h);
+  }
+  function shPlayable(h){
+    return h.all.filter(function(it){ return ptVoice || it.audio; });
+  }
+  function shSyncHost(h){
+    h.btn.hidden = !shPlayable(h).length;
+    if(h.st){ syncListenBtn(h.st); return; }
+    h.bar.hidden = h.on || h.btn.hidden;
+  }
+  function shSyncAll(screen){
+    screen.querySelectorAll(".mini-text").forEach(function(m){
+      var h = SHH.get(m);
+      if(h && !h.st) shSyncHost(h);
+    });
+  }
+  // Перевод единицы: у диалога — по номеру реплики, у абзаца с файлом — если
+  // число абзацев и кусков перевода сходится (или абзац один); у предложений
+  // перевода нет, как в «Слушать целиком» нет и деления перевода.
+  function shTr(h, it){
+    if(!h.trs) h.trs = partTranslations(h.mini);
+    if(h.st) return h.trs.length === h.st.lines.length ? (h.trs[it.idx] || "") : "";
+    if(!it.whole) return "";
+    if(h.nPara === 1) return h.trs.join(" ");
+    return h.trs.length === h.nPara ? (h.trs[it.para] || "") : "";
+  }
+
+  function shItem(){ return SH.items[SH.i]; }
+  function shFreeUrl(s){
+    if(s.url){ try{ URL.revokeObjectURL(s.url); }catch(e){} s.url = ""; }
+    s.take = false;
+  }
+  function shReleaseStream(s){
+    if(s.stream){
+      try{ s.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      s.stream = null;
+    }
+  }
+  // Бросает идущую запись или ожидание разрешения: дубль не сохраняется.
+  function shRecAbort(){
+    var s = SH;
+    if(!s) return;
+    var was = s.busy === "rec" || s.busy === "req";
+    s.reqTok++;
+    clearTimeout(s.timer);
+    if(s.rec){
+      s.rec._discard = true;
+      try{ if(s.rec.state !== "inactive") s.rec.stop(); }catch(e){}
+      s.rec = null;
+    }
+    shReleaseStream(s);
+    if(was){ s.busy = ""; shRender(); }
+  }
+  // Конец прохода: запись и микрофон — прочь, Blob URL освобождён, кнопка снова на месте.
+  function shadowEnd(){
+    var s = SH;
+    if(!s) return;
+    shRecAbort();
+    shFreeUrl(s);
+    SH = null;
+    s.h.on = false;
+    s.h.stage.hidden = true;
+    s.h.stage.innerHTML = "";
+    shSyncHost(s.h);
+  }
+
+  function shStart(h){
+    var items = shPlayable(h);
+    if(!items.length) return;
+    stopAll();
+    h.trs = null;
+    h.on = true;
+    SH = {h: h, items: items, i: 0, busy: "", take: false, url: "", heard: false, slow: false,
+          noRec: "", rec: null, stream: null, timer: 0, reqTok: 0, msg: ""};
+    shSyncHost(h);
+    shEnter(0);
+  }
+  function shEnter(i){
+    var s = SH;
+    shRecAbort();
+    shFreeUrl(s);
+    stopSound();
+    s.i = i; s.heard = false; s.msg = "";
+    if(i >= s.items.length){ shRender(); return; }
+    shDik("dik");
+  }
+  // Диктор: файл или TTS; «Медленнее» — 0,75. Длительность запоминается для автостопа.
+  function shDik(busy, done){
+    var s = SH, it = shItem(), rate = s.slow ? 0.75 : null;
+    stopSound();
+    var tok = playTok, t0 = Date.now();
+    s.busy = busy; s.msg = "";
+    shRender();
+    function over(){
+      if(tok !== playTok || SH !== s) return;
+      var ms = Date.now() - t0;
+      if(ms > 400) it.dur = rate ? ms * rate : ms;
+      s.heard = true; s.busy = "";
+      if(done) done(); else shRender();
+    }
+    if(it.audio) playFile(it.audio, rate || 1, over, function(){ if(tok === playTok) speakTts(it.text, rate || 0.9, over); });
+    else speakTts(it.text, rate || 0.9, over);
+  }
+  function shMine(busy, done){
+    var s = SH;
+    if(!s.url) return;
+    stopSound();
+    var tok = playTok;
+    var a = new Audio(s.url);
+    curAudio = a;
+    function over(){
+      if(curAudio === a) curAudio = null;
+      if(tok !== playTok || SH !== s) return;
+      s.busy = "";
+      if(done) done(); else shRender();
+    }
+    a.onended = over;
+    a.onerror = function(){ if(tok === playTok && SH === s){ s.msg = "play"; } over(); };
+    s.busy = busy; s.msg = "";
+    shRender();
+    try{
+      var p = a.play();
+      if(p && p.catch) p.catch(function(err){ if(err && err.name === "AbortError") return; a.onerror(); });
+    }catch(e){ a.onerror(); }
+  }
+  function shBoth(){
+    var s = SH;
+    shDik("both", function(){
+      var t2 = playTok;
+      setTimeout(function(){
+        if(SH !== s || t2 !== playTok) return;
+        if(s.url) shMine("both"); else { s.busy = ""; shRender(); }
+      }, 450);
+    });
+  }
+
+  function shRecToggle(){
+    var s = SH;
+    if(s.busy === "rec"){ shRecStop(); return; }
+    if(s.busy === "req") return;
+    if(!shCanRec()){ s.noRec = "unsupported"; shRender(); return; }
+    if(shRecBlocked){ s.noRec = shRecBlocked; shRender(); return; }
+    stopSound();
+    shFreeUrl(s);
+    s.busy = "req"; s.msg = "";
+    var tokR = ++s.reqTok;
+    shRender();
+    // Разрешение просится только здесь — по первому нажатию «Записать».
+    navigator.mediaDevices.getUserMedia({audio: true}).then(function(stream){
+      if(SH !== s || s.reqTok !== tokR || s.busy !== "req"){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        return;
+      }
+      var mime = shPickMime(), rec, chunks = [];
+      try{ rec = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream); }
+      catch(e){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        s.noRec = "error"; s.busy = ""; shRender();
+        return;
+      }
+      s.stream = stream; s.rec = rec;
+      rec.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+      rec.onerror = function(){
+        if(SH === s && s.rec === rec){ s.noRec = "error"; shRecAbort(); s.busy = ""; shRender(); }
+      };
+      rec.onstop = function(){
+        try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        if(s.stream === stream) s.stream = null;
+        clearTimeout(s.timer);
+        if(rec._discard || SH !== s || s.rec !== rec) return;
+        s.rec = null;
+        s.busy = "";
+        var blob = new Blob(chunks, {type: rec.mimeType || mime || "audio/webm"});
+        if(blob.size){ shFreeUrl(s); s.url = URL.createObjectURL(blob); s.take = true; }
+        else s.msg = "empty";
+        shRender();
+      };
+      try{ rec.start(); }
+      catch(e){ shRecAbort(); s.noRec = "error"; s.busy = ""; shRender(); return; }
+      s.busy = "rec";
+      // Автостоп: фраза ×2 + 2 с (если диктора ещё не слышали — прикидка по словам), не дольше 90 с.
+      var it = shItem();
+      var dur = it.dur || Math.max(1500, it.text.split(/\s+/).length * 450);
+      s.timer = setTimeout(function(){ if(SH === s && s.busy === "rec") shRecStop(); }, Math.min(dur * 2 + 2000, 90000));
+      shRender();
+    }).catch(function(err){
+      if(SH !== s || s.reqTok !== tokR) return;
+      var n = err && err.name;
+      if(n === "NotAllowedError" || n === "SecurityError") shRecBlocked = s.noRec = "denied";
+      else if(n === "NotFoundError" || n === "OverconstrainedError") shRecBlocked = s.noRec = "nomic";
+      else s.noRec = "error";
+      s.busy = ""; shRender();
+    });
+  }
+  function shRecStop(){
+    var s = SH;
+    clearTimeout(s.timer);
+    if(s.rec && s.rec.state !== "inactive"){ try{ s.rec.stop(); }catch(e){ shRecAbort(); } }
+  }
+
+  function shAction(btn){
+    var a = btn.dataset.shadow;
+    if(a === "start"){
+      var h = SHH.get(btn.closest(".mini-text"));
+      if(h) shStart(h);
+      return;
+    }
+    var s = SH;
+    if(!s) return;
+    if(a === "exit"){ stopAll(); return; }
+    if(a === "slow"){ s.slow = !s.slow; shRender(); return; }
+    if(a === "dik"){ if(s.busy === "dik") stopSound(); else shDik("dik"); return; }
+    if(a === "mine"){ if(s.busy === "mine") stopSound(); else shMine("mine"); return; }
+    if(a === "both"){ if(s.busy === "both") stopSound(); else shBoth(); return; }
+    if(a === "rec"){ shRecToggle(); return; }
+    if(a === "again"){ shFreeUrl(s); s.heard = false; shRecAbort(); shDik("dik"); return; }
+    if(a === "next"){
+      if(s.heard) shSave(s.h, shItem().idx);
+      shEnter(s.i + 1);
+      return;
+    }
+    if(a === "restart"){ shEnter(0); return; }
+  }
+
+  function shBtn(label, act, cls, on){
+    var b = partBtn(label, "", cls);
+    delete b.dataset.part;
+    b.dataset.shadow = act;
+    if(on !== undefined) b.setAttribute("aria-pressed", on ? "true" : "false");
+    return b;
+  }
+  function shNote(s){
+    var r = s.noRec || (!shCanRec() ? "unsupported" : shRecBlocked);
+    if(!r) return "";
+    return {
+      unsupported: L("Запись голоса здесь недоступна — слушай диктора и повторяй вслух.", "Voice recording isn't available here — listen to the voice and repeat aloud."),
+      denied: L("Нет доступа к микрофону — запись выключена. Слушай диктора и повторяй вслух.", "No microphone access — recording is off. Listen to the voice and repeat aloud."),
+      nomic: L("Микрофон не найден — запись выключена. Слушай диктора и повторяй вслух.", "No microphone found — recording is off. Listen to the voice and repeat aloud."),
+      error: L("Запись не получилась — слушай диктора и повторяй вслух.", "Recording didn't work — listen to the voice and repeat aloud.")
+    }[r] || "";
+  }
+  function shRender(){
+    var s = SH;
+    if(!s) return;
+    var h = s.h, stage = h.stage, n = s.items.length;
+    stage.innerHTML = "";
+    stage.hidden = !h.on;
+    var head = partEl("div", "part-head");
+    head.appendChild(partEl("span", "", L("Повтор за диктором", "Repeat after the voice") +
+      (s.i < n ? " · " + (s.i + 1) + " / " + n : "")));
+    head.appendChild(shBtn(L("Выйти", "Exit"), "exit", "quiet"));
+    stage.appendChild(head);
+    var c = partEl("div", "part-card part-shadow");
+    if(s.i >= n){
+      c.appendChild(partEl("p", "part-cue", L("Проход закончен. Можно ещё раз — скажется легче.", "That's the run. Go again — it gets easier.")));
+      var ae = partEl("div", "part-acts");
+      ae.appendChild(shBtn(L("С начала", "From the start"), "restart", "go"));
+      ae.appendChild(shBtn(L("Закрыть", "Close"), "exit", "quiet"));
+      c.appendChild(ae);
+      stage.appendChild(c);
+      return;
+    }
+    var it = s.items[s.i], tr = shTr(h, it);
+    var cue = partEl("p", "part-cue");
+    cue.appendChild(partEl("b", "", L("Скажи вслух за голосом, потом сравни", "Say it aloud after the voice, then compare")));
+    c.appendChild(cue);
+    var ln = partEl("div", "part-line part-them");
+    if(it.who) ln.appendChild(partEl("span", "speaker", it.who + ":"));
+    ln.appendChild(document.createTextNode((it.who ? " " : "") + it.text));
+    if(tr) ln.appendChild(partEl("span", "part-tr", tr));
+    c.appendChild(ln);
+
+    var note = shNote(s);
+    var canRec = !note;
+    var busy = s.busy;
+    var a1 = partEl("div", "part-acts");
+    a1.appendChild(shBtn(busy === "dik" ? L("■ Стоп", "■ Stop") : L("▶ Диктор", "▶ Voice"), "dik", ""));
+    a1.appendChild(shBtn(L("🐢 Медленнее", "🐢 Slower"), "slow", s.slow ? "go" : "quiet", s.slow));
+    c.appendChild(a1);
+    if(canRec){
+      var a2 = partEl("div", "part-acts");
+      var rb = shBtn(busy === "rec" ? L("■ Стоп", "■ Stop") : L("● Записать", "● Record"), "rec", "rec" + (busy === "rec" ? " on" : ""));
+      if(busy === "req") rb.disabled = true;
+      a2.appendChild(rb);
+      var mb = shBtn(busy === "mine" ? L("■ Стоп", "■ Stop") : L("▶ Я", "▶ Me"), "mine", "");
+      var bb = shBtn(busy === "both" ? L("■ Стоп", "■ Stop") : L("▶ Оба подряд", "▶ Both in a row"), "both", "");
+      if(!s.take){ mb.disabled = true; bb.disabled = true; }
+      a2.appendChild(mb); a2.appendChild(bb);
+      c.appendChild(a2);
+    }
+    var a3 = partEl("div", "part-acts");
+    a3.appendChild(shBtn(L("Ещё раз", "Again"), "again", "quiet"));
+    a3.appendChild(shBtn(s.i + 1 >= n ? L("Закончить", "Finish") : L("Дальше →", "Next →"), "next", "go"));
+    c.appendChild(a3);
+
+    var msg = "";
+    if(busy === "dik" || busy === "both") msg = L("Слушай…", "Listen…");
+    else if(busy === "req") msg = L("Разреши микрофон в браузере…", "Allow the microphone in your browser…");
+    else if(busy === "rec") msg = L("Идёт запись — говори. «Стоп», когда закончишь.", "Recording — speak. Press Stop when you're done.");
+    else if(busy === "mine") msg = L("Это ты.", "That's you.");
+    else if(s.msg === "empty") msg = L("Записалась тишина. Попробуй ещё раз, поближе к микрофону.", "Only silence was recorded. Try again, closer to the microphone.");
+    else if(s.msg === "play") msg = L("Запись не воспроизводится в этом браузере.", "This browser can't play the recording.");
+    else if(s.take) msg = L("Есть запись. Послушай себя, потом оба подряд.", "Recording ready. Hear yourself, then both in a row.");
+    else if(s.heard) msg = canRec ? L("Твоя очередь: нажми «Записать» и скажи вслух.", "Your turn: press Record and say it aloud.") : L("Твоя очередь: скажи вслух.", "Your turn: say it aloud.");
+    var m = partEl("p", "part-msg", msg);
+    m.setAttribute("aria-live", "polite");
+    c.appendChild(m);
+    c.appendChild(partEl("p", "sh-note", note || L("Запись остаётся только на этом экране: нигде не сохраняется и никуда не отправляется.", "The recording stays on this screen only: it isn't saved or sent anywhere.")));
+    stage.appendChild(c);
+  }
+  document.addEventListener("visibilitychange", function(){ if(document.hidden && SH) shRecAbort(); });
+  window.addEventListener("pagehide", function(){ shadowEnd(); });
 
   /* ================= ПЕРЕДЕЛАЙ ФРАЗУ (Z8) =================
      Перенос, а не заученная фраза: знакомое предложение темы меняется по
@@ -14542,6 +14980,8 @@ var APP_VERSION = "2026-12-01.4";
       el.querySelectorAll(".pane-rule .pt, .pane-rule .p-big, .pane-rule .sound-ex, .pane-rule .sound-when b, .pane-rule ul.examples li").forEach(function(n){ wrapTapWords(n, true); });
       el.querySelectorAll(".qbuild").forEach(initBuild);
       el.querySelectorAll(".dialogue").forEach(initPart);
+      // Z9: тексты Textos — повтор за диктором по абзацам и предложениям.
+      el.querySelectorAll(".mini-text").forEach(initShadowText);
       // Z8: «Переделай фразу» в конце заданий — рисуется кодом, банк слов по «Не помню».
       el.querySelectorAll(".shift-block").forEach(initShift);
       // Диалог всегда начинается с чтения (отзыв ученика 26.11): «Участвовать» —
@@ -16579,6 +17019,9 @@ var APP_VERSION = "2026-12-01.4";
     var lang = e.target.closest("[data-lang]");
     if(lang){ setLang(lang.dataset.lang); return; }
 
+    var shadowEl = e.target.closest("[data-shadow]");
+    if(shadowEl){ shAction(shadowEl); return; }
+
     var partBtnEl = e.target.closest("[data-part]");
     if(partBtnEl){ handlePartAction(partBtnEl); return; }
 
@@ -16725,6 +17168,7 @@ var APP_VERSION = "2026-12-01.4";
       localStorage.removeItem(REV_KEY);
       localStorage.removeItem(PHR_KEY);
       localStorage.removeItem(SHIFT_KEY);
+      localStorage.removeItem(SHADOW_KEY);
       localStorage.removeItem(SREZ_KEY);
       localStorage.removeItem(EARLOG_KEY);
       // Учёт шагов начинается заново с сегодняшнего дня; ptWhyV1 и ptLiveV1 — не прогресс, их сброс не трогает.
