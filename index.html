@@ -17,12 +17,12 @@
 <meta property="og:title" content="Português do zero · European Portuguese, free and offline">
 <meta property="og:description" content="Reading rules, phrases for cafés and shops, nine dialogues and a conjugator for any verb. No signup, no ads, works offline. Built by a student in Lisbon.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://stanislavsidorovich.github.io/Portuguese/">
+<meta property="og:url" content="https://calceteiro.github.io/Portuguese/">
 <!-- Абсолютный URL обязателен: WhatsApp относительный путь не разрешает.
      Меняется вместе с доменом, если приложение переедет с GitHub Pages. -->
 <!-- Картинка — снимок самого приложения (tools/og-card.playwright.js):
      настоящий текст темы 0.5 и настоящая подсказка перевода. -->
-<meta property="og:image" content="https://stanislavsidorovich.github.io/Portuguese/assets/og-card.png">
+<meta property="og:image" content="https://calceteiro.github.io/Portuguese/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A Portuguese text from the course with a tapped word showing its translation: jardim — garden, park">
@@ -1498,7 +1498,36 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-01.8";
+var APP_VERSION = "2026-12-02.1";
+</script>
+
+<script>
+/* Переезд 2.12.2026: курс жил на stanislavsidorovich.github.io/Portuguese/,
+   теперь на calceteiro.github.io/Portuguese/. localStorage привязан к домену,
+   поэтому страница-пересылка на старом адресе собирает ключи pt* и приносит
+   их сюда во фрагменте #ptm=<JSON> (фрагмент на сервер не уходит). Берём
+   только те ключи, которых здесь ещё нет — свежий прогресс не затираем, —
+   и сразу убираем фрагмент из адреса, вернув исходный #тему, если была.
+   Стоит раньше всех скриптов, читающих localStorage. */
+(function(){
+  try{
+    var m = /^#ptm=(.*)$/.exec(location.hash);
+    if(!m) return;
+    var data = JSON.parse(decodeURIComponent(m[1]));
+    var items = data && data.k;
+    if(items && typeof items === "object"){
+      Object.keys(items).forEach(function(k){
+        if(/^pt[A-Z]/.test(k) && typeof items[k] === "string" && localStorage.getItem(k) === null){
+          localStorage.setItem(k, items[k]);
+        }
+      });
+    }
+    var h = (data && typeof data.h === "string" && data.h.charAt(0) === "#") ? data.h : "";
+    history.replaceState(null, "", location.pathname + location.search + h);
+  }catch(e){
+    try{ history.replaceState(null, "", location.pathname + location.search); }catch(e2){}
+  }
+})();
 </script>
 
 <script>
@@ -1576,7 +1605,7 @@ var APP_VERSION = "2026-12-01.8";
        не у кого, а порядок перевода решается ровно этим ответом. Блок
        стоит после строки про покрытие — сначала честная цифра, потом
        вопрос, который из неё следует. -->
-  <p class="hero-note en-only">Which topic would you want in English next? That is what decides the order &mdash; tell me, or <a href="https://github.com/StanislavSidorovich/Portuguese/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
+  <p class="hero-note en-only">Which topic would you want in English next? That is what decides the order &mdash; tell me, or <a href="https://github.com/calceteiro/Portuguese/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
   <button type="button" class="about-link" data-open="about" data-en="About this app: what&rsquo;s inside and how to study →">О приложении: что внутри и как заниматься →</button>
   <!-- Курс работает без сети (sw.js), значит его место — на главном экране
        телефона. Строку рисует renderInstallNote, и только когда поставить
