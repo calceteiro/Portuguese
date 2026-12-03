@@ -57,6 +57,10 @@ const VOICES = {
   'homem-m': { // незнакомый мужчина (прохожий, сосед)
     gender: 'male', voice: 'pt-pt-tutor-7', atempo: 0.88,
     style: 'Polite, calm Portuguese man (~44) speaking to a stranger, unhurried ~80-85% normal pace, every word clear for beginners, European Portuguese (Lisbon).'
+  },
+  'paulo-m': { // сосед, муж Марии
+    gender: 'male', voice: 'pt-pt-advisor-8', atempo: 0.88,
+    style: 'Calm, warm, deep-voiced Portuguese man (Paulo, ~58, a neighbour), unhurried ~80-85% normal pace, every word clear for beginners, European Portuguese (Lisbon).'
   }
 };
 // Старые имена ролей из партий 1–2 (рецепционистка и официант — те же голоса).
@@ -131,7 +135,7 @@ async function synthesizeToMp3(item) {
   };
 
   let res;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
     res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
       method: 'POST',
       headers: {
@@ -142,8 +146,13 @@ async function synthesizeToMp3(item) {
     });
     if (res.ok) break;
     const errText = await res.text();
-    if (attempt === 3) throw new Error(`TTS API error for ${item.id} (${res.status}): ${errText}`);
-    await new Promise(r => setTimeout(r, 1500 * attempt));
+    if (attempt === 6) throw new Error(`TTS API error for ${item.id} (${res.status}): ${errText}`);
+    let waitMs = 1500 * attempt;
+    if (res.status === 429) {
+      const m = errText.match(/retry in (\d+)s/i);
+      waitMs = (m ? Number(m[1]) + 2 : 62) * 1000;
+    }
+    await new Promise(r => setTimeout(r, waitMs));
   }
 
   const data = await res.json();
