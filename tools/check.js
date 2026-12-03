@@ -25,6 +25,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 
 const FILE = path.join(path.resolve(__dirname, '..'), 'index.html');
 const html = fs.readFileSync(FILE, 'utf8');
@@ -415,7 +416,48 @@ function checkVocabEn() {
     if (/[Ѐ-ӿ]/.test(val)) { bad(`EN-словарь: у «${key}» перевод кириллицей`); problems++; }
   }
 
-  if (!problems) ok(`${seen.size} статей, все опираются на русский словарь`);
+  // Обратная сторона: все темы открыты в EN, значит у каждой русской статьи
+  // обязана быть английская — иначе по тапу в ?lang=en всплывает кириллица.
+  // Словари собираем так же, как seedVocabFromWordsets: литерал VOCAB /
+  // VOCAB_EN, потом наборы «Palavras N» (английское — из data-en у .t),
+  // Situações и сноски Leituras. Фраза кладётся и по частям.
+  const ru = new Set(), en = new Set();
+  const put = (set, key) => {
+    set.add(key);
+    for (const part of key.split(/\s+/)) if (part.length > 1) set.add(part);
+  };
+  const vs = html.indexOf('var VOCAB = {');
+  for (const m of html.slice(vs, html.indexOf('\n  };', vs)).matchAll(/"([^"]+)"\s*:\s*"/g)) ru.add(m[1]);
+  for (const k of seen) en.add(k);
+  for (const m of html.matchAll(/<span class="w[^"]*">([^<]*)<\/span>[\s\S]*?<span class="t"([^>]*)>/g)) {
+    const key = m[1].trim().toLowerCase();
+    if (!key) continue;
+    put(ru, key);
+    const de = m[2].match(/data-en="([^"]*)"/);
+    if (de && de[1].replace(/^\s*[—-]\s*/, '').trim()) put(en, key);
+  }
+  const arr = (marker) => {
+    const s = html.indexOf(marker);
+    if (s < 0) return [];
+    return vm.runInNewContext(html.slice(s + marker.length - 1, html.indexOf('\n  ];', s) + 4));
+  };
+  const entries = [
+    ...arr('var SITUACOES = [').flatMap((sc) => sc.words || []),
+    ...arr('var LEITURAS = [').flatMap((ep) => ep.gloss || []),
+  ];
+  for (const x of entries) {
+    const key = x.w.toLowerCase();
+    put(ru, key);
+    if (x.en && x.en.trim()) put(en, key);
+  }
+  const holes = [...ru].filter((k) => !en.has(k));
+  if (holes.length) {
+    bad(`${holes.length} статей словаря без английского перевода — в ?lang=en по тапу покажется русский. Допиши в VOCAB_EN (или data-en / en у источника):`);
+    console.log('       ' + holes.join(', '));
+    problems++;
+  }
+
+  if (!problems) ok(`${seen.size} статей, все опираются на русский словарь; все ${ru.size} статей VOCAB переведены`);
 }
 
 /* ============ 9. английский Conjugador ============ */

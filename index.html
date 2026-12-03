@@ -1507,7 +1507,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-03.1";
+var APP_VERSION = "2026-12-03.2";
 </script>
 
 <script>
@@ -11172,8 +11172,9 @@ var APP_VERSION = "2026-12-03.1";
   // которых дотягиваются переведённые темы: наборы «Palavras N» приносят свой
   // перевод сами (см. seedVocabFromWordsets), а сюда вписано всё остальное —
   // служебные слова, приветствия и формы, которые в темах встречаются раньше
-  // своего разбора. Чего здесь нет, то показывается по-русски: словарь
-  // курса русский, и переводить все 456 статей ради пяти тем незачем.
+  // своего разбора. Пока в EN были открыты пять тем, оверлей был неполным;
+  // с открытием всех тем он покрывает каждую статью VOCAB — иначе по тапу
+  // в ?lang=en всплывает русский. Это тоже сторожит проверка 8.
   //
   // Ключ должен существовать и в VOCAB — иначе слово не станет тапаемым
   // вовсе, и запись сюда просто не сработает. Это сторожит проверка 8.
@@ -11209,7 +11210,110 @@ var APP_VERSION = "2026-12-03.1";
     // люди
     "homem":"man; person","ana":"Ana (a woman's name)","joão":"João (a man's name)","maria":"Maria (a woman's name)","paulo":"Paulo (a man's name)",
     // пакет S2 Situações
-    "peço":"I ask for, I order (from pedir)"
+    "peço":"I ask for, I order (from pedir)",
+    // Дальше — всё, что лежит в русском VOCAB, в порядке его разделов: с
+    // открытием всех тем в EN оверлей обязан покрывать словарь целиком
+    // (проверка 8 сверяет это поштучно).
+    // куски фраз, имена и названия
+    "pastelaria":"pastry shop, café","eu":"I","estados":"states","unidos":"united",
+    "salsa":"parsley","de nada":"you're welcome","moscovo":"Moscow",
+    "rita":"Rita (a woman's name)","rui":"Rui (a man's name)","porto":"Porto (city); port",
+    "nas":"in, on (em + as)","dos":"of, from (de + os)","das":"of, from (de + as)",
+    // 0.7–0.8: ser и estar
+    "sou":"I am (from ser)","és":"you are (from ser)","somos":"we are (from ser)",
+    "estou":"I am, I'm located (from estar)","estás":"you are, you're located (from estar)",
+    "estamos":"we are, we're located (from estar)","ser":"to be (by nature)","estar":"to be (right now)",
+    "isto":"this","mas":"but","quem":"who",
+    // 0.9–0.10
+    "ainda":"still; yet","então":"then, so","já":"already",
+    "nós":"we","eles":"they","elas":"they (fem.)","ele":"he","ela":"she","como":"how; like, as",
+    // 0.12: ter и há
+    "ter":"to have","tenho":"I have (from ter)","tens":"you have (from ter)",
+    "tem":"has (from ter)","temos":"we have (from ter)","têm":"have (from ter)",
+    "haver":"to exist, there to be","há":"there is, there are (from haver)",
+    // 0.14: слияния предлога с артиклем
+    "à":"to, at (a + a)","aos":"to, at (a + os)","às":"to, at (a + as)",
+    "pelo":"through, along, by (por + o)","pela":"through, along, by (por + a)",
+    "pelos":"through, along, by (por + os)","pelas":"through, along, by (por + as)",
+    "num":"in a, in one (em + um)","numa":"in a, in one (em + uma)",
+    "dum":"of a, from one (de + um)","duma":"of a, from one (de + uma)",
+    "comigo":"with me","contigo":"with you (informal)","connosco":"with us",
+    // 0.15: указательные и их слияния
+    "este":"this (near me)","esta":"this (fem., near me)","estes":"these (near me)","estas":"these (fem., near me)",
+    "esse":"that (near you)","essa":"that (fem., near you)","esses":"those (near you)","essas":"those (fem., near you)",
+    "aquele":"that (over there)","aquela":"that (fem., over there)","aqueles":"those (over there)","aquelas":"those (fem., over there)",
+    "isso":"that (near you)","aquilo":"that (over there)",
+    "deste":"of this (de + este)","desta":"of this (de + esta)","desse":"of that (de + esse)",
+    "dessa":"of that (de + essa)","daquele":"of that (de + aquele)","daquela":"of that (de + aquela)",
+    "neste":"in this (em + este)","nesta":"in this (em + esta)","nesse":"in that (em + esse)",
+    "nessa":"in that (em + essa)","naquele":"in that (em + aquele)","naquela":"in that (em + aquela)",
+    "àquele":"to that (a + aquele)","àquela":"to that (a + aquela)",
+    "disto":"of this (de + isto)","disso":"of that (de + isso)","nisto":"in this (em + isto)",
+    "nisso":"in that (em + isso)",
+    // 0.16: числа и куски времени
+    "zero":"zero","onze":"eleven","doze":"twelve","treze":"thirteen",
+    "catorze":"fourteen","quinze":"fifteen","dezasseis":"sixteen",
+    "dezassete":"seventeen","dezoito":"eighteen","dezanove":"nineteen",
+    "vinte":"twenty","trinta":"thirty","quarenta":"forty","cinquenta":"fifty",
+    "sessenta":"sixty","oitenta":"eighty","noventa":"ninety",
+    "cem":"a hundred","cento":"hundred (before a number: cento e um — 101)","mil":"thousand",
+    "duas":"two (fem.)","duzentos":"two hundred","duzentas":"two hundred (fem.)",
+    "meia":"half; half an hour","meio":"half; middle","menos":"less; minus, to (in clock time)",
+    // 1.1–1.2
+    "agora":"now","depois":"then, after, later","ou":"or","pouco":"little, not much",
+    "vens":"you come (from vir)",
+    // 1.3: ir, poder, ver
+    "vai":"goes (from ir)","vê":"sees (from ver)","posso":"I can (from poder)",
+    "vais":"you go (from ir)","vês":"you see (from ver)","vejo":"I see (from ver)",
+    // 1.4: vir, pôr, saber, dizer, trazer
+    "traz":"brings (from trazer)","põe":"puts (from pôr)","vêm":"come (from vir)",
+    "sei":"I know (from saber)","trago":"I bring (from trazer)","pões":"you put (from pôr)",
+    "ponho":"I put (from pôr)","digo":"I say, I tell (from dizer)",
+    // 1.5: возвратные — голый инфинитив с оглядкой на форму с -se
+    "chamar":"to call; chamar-se — to be called","levantar":"to lift; levantar-se — to get up",
+    "deitar":"to lay down; deitar-se — to go to bed","sentar":"to seat; sentar-se — to sit down",
+    "lavar":"to wash; lavar-se — to wash (oneself)","lembrar":"to remind; lembrar-se — to remember",
+    "esquecer":"to forget (esquecer-se)","preocupar":"to worry (someone); preocupar-se — to worry",
+    "esqueço":"I forget (from esquecer)",
+    "me":"me; myself (reflexive)","te":"you (informal); yourself (reflexive)",
+    // 1.6: ir и ver, дни недели, Porto
+    "vou":"I go (from ir)","vamos":"we go; let's go (from ir)",
+    "vão":"go (from ir)","veem":"see (from ver)",
+    "feira":"weekday (in day names)","segunda":"second; Monday",
+    "terça":"third; Tuesday","quarta":"fourth; Wednesday",
+    "quinta":"fifth; Thursday","sexta":"sixth; Friday",
+    // 1.7–1.8
+    "falar":"to speak, to talk","diz":"says (from dizer)","ouve":"hears (from ouvir)",
+    "preocupes":"worry (from preocupar-se; não te preocupes — don't worry)",
+    "meus":"my (plural)","minhas":"my (fem. plural)","teus":"your (plural, informal)","tuas":"your (fem. plural, informal)",
+    "seus":"his, her, your (plural)","suas":"his, her, your (fem. plural)",
+    "nossos":"our (plural)","nossas":"our (fem. plural)",
+    "deles":"their (de + eles)","delas":"their (fem., de + elas)",
+    // 1.9–1.10
+    "quer":"wants (from querer)","leve":"take (from levar, polite command)",
+    // 2.1
+    "cheguei":"I arrived (from chegar)","fiquei":"I stayed (from ficar)",
+    "comecei":"I started (from começar)","volta":"return; way back",
+    // 2.2: pretérito неправильных
+    "foi":"was; went (from ser and ir)","foste":"you were; you went (from ser and ir)",
+    "fomos":"we were; we went (from ser and ir)","foram":"they were; they went (from ser and ir)",
+    "fez":"did, made (from fazer)","fizemos":"we did, we made (from fazer)","fizeram":"they did, they made (from fazer)",
+    "teve":"had, got (from ter)","tivemos":"we had (from ter)","tiveram":"they had (from ter)",
+    "esteve":"was, stayed (from estar)","estiveram":"they were, they stayed (from estar)",
+    "trouxeste":"you brought (from trazer)","trouxeram":"they brought (from trazer)",
+    "pôde":"could, was able to (from poder)","houve":"there was, there were; happened (from haver)",
+    "pus":"I put (from pôr, past)","pôs":"put (from pôr, past)","puseram":"they put (from pôr, past)",
+    "vi":"I saw (from ver)","viu":"saw (from ver)","viste":"you saw (from ver)",
+    "vimos":"we saw (from ver); we came (from vir)","viram":"they saw (from ver)",
+    "veio":"came (from vir)","dei":"I gave (from dar)","deu":"gave (from dar)",
+    // 2.3: imperfeito
+    "eras":"you were (from ser)","éramos":"we were (from ser)","eram":"they were (from ser)",
+    "ias":"you went, you used to go (from ir)","íamos":"we went, we used to go (from ir)","iam":"they went, they used to go (from ir)",
+    "tinhas":"you had (from ter)","tínhamos":"we had (from ter)","tinham":"they had (from ter)",
+    "vinhas":"you came, you used to come (from vir)","vínhamos":"we came, we used to come (from vir)","vinham":"they came, they used to come (from vir)",
+    "punhas":"you put, you used to put (from pôr)","púnhamos":"we put, we used to put (from pôr)","punham":"they put, they used to put (from pôr)",
+    // 2.4
+    "comida":"food","estava":"was, was located (from estar)"
   };
 
   // Слова в тексте стоят в формах, а словарь — в словарной форме. Отрезаем
@@ -11300,8 +11404,8 @@ var APP_VERSION = "2026-12-03.1";
     if(g) return en ? g[1] : g[0];
     return en ? lookupIn(VOCAB_EN, raw) : lookupIn(VOCAB, raw);
   }
-  // Может вернуть null: оверлей неполный, и это нормально — тогда по тапу
-  // покажется русская статья.
+  // Может вернуть null только при дыре в оверлее (её ловит проверка 8) —
+  // тогда по тапу покажется русская статья.
   function lookupWordEn(raw){ return lookupIn(VOCAB_EN, raw); }
 
   // Наборы «Palavras N · …» в темах и словарь для перевода по тапу — это два
