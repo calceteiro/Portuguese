@@ -855,6 +855,71 @@
      из четырёх блоков (--ser/--estar когда-то потребовали отдельных -ink
      переменных именно по этой причине), а var(--ink) уже проверен всюду. */
   .btn-hint{background:transparent; border:1.5px solid var(--tint-color,var(--base)); color:var(--ink); font-weight:700;}
+  .btn-hint[aria-pressed="true"]{background:var(--tint-color,var(--base)); color:#fff;}
+
+  /* ---------- Лестница подсказок (3.12): вспомнить сам → опора → ответ ----------
+     Все цвета — переключаемые токены: светлых плашек с текстом здесь нет,
+     поэтому --ink-fixed не нужен (скилл dark-mode-fixed-panels). Внутри
+     светлой .qbuild-line.bad — только рамки цветом --bad, без текста. */
+  .hint-tag{display:inline-block; vertical-align:middle; margin:0 0 0 6px; padding:1px 7px; border-radius:20px;
+    border:1px dashed var(--muted); color:var(--muted); font-family:var(--font-ru); font-size:0.68rem; font-weight:700; white-space:nowrap;}
+  .wbank-btn{background:none; border:none; padding:2px 0; margin-left:8px; color:var(--link,var(--base)); font-family:var(--font-ru);
+    font-size:0.8rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+  .wbank{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; align-items:center;}
+  .wbank-cap{font-family:var(--font-ru); font-size:0.76rem; color:var(--muted); margin-right:2px;}
+  .wbank-chip{font-family:var(--font-pt); font-size:0.95rem; font-weight:600; padding:6px 12px; min-height:36px; border-radius:9px;
+    border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;}
+  .wbank-chip:active{transform:translateY(1px);}
+  .qgap{display:inline-block; width:40px; height:30px; border:2px dashed var(--bad); border-radius:8px; vertical-align:middle; flex:none;}
+  .qbuild-line .qword.q-extra{outline:2.5px solid var(--bad); outline-offset:2px; text-decoration:line-through; opacity:0.75;}
+  .qbuild-line .qword.q-move{outline:2.5px dashed var(--bad); outline-offset:2px;}
+  .qbuild-hint{margin:8px 0 0; font-family:var(--font-ru); font-size:0.84rem; color:var(--ink); line-height:1.4;}
+  .qbuild-hint b{color:var(--bad);}
+  .qbuild-show{background:none; border:none; padding:0; margin-left:6px; color:var(--muted); font:inherit; font-weight:700;
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+
+  /* Шпаргалка правила. Телефон — шторка снизу; ≥1024 — панель справа. */
+  .cheat{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--card); color:var(--ink);
+    border-radius:16px 16px 0 0; box-shadow:0 -6px 28px rgba(0,0,0,0.22); display:flex; flex-direction:column;
+    max-height:var(--cheat-max,46vh); transform:translateY(105%); transition:transform .22s ease; font-family:var(--font-ru);}
+  .cheat.open{transform:translateY(0);}
+  .cheat[hidden]{display:none;}
+  .cheat-grab{width:42px; height:5px; border-radius:3px; background:var(--line); margin:8px auto 0; flex:none;}
+  .cheat-head{display:flex; align-items:center; gap:8px; padding:8px 14px 6px 16px; flex:none; touch-action:none;}
+  .cheat-title{flex:1; min-width:0; font-size:0.78rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted);}
+  .cheat-title span{color:var(--ink); text-transform:none; letter-spacing:0; font-size:0.92rem;}
+  .cheat-x{flex:none; width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line); background:transparent; color:var(--ink);
+    font-size:1.2rem; line-height:1; cursor:pointer;}
+  .cheat-note{margin:0 16px 6px; font-size:0.76rem; color:var(--muted); line-height:1.35; flex:none;}
+  .cheat-body{overflow:auto; padding:2px 16px 8px; overscroll-behavior:contain; font-size:0.9rem; flex:1 1 auto;}
+  .cheat-body table{margin:6px 0 12px;}
+  .cheat-body .pair-grid, .cheat-body .sound-list, .cheat-body .contrast{margin:6px 0 12px;}
+  .cheat-body ul{margin:4px 0 10px; padding-left:18px;}
+  .cheat-body details{border-top:1px solid var(--line); padding:8px 0;}
+  .cheat-body details:first-child{border-top:none;}
+  .cheat-body summary{cursor:pointer; font-weight:800; font-size:0.92rem; padding:4px 0;}
+  .cheat-body summary .snum{font-family:var(--font-lat); color:var(--muted); font-size:0.78rem; margin-right:6px;}
+  .cheat-foot{flex:none; padding:8px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);}
+  .cheat-rule{background:none; border:none; padding:4px 0; color:var(--link,var(--base)); font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer;}
+  body.cheat-on{padding-bottom:var(--cheat-h,0px);}
+  @media (prefers-reduced-motion:reduce){ .cheat{transition:none;} }
+  @media (min-width:1024px){
+    .cheat{left:auto; top:0; right:0; bottom:0; width:min(380px, 36vw); max-height:none; border-radius:0;
+      border-left:1px solid var(--line); box-shadow:-8px 0 28px rgba(0,0,0,0.14); transform:translateX(105%);}
+    .cheat.open{transform:translateX(0);}
+    .cheat-grab{display:none;}
+    .cheat-head{padding-top:18px;}
+    body.cheat-on{padding-bottom:0; padding-right:min(380px, 36vw);}
+  }
+  @media (min-width:1280px){
+    /* Колонка слов есть — шпаргалка встаёт на её место той же ширины; по закрытии колонка возвращается. */
+    body.cheat-on.cheat-words .topic-screen.active > .words-col{visibility:hidden;}
+    body.cheat-words .cheat{top:28px; right:var(--z5-gap); bottom:auto; width:var(--words-w); max-height:calc(100vh - 56px);
+      border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 28px rgba(0,0,0,0.12);}
+    body.cheat-on.cheat-words{padding-right:calc(var(--words-w) + 2*var(--z5-gap));}
+    body.cheat-words .cheat{transform:translateX(calc(100% + var(--z5-gap) + 12px));}
+    body.cheat-words .cheat.open{transform:none;}
+  }
   .btn-translate{
     background:transparent; border:1.5px solid #DAE1DE; color:var(--muted);
     font-family:var(--font-ru); font-size:0.8rem; font-weight:600; padding:6px 12px;
@@ -1507,7 +1572,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-03.2";
+var APP_VERSION = "2026-12-03.3";
 </script>
 
 <script>
@@ -2264,7 +2329,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Start with the ones that deceive. The rest are read as they look: &lt;span class='pt'&gt;b, d, f, l, m, n, p, t, v&lt;/span&gt; — much as in English.">Начнём с тех, которые обманывают. Остальные читаются как выглядят: <span class="pt">b, d, f, l, m, n, p, t, v</span> — примерно как русские.</p>
 
-    <div class="sound-list">
+    <div data-cheat class="sound-list">
       <div class="sound-row"><span class="sound-key">h</span><span class="sound-say" data-en="silent">не читается</span><span class="sound-ex" data-en="&lt;b&gt;hoje&lt;/b&gt; · today, &lt;b&gt;hora&lt;/b&gt; · hour"><b>hoje</b> · сегодня, <b>hora</b> · час</span><span class="sound-when" data-en="never, in any word at all. Portuguese has no h-sound whatsoever">никогда, ни в каком слове. Звука «х» в португальском вообще нет</span></div>
       <div class="sound-row"><span class="sound-key">s</span><span class="sound-say" data-en="z">з</span><span class="sound-ex" data-en="&lt;b&gt;casa&lt;/b&gt; · house, &lt;b&gt;mesa&lt;/b&gt; · table"><b>casa</b> · дом, <b>mesa</b> · стол</span><span class="sound-when" data-en="between two vowels">между двумя гласными</span></div>
       <div class="sound-row"><span class="sound-key">s</span><span class="sound-say" data-en="sh">ш</span><span class="sound-ex" data-en="&lt;b&gt;dois&lt;/b&gt; · two, &lt;b&gt;escola&lt;/b&gt; · school"><b>dois</b> · два, <b>escola</b> · школа</span><span class="sound-when" data-en="at the end of a word, and before a voiceless consonant">в конце слова и перед глухой согласной</span></div>
@@ -2446,7 +2511,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="In English, stress has to be memorised word by word — &lt;i&gt;PHOtograph&lt;/i&gt; but &lt;i&gt;phoTOGraphy&lt;/i&gt;, and nothing on the page tells you which. In Portuguese it is &lt;b&gt;worked out from the last letter&lt;/b&gt;, and there are only two rules. An accent mark is written only where a word breaks those two rules — so a mark always means &lsquo;not by the rule here&rsquo;.">В русском ударение приходится запоминать вместе со словом. В португальском оно <b>вычисляется по последней букве</b>, и правил всего два. Знак ударения ставится только там, где слово нарушает эти два правила, — то есть знак всегда означает «здесь не по правилу».</p>
 
-    <div class="pair-grid">
+    <div data-cheat class="pair-grid">
       <div class="pair-cell ser">
         <div class="p-title" data-en="Ends in a, e, o, am, em">Кончается на a, e, o, am, em</div>
         <div class="p-big">CA-sa<br>NO-me</div>
@@ -2459,7 +2524,7 @@ var APP_VERSION = "2026-12-03.2";
       </div>
     </div>
 
-    <ul class="rule-list">
+    <ul data-cheat class="rule-list">
       <li data-en="Most words in the language end in &lt;b&gt;-a, -e, -o&lt;/b&gt; — so second-to-last is the default">Больше всего слов в языке кончается на <b>-a, -e, -o</b> — значит, по умолчанию ударение предпоследнее</li>
       <li data-en="Every verb infinitive ends in &lt;b&gt;-r&lt;/b&gt; — so every one of them is stressed on the last syllable: &lt;span class='pt'&gt;fa&lt;b&gt;lar&lt;/b&gt;&lt;/span&gt;, &lt;span class='pt'&gt;co&lt;b&gt;mer&lt;/b&gt;&lt;/span&gt;, &lt;span class='pt'&gt;par&lt;b&gt;tir&lt;/b&gt;&lt;/span&gt;">Все инфинитивы глаголов кончаются на <b>-r</b> — значит, у всех ударение на последний слог: <span class="pt">fa<b>lar</b></span>, <span class="pt">co<b>mer</b></span>, <span class="pt">par<b>tir</b></span></li>
       <li data-en="&lt;b&gt;An accent mark overrides both rules&lt;/b&gt; and takes command itself: &lt;span class='pt'&gt;ca&lt;b&gt;fé&lt;/b&gt;&lt;/span&gt;, &lt;span class='pt'&gt;&lt;b&gt;fá&lt;/b&gt;cil&lt;/span&gt;, &lt;span class='pt'&gt;&lt;b&gt;á&lt;/b&gt;gua&lt;/span&gt;, &lt;span class='pt'&gt;tam&lt;b&gt;bém&lt;/b&gt;&lt;/span&gt;, &lt;span class='pt'&gt;&lt;b&gt;nú&lt;/b&gt;mero&lt;/span&gt;"><b>Знак ударения отменяет оба правила</b> и командует сам: <span class="pt">ca<b>fé</b></span>, <span class="pt"><b>fá</b>cil</span>, <span class="pt"><b>á</b>gua</span>, <span class="pt">tam<b>bém</b></span>, <span class="pt"><b>nú</b>mero</span></li>
@@ -2653,7 +2718,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="A nasal is produced in one of two ways.">Носовой получается двумя способами.</p>
 
-    <div class="pair-grid">
+    <div data-cheat class="pair-grid">
       <div class="pair-cell ser">
         <div class="p-title" data-en="A tilde over the vowel">Тильда над гласной</div>
         <div class="p-big">ir-MÃ<br>MÃE</div>
@@ -2668,7 +2733,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="The second way is where an English ear trips. An &lt;b&gt;m&lt;/b&gt; at the end of a word or before &lt;b&gt;p, b&lt;/b&gt;, and an &lt;b&gt;n&lt;/b&gt; before another consonant, are not pronounced. Your lips &lt;b&gt;must not close&lt;/b&gt; for that m: &lt;span class='pt'&gt;bom&lt;/span&gt; is a nasal &lsquo;bo&rsquo;, not the English &lt;i&gt;bomb&lt;/i&gt;.">Второй способ — тот, на котором и спотыкается русское ухо. Буква <b>m</b> на конце слова или перед <b>p, b</b>, буква <b>n</b> перед другой согласной — не произносятся. Губы для «м» <b>не смыкаются</b>: <span class="pt">bom</span> — это «бо» в нос, а не «бом».</p>
 
-    <div class="sound-list">
+    <div data-cheat class="sound-list">
       <div class="sound-row"><span class="sound-key">ã · an · am</span><span class="sound-say" data-en="nasal a">а в нос</span><span class="sound-ex" data-en="&lt;b&gt;irmã&lt;/b&gt; · sister, &lt;b&gt;banco&lt;/b&gt; · bank"><b>irmã</b> · сестра, <b>banco</b> · банк</span><span class="sound-when" data-en="the most recognisable nasal; before p and b it is written m: &lt;b&gt;campo&lt;/b&gt;">самый узнаваемый носовой; перед p и b пишется m: <b>campo</b></span></div>
       <div class="sound-row"><span class="sound-key">ão</span><span class="sound-say" data-en="nasal ow, one syllable">ау в нос, один слог</span><span class="sound-ex" data-en="&lt;b&gt;não&lt;/b&gt; · no, &lt;b&gt;pão&lt;/b&gt; · bread, &lt;b&gt;irmão&lt;/b&gt; · brother"><b>não</b> · нет, <b>pão</b> · хлеб, <b>irmão</b> · брат</span><span class="sound-when" data-en="no n at the end whatsoever. The stress always lands here (rule 0.2)">никакого «н» на конце. Ударение всегда сюда (правило 0.2)</span></div>
       <div class="sound-row"><span class="sound-key">ãe</span><span class="sound-say" data-en="nasal ay">аи в нос</span><span class="sound-ex" data-en="&lt;b&gt;mãe&lt;/b&gt; · mother"><b>mãe</b> · мать</span><span class="sound-when" data-en="a rare combination: in the singular it is almost only &lt;b&gt;mãe&lt;/b&gt;, the rest are plurals (topic 0.6)">редкое сочетание: в единственном числе почти только <b>mãe</b>, остальное — множественное (тема 0.6)</span></div>
@@ -2872,7 +2937,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="In topic 0.1 these combinations sat inside the general table. Now we take them on their own: they make the least English-like sounds in the language, and they are exactly where an accent gives you away. Five of the six are simple &mdash; one sitting is enough. The sixth, the letter &lt;b&gt;x&lt;/b&gt;, reads four different ways and has to be taken word by word.">В теме 0.1 эти сочетания были в общей таблице. Теперь разберём их отдельно: они дают самые «нерусские» звуки языка, и именно на них слышен акцент. Пять из шести устроены просто — их можно выучить за один заход. Шестая, буква <b>x</b>, читается четырьмя способами, и её придётся брать словами.</p>
 
-    <div class="sound-list">
+    <div data-cheat class="sound-list">
       <div class="sound-row"><span class="sound-key">nh</span><span class="sound-say" data-en="ny &mdash; one sound">нь — одним звуком</span><span class="sound-ex" data-en="&lt;b&gt;vinho&lt;/b&gt; · wine, &lt;b&gt;cozinha&lt;/b&gt; · kitchen"><b>vinho</b> · вино, <b>cozinha</b> · кухня</span><span class="sound-when" data-en="like the ni in onion or the Spanish ñ: the tongue touches the roof of the mouth once, not twice">не «нь-о» и не «ньйо»: язык прижат к нёбу один раз</span></div>
       <div class="sound-row"><span class="sound-key">lh</span><span class="sound-say" data-en="ly &mdash; one sound">ль — одним звуком</span><span class="sound-ex" data-en="&lt;b&gt;filho&lt;/b&gt; · son, &lt;b&gt;trabalho&lt;/b&gt; · work"><b>filho</b> · сын, <b>trabalho</b> · работа</span><span class="sound-when" data-en="like the lli in million, running straight into the vowel: FEE-lyoo, not fil-ho">как «ль» в «лью», но слитно с гласной: «фи-лю», а не «фил-хо»</span></div>
       <div class="sound-row"><span class="sound-key">ch</span><span class="sound-say" data-en="sh">ш</span><span class="sound-ex" data-en="&lt;b&gt;chave&lt;/b&gt; · key, &lt;b&gt;chá&lt;/b&gt; · tea"><b>chave</b> · ключ, <b>chá</b> · чай</span><span class="sound-when" data-en="always sh. Never the ch of chair (that is English and Spanish), never k (that is Greek)">всегда «ш». Никогда не «ч» (это не итальянский) и не «к» (это не греческий)</span></div>
@@ -2890,7 +2955,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Now for &lt;b&gt;x&lt;/b&gt;. There is one rule: &lt;b&gt;by default it is sh&lt;/b&gt;. The other readings come as a list, and a short one.">Теперь <b>x</b>. Правило одно: <b>по умолчанию это «ш»</b>. Остальные чтения — списком, слов немного.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="How it sounds">Как звучит</th><th data-en="Where">Где</th><th data-en="Examples">Примеры</th></tr>
       <tr><td data-en="&lt;b&gt;sh&lt;/b&gt;"><b>ш</b></td><td data-en="the default: at the start of a word, after a vowel, after &lt;b&gt;n&lt;/b&gt;">по умолчанию: в начале слова, после гласной, после <b>n</b></td><td class="pt">baixo, caixa, peixe, xarope</td></tr>
       <tr><td data-en="&lt;b&gt;z&lt;/b&gt;"><b>з</b></td><td data-en="in the prefix &lt;b&gt;ex-&lt;/b&gt; before a vowel">в приставке <b>ex-</b> перед гласной</td><td class="pt">exame, exercício, exato</td></tr>
@@ -3150,7 +3215,7 @@ var APP_VERSION = "2026-12-03.2";
     </div>
     <div class="quiz-actions">
       <button class="btn btn-check" type="button" data-en="Verificar · Check">Verificar · Проверить</button>
-      <button class="btn btn-hint" type="button" data-en="To the text">К тексту</button>
+      <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
@@ -3184,7 +3249,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Phonetics ends here and grammar begins. This is the point where English helps you least in the whole course: English nouns have no gender at all. A table is not &lsquo;she&rsquo;, a book is not &lsquo;he&rsquo; &mdash; the category simply does not exist. In Portuguese every noun has one, and it is a fact about the &lt;b&gt;word&lt;/b&gt;, not about the thing: &lt;span class='pt'&gt;a casa&lt;/span&gt; (house) is feminine, &lt;span class='pt'&gt;o livro&lt;/span&gt; (book) is masculine, and nothing about houses or books explains why.">Тут кончается фонетика и начинается грамматика. Русскому это даётся легче, чем англичанину: понятие рода у нас есть. Но есть и своя ловушка — <b>род в португальском другой</b>. «Дом» у нас мужской, а <span class="pt">a casa</span> — женского. «Книга» женская, а <span class="pt">o livro</span> — мужского.</p>
 
-    <div class="pair-grid">
+    <div data-cheat class="pair-grid">
       <div class="pair-cell masc">
         <div class="p-title" data-en="Masculine">Мужской род</div>
         <div class="p-big">o livro<br>um livro</div>
@@ -3199,7 +3264,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="There are two articles. The &lt;b&gt;definite&lt;/b&gt; one (&lt;span class='m'&gt;o&lt;/span&gt; / &lt;span class='f'&gt;a&lt;/span&gt;) is English &lt;i&gt;the&lt;/i&gt; &mdash; &lsquo;the one we are talking about&rsquo;. The &lt;b&gt;indefinite&lt;/b&gt; one (&lt;span class='m'&gt;um&lt;/span&gt; / &lt;span class='f'&gt;uma&lt;/span&gt;) is &lt;i&gt;a&lt;/i&gt; &mdash; &lsquo;some one of them&rsquo;. They are used much as in English; what is new is that each has two forms, and the form has to match the noun.">Артиклей два. <b>Определённый</b> (<span class="m">o</span> / <span class="f">a</span>) — «тот самый, о котором речь». <b>Неопределённый</b> (<span class="m">um</span> / <span class="f">uma</span>) — «какой-то, один из».</p>
 
-    <table>
+    <table data-cheat>
       <tr><th></th><th data-en="masculine">мужской</th><th data-en="feminine">женский</th></tr>
       <tr><td data-en="definite">определённый</td><td class="pt"><span class="m">o</span> livro</td><td class="pt"><span class="f">a</span> mesa</td></tr>
       <tr><td data-en="indefinite">неопределённый</td><td class="pt"><span class="m">um</span> livro</td><td class="pt"><span class="f">uma</span> mesa</td></tr>
@@ -3216,7 +3281,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="The ending usually gives the gender away at once:">Окончание чаще всего выдаёт род сразу:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Ending">Окончание</th><th data-en="Gender">Род</th><th data-en="Examples">Примеры</th></tr>
       <tr><td>-o</td><td class="m" data-en="m">м</td><td class="pt">o livro, o carro, o vinho</td></tr>
       <tr><td>-a</td><td class="f" data-en="f">ж</td><td class="pt">a mesa, a casa, a rua</td></tr>
@@ -3413,7 +3478,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="The plural itself works much as in English: nine times out of ten you add &lt;b&gt;-s&lt;/b&gt; and you are done. Two things are new. The article changes along with the noun, so the plural is audible one word &lt;b&gt;before&lt;/b&gt; the noun is. And a few endings do not take &lt;b&gt;-s&lt;/b&gt; at all &mdash; they rebuild the end of the word.">Множественное число в португальском проще русского: падежей нет, и в девяти случаях из десяти достаточно добавить <b>-s</b>. Артикль меняется вместе со словом — и по нему множественное слышно раньше, чем по самому слову.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th></th><th data-en="masculine">мужской</th><th data-en="feminine">женский</th></tr>
       <tr><td data-en="definite">определённый</td><td class="pt"><span class="m">os</span> livros</td><td class="pt"><span class="f">as</span> mesas</td></tr>
       <tr><td data-en="indefinite">неопределённый</td><td class="pt"><span class="m">uns</span> livros</td><td class="pt"><span class="f">umas</span> mesas</td></tr>
@@ -3423,7 +3488,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="What happens to the noun itself is decided by its last letter &mdash; the same way stress was decided in topic 0.2:">Что делать с самим словом, решает его последняя буква — как и с ударением в теме 0.2:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Ends in">Кончается на</th><th data-en="What to do">Что делать</th><th data-en="Example">Пример</th></tr>
       <tr><td data-en="a vowel">гласную</td><td>+ s</td><td class="pt">casa → casas</td></tr>
       <tr><td>-r, -z</td><td>+ es</td><td class="pt">flor → flores, luz → luzes</td></tr>
@@ -3443,7 +3508,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="And the heart of the topic &mdash; words in &lt;b&gt;-ão&lt;/b&gt;. There are three groups, and which group a word is in cannot be read off the spelling: it is a fact about the word, like gender.">И главное место темы — слова на <b>-ão</b>. Их три группы, и группу видно не по написанию, а по слову:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Group">Группа</th><th data-en="How many">Сколько слов</th><th data-en="Examples">Примеры</th></tr>
       <tr><td class="pt">-ões</td><td data-en="the vast majority">подавляющее большинство</td><td class="pt">lição → lições<br>estação → estações<br>coração → corações<br>avião → aviões</td></tr>
       <tr><td class="pt">-ães</td><td data-en="a handful">горстка</td><td class="pt">pão → pães<br>cão → cães<br>alemão → alemães</td></tr>
@@ -3624,7 +3689,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="From this topic on, colour coding is used in the course: &lt;span class='se'&gt;ser&lt;/span&gt; is always ochre, &lt;span class='es'&gt;estar&lt;/span&gt; is always blue. You’ll keep seeing these colours in every topic where the two verbs meet.">С этой темы в курсе появляется цвет: <span class="se">ser</span> всегда охристый, <span class="es">estar</span> всегда синий. Дальше он будет всплывать во всех темах, где эти два глагола сталкиваются.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ser:presente" data-en="Form">Форма</th><th data-en="Translation">Перевод</th></tr>
       <tr><td class="pt">eu</td><td class="pt se">sou</td><td data-en="I am">я есть</td></tr>
       <tr><td class="pt">tu</td><td class="pt se">és</td><td data-en="you are">ты есть</td></tr>
@@ -3643,7 +3708,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Now the key part: &lt;b&gt;when to use ser&lt;/b&gt;. Five cases, and they’re all about the same thing — what doesn’t change.">Теперь главное: <b>когда именно ser</b>. Пять случаев, и все они об одном — о том, что не меняется.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Use">Случай</th><th data-en="Example">Пример</th></tr>
       <tr><td data-en="who or what something is">кто или что это</td><td class="pt">Isto <span class="se">é</span> um livro.</td></tr>
       <tr><td data-en="profession and occupation">профессия и занятие</td><td class="pt">A Ana <span class="se">é</span> professora.</td></tr>
@@ -3828,7 +3893,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="There’s a clue in where &lt;span class='es'&gt;estar&lt;/span&gt; comes from: the Latin &lt;i&gt;stare&lt;/i&gt; — ‘to stand’. That gives the core meaning: &lt;b&gt;standing here right now&lt;/b&gt;. Where something is, how someone feels, what’s open and what’s closed — all of that is &lt;span class='es'&gt;estar&lt;/span&gt;.">У <span class="es">estar</span> есть подсказка в самом происхождении: оно из латинского <i>stare</i> — «стоять». Отсюда и смысл: <b>стоит здесь и сейчас</b>. Где предмет находится, как человек себя чувствует, что открыто, а что закрыто — всё это <span class="es">estar</span>.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="estar:presente" data-en="Form">Форма</th><th data-en="Translation">Перевод</th></tr>
       <tr><td class="pt">eu</td><td class="pt es">estou</td><td data-en="I am (state / location)">я нахожусь</td></tr>
       <tr><td class="pt">tu</td><td class="pt es">estás</td><td data-en="you are (state / location)">ты находишься</td></tr>
@@ -3841,7 +3906,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="When to use &lt;span class='es'&gt;estar&lt;/span&gt;:">Когда <span class="es">estar</span>:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Use">Случай</th><th data-en="Example">Пример</th></tr>
       <tr><td data-en="where an object is">где находится предмет</td><td class="pt">O livro <span class="es">está</span> na mesa.</td></tr>
       <tr><td data-en="where a person is">где находится человек</td><td class="pt"><span class="es">Estou</span> em casa.</td></tr>
@@ -4109,7 +4174,7 @@ var APP_VERSION = "2026-12-03.2";
     </div>
     <div class="quiz-actions">
       <button class="btn btn-check" type="button" data-en="Verificar · Check">Verificar · Проверить</button>
-      <button class="btn btn-hint" type="button" data-en="To the text">К тексту</button>
+      <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
@@ -4145,7 +4210,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Here’s the distinction that actually works:">Работает другое различение:</p>
 
-    <div class="pair-grid">
+    <div data-cheat class="pair-grid">
       <div class="pair-cell ser">
         <div class="p-title" data-en="Ser — what something is">Ser — что это такое</div>
         <div class="p-big">é</div>
@@ -4184,7 +4249,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Now here’s the best part. The same adjective with the two verbs gives &lt;b&gt;two different meanings&lt;/b&gt;, and both are right:">А теперь самое интересное. Одно и то же прилагательное с двумя глаголами даёт <b>два разных смысла</b>, и оба верны:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="With &lt;span class='se'&gt;ser&lt;/span&gt;">Со <span class="se">ser</span></th><th data-en="With &lt;span class='es'&gt;estar&lt;/span&gt;">С <span class="es">estar</span></th></tr>
       <tr><td class="pt" data-en="&lt;span class='se'&gt;é&lt;/span&gt; bonita&lt;br&gt;&lt;span style='font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)'&gt;pretty — that’s just how she is&lt;/span&gt;"><span class="se">é</span> bonita<br><span style="font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)">красивая — такая она и есть</span></td><td class="pt" data-en="&lt;span class='es'&gt;está&lt;/span&gt; bonita&lt;br&gt;&lt;span style='font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)'&gt;looking lovely today&lt;/span&gt;"><span class="es">está</span> bonita<br><span style="font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)">сегодня хорошо выглядит</span></td></tr>
       <tr><td class="pt" data-en="&lt;span class='se'&gt;é&lt;/span&gt; doente&lt;br&gt;&lt;span style='font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)'&gt;sickly, chronically ill&lt;/span&gt;"><span class="se">é</span> doente<br><span style="font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)">болезненный, хронически болен</span></td><td class="pt" data-en="&lt;span class='es'&gt;está&lt;/span&gt; doente&lt;br&gt;&lt;span style='font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)'&gt;has fallen ill, is ill right now&lt;/span&gt;"><span class="es">está</span> doente<br><span style="font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)">заболел, сейчас болеет</span></td></tr>
@@ -4375,7 +4440,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Pronouns look harmless, yet they hide something English doesn’t do: &lt;b&gt;politeness here is expressed through the third person&lt;/b&gt;. Portuguese has no separate polite ‘you’ form — instead, you speak to the person in front of you as if they were nearby, not right there.">Местоимения выглядят безобидно, но за ними стоит вещь, которой в русском нет: <b>вежливость здесь выражается третьим лицом</b>. Отдельного «вы», как русское «Вы придёте», в португальском не существует — вместо него говорят о собеседнике так, будто он рядом, но не здесь.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-en="Pronoun">Местоимение</th><th class="se" data-conj="ser:presente">ser</th><th class="es" data-conj="estar:presente">estar</th></tr>
       <tr data-p="0"><td data-en="I">я</td><td class="pt">eu</td><td class="pt se">sou</td><td class="pt es">estou</td></tr>
       <tr data-p="1"><td data-en="you (informal)">ты</td><td class="pt">tu</td><td class="pt se">és</td><td class="pt es">estás</td></tr>
@@ -4390,7 +4455,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Now for the main thing — &lt;b&gt;how to address someone in Portugal&lt;/b&gt;. The choice here isn’t grammatical, it’s social, and a mistake stands out straight away.">Теперь главное — <b>как обращаться к человеку в Португалии</b>. Выбор тут не грамматический, а социальный, и ошибка слышна сразу.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Who">К кому</th><th data-en="How">Как</th><th data-en="Example">Пример</th></tr>
       <tr><td data-en="friends, family, peers, children">друзья, семья, ровесники, дети</td><td class="pt">tu</td><td class="pt">Como <span class="es">estás</span>?</td></tr>
       <tr><td data-en="stranger, someone older, official">незнакомый, старший, официальное лицо</td><td class="pt">o senhor / a senhora</td><td class="pt">Como <span class="es">está</span>?</td></tr>
@@ -4616,7 +4681,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Adjectives fall into two groups: &lt;b&gt;those that change form for gender&lt;/b&gt; and &lt;b&gt;those that stay the same for both genders&lt;/b&gt;. You can tell by the last letter:">Прилагательные делятся на две группы: <b>меняющие форму по роду</b> и <b>одинаковые для обоих родов</b>. Определяется по последней букве:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Ends in">Кончается на</th><th class="m" data-en="masc.">муж.</th><th class="f" data-en="fem.">жен.</th></tr>
       <tr><td data-en="&lt;b&gt;-o&lt;/b&gt; → changes"><b>-o</b> → меняется</td><td class="pt m">bonito</td><td class="pt f">bonita</td></tr>
       <tr><td data-en="&lt;b&gt;-or&lt;/b&gt; → plus -a"><b>-or</b> → плюс -a</td><td class="pt m">trabalhador</td><td class="pt f">trabalhadora</td></tr>
@@ -4627,7 +4692,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="The plural doesn’t need a separate rule — it comes straight from topic 0.6, because adjectives behave just like nouns:">Множественное число берётся не из отдельного правила, а из темы 0.6 — прилагательное ведёт себя как существительное:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Singular">Одно</th><th data-en="Plural">Много</th></tr>
       <tr><td class="pt">bonito, bonita</td><td class="pt">bonitos, bonitas</td></tr>
       <tr><td class="pt">alegre, forte</td><td class="pt">alegres, fortes</td></tr>
@@ -4843,7 +4908,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Possession in Portuguese works the same way as in English: it uses a single verb, &lt;span class='pt'&gt;ter&lt;/span&gt; (‘to have’), and the subject is the &lt;b&gt;owner&lt;/b&gt;.">Русское «у меня есть книга» обходится без глагола «иметь»: есть книга — и всё. Португальский устроен как английский: владение выражается обычным глаголом <span class="pt">ter</span>, и подлежащее в нём — <b>владелец</b>.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ter:presente">Ter</th><th data-en="Example">Пример</th></tr>
       <tr><td>eu</td><td class="pt">tenho</td><td class="pt">Tenho um gato.</td></tr>
       <tr><td>tu</td><td class="pt">tens</td><td class="pt">Tens tempo?</td></tr>
@@ -4862,7 +4927,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Next comes the part that trips English speakers up most. Portuguese expresses a whole set of states with &lt;span class='pt'&gt;ter&lt;/span&gt; — literally ‘to have hunger’, ‘to have sleep’, ‘to have reason’:">Дальше начинается место, где русский сбивается сильнее всего. Целый ряд состояний португальский выражает через <span class="pt">ter</span> — то есть «имеет голод», «имеет сон», «имеет правоту»:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Portuguese">Португальский</th><th data-en="Literally">Буквально</th><th data-en="In English">По-русски</th></tr>
       <tr><td class="pt">Tenho fome.</td><td data-en="I have hunger">имею голод</td><td data-en="I’m hungry">я голоден</td></tr>
       <tr><td class="pt">Tenho sede.</td><td data-en="I have thirst">имею жажду</td><td data-en="I’m thirsty">хочу пить</td></tr>
@@ -5173,7 +5238,7 @@ var APP_VERSION = "2026-12-03.2";
     </div>
     <div class="quiz-actions">
       <button class="btn btn-check" type="button" data-en="Verificar · Check">Verificar · Проверить</button>
-      <button class="btn btn-hint" type="button" data-en="To the text">К тексту</button>
+      <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
@@ -5207,7 +5272,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Let’s start with the good news. Negation in Portuguese is simpler than in English: you put &lt;span class='pt'&gt;não&lt;/span&gt; &lt;b&gt;before the verb&lt;/b&gt;, with no auxiliary like ‘do’ or ‘does’, and nothing else changes.">Начнём с хорошей новости. Отрицание в португальском устроено ровно как в русском: слово <span class="pt">não</span> ставится <b>перед глаголом</b>, и больше ничего не меняется.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Statement">Утверждение</th><th data-en="Negation">Отрицание</th></tr>
       <tr><td class="pt">Tenho tempo.</td><td class="pt"><b>Não</b> tenho tempo.</td></tr>
       <tr><td class="pt">A loja <span class="es">está</span> aberta.</td><td class="pt">A loja <b>não</b> <span class="es">está</span> aberta.</td></tr>
@@ -5218,7 +5283,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Here is where Portuguese differs sharply from English. Portuguese uses &lt;b&gt;double negation&lt;/b&gt;: if a sentence has ‘nothing’, ‘nobody’, or ‘never’, &lt;span class='pt'&gt;não&lt;/span&gt; still stays in place:">А вот дальше начинается то, чего в русском нет как правила, хотя по факту мы делаем так же. Португальское отрицание <b>двойное</b>: если в предложении есть «ничего», «никого», «никогда», <span class="pt">não</span> всё равно остаётся:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Positive">Есть</th><th data-en="Negative">Нет</th></tr>
       <tr><td class="pt" data-en="alguém — someone, anyone">alguém — кто-то</td><td class="pt" data-en="ninguém — nobody, no one">ninguém — никто</td></tr>
       <tr><td class="pt" data-en="algum — some, any">algum — какой-то</td><td class="pt" data-en="nenhum — no, none, not any">nenhum — никакой</td></tr>
@@ -5238,7 +5303,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="One pair to note separately: &lt;span class='pt'&gt;também&lt;/span&gt; / &lt;span class='pt'&gt;nem&lt;/span&gt;. Same as English (‘me too’ vs ‘me neither’), Portuguese uses a different word to agree with a negative statement:">Отдельно — пара <span class="pt">também</span> / <span class="pt">nem</span>. По-русски «тоже» годится и для «да», и для «нет»; в португальском для отрицания есть своя форма:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Remark">Реплика</th><th data-en="‘Me too’ / ‘Me neither’">«Я тоже»</th></tr>
       <tr><td class="pt">Tenho fome.</td><td class="pt">Eu <b>também</b>.</td></tr>
       <tr><td class="pt">Não tenho fome.</td><td class="pt"><b>Nem</b> eu. / Eu <b>também não</b>.</td></tr>
@@ -5442,7 +5507,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="In Portuguese, a noun almost always has an article in front of it, and a preposition often sits in front of the article. When they meet, four prepositions — &lt;span class='pt'&gt;de&lt;/span&gt;, &lt;span class='pt'&gt;em&lt;/span&gt;, &lt;span class='pt'&gt;a&lt;/span&gt;, &lt;span class='pt'&gt;por&lt;/span&gt; — &lt;b&gt;contract with the article into a single word&lt;/b&gt;. This isn’t casual spoken shorthand, it’s the standard written form: ‘de o’ is never written.">В португальском перед существительным почти всегда стоит артикль. А перед артиклем часто стоит предлог. Встречаясь, четыре предлога — <span class="pt">de</span>, <span class="pt">em</span>, <span class="pt">a</span>, <span class="pt">por</span> — с артиклем <b>слипаются в одно слово</b>, и это не разговорная небрежность, а норма письма: «de o» не пишут никогда.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Preposition">Предлог</th><th class="m">+ o &nbsp;·&nbsp; <span class="f">+ a</span></th><th class="m">+ os &nbsp;·&nbsp; <span class="f">+ as</span></th></tr>
       <tr><td class="pt" data-en="de — of, from">de — из, от, чей</td><td class="pt"><span class="m">do</span> · <span class="f">da</span></td><td class="pt"><span class="m">dos</span> · <span class="f">das</span></td></tr>
       <tr><td class="pt" data-en="em — in, on, at">em — в, на</td><td class="pt"><span class="m">no</span> · <span class="f">na</span></td><td class="pt"><span class="m">nos</span> · <span class="f">nas</span></td></tr>
@@ -5461,7 +5526,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="With the indefinite article, only &lt;span class='pt'&gt;em&lt;/span&gt; and (not always) &lt;span class='pt'&gt;de&lt;/span&gt; contract:">С неопределённым артиклем слипаются только <span class="pt">em</span> и (не всегда) <span class="pt">de</span>:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Combination">Сложение</th><th data-en="Result">Результат</th></tr>
       <tr><td class="pt">em + um / uma</td><td class="pt">num · numa</td></tr>
       <tr><td class="pt">em + uns / umas</td><td class="pt">nuns · numas</td></tr>
@@ -5678,7 +5743,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="English ‘this / that’ splits the world in two: close to me vs far from me. Portuguese splits it in three, with the middle step tied &lt;b&gt;to the person you’re talking to&lt;/b&gt;:">Русское «этот / тот» делит мир надвое: близко ко мне — далеко от меня. Португальский делит натрое, и вторая ступень привязана <b>к собеседнику</b>:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Where the thing is">Где вещь</th><th data-en="Word">Слово</th><th data-en="Place">Место</th></tr>
       <tr><td data-en="with me, in my hands">у меня, в руках</td><td class="pt">este</td><td class="pt">aqui, cá</td></tr>
       <tr><td data-en="with you, near you">у тебя, рядом с тобой</td><td class="pt">esse</td><td class="pt">aí</td></tr>
@@ -5689,7 +5754,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Each of the three agrees in gender and number — just like an adjective from topic 0.11:">Каждое из трёх согласуется по роду и числу — как прилагательное из темы 0.11:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Word">Слово</th><th class="m" data-en="sg. m · &lt;span class='f'&gt;f&lt;/span&gt;">ед. м · <span class="f">ж</span></th><th class="m" data-en="pl. m · &lt;span class='f'&gt;f&lt;/span&gt;">мн. м · <span class="f">ж</span></th></tr>
       <tr><td data-en="this (near me)">этот (у меня)</td><td class="pt"><span class="m">este</span> · <span class="f">esta</span></td><td class="pt"><span class="m">estes</span> · <span class="f">estas</span></td></tr>
       <tr><td data-en="that (near you)">этот (у тебя)</td><td class="pt"><span class="m">esse</span> · <span class="f">essa</span></td><td class="pt"><span class="m">esses</span> · <span class="f">essas</span></td></tr>
@@ -5917,7 +5982,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="You’ll need to memorise the numbers up to twenty as a set; after that, they build themselves.">Первый десяток и второй придётся выучить целиком, дальше числа собираются сами.</p>
 
-    <table>
+    <table data-cheat>
       <tr><td class="pt">0 zero</td><td class="pt">1 um · uma</td><td class="pt">2 dois · duas</td></tr>
       <tr><td class="pt">3 três</td><td class="pt">4 quatro</td><td class="pt">5 cinco</td></tr>
       <tr><td class="pt">6 seis</td><td class="pt">7 sete</td><td class="pt">8 oito</td></tr>
@@ -5936,7 +6001,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Tens and hundreds:">Десятки и сотни:</p>
 
-    <table>
+    <table data-cheat>
       <tr><td class="pt">30 trinta</td><td class="pt">40 quarenta</td><td class="pt">50 cinquenta</td></tr>
       <tr><td class="pt">60 sessenta</td><td class="pt">70 setenta</td><td class="pt">80 oitenta</td></tr>
       <tr><td class="pt">90 noventa</td><td class="pt">100 cem</td><td class="pt">1000 mil</td></tr>
@@ -5950,7 +6015,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="And the key thing about numbers: &lt;span class='pt'&gt;um&lt;/span&gt; and &lt;span class='pt'&gt;dois&lt;/span&gt; are the &lt;b&gt;only&lt;/b&gt; ones with a feminine form. All the others stay the same:">И главное про числа: <span class="pt">um</span> и <span class="pt">dois</span> — <b>единственные</b>, у которых есть женская форма. Все остальные не меняются:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th class="m" data-en="masc.">муж.</th><th class="f" data-en="fem.">жен.</th></tr>
       <tr><td class="pt m">um livro</td><td class="pt f">uma casa</td></tr>
       <tr><td class="pt m">dois livros</td><td class="pt f">duas casas</td></tr>
@@ -6268,7 +6333,7 @@ var APP_VERSION = "2026-12-03.2";
     </div>
     <div class="quiz-actions">
       <button class="btn btn-check" type="button" data-en="Verificar · Check">Verificar · Проверить</button>
-      <button class="btn btn-hint" type="button" data-en="To the text">К тексту</button>
+      <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
@@ -6303,7 +6368,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Take &lt;span class='pt'&gt;falar&lt;/span&gt; — ‘to speak’. The stem is &lt;span class='pt'&gt;fal-&lt;/span&gt;, and the ending attaches to it:">Возьмём <span class="pt">falar</span> — «говорить». Основа <span class="pt">fal-</span>, и к ней приклеивается окончание:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="falar:presente">Falar</th><th data-en="Translation">Перевод</th></tr>
       <tr><td class="pt">eu</td><td class="pt">falo</td><td data-en="I speak">я говорю</td></tr>
       <tr><td class="pt">tu</td><td class="pt">falas</td><td data-en="you (informal) speak">ты говоришь</td></tr>
@@ -6313,7 +6378,7 @@ var APP_VERSION = "2026-12-03.2";
     </table>
 
     <ul class="rule-list">
-      <li data-en="&lt;b&gt;Endings: &lt;span class='pt'&gt;-o, -as, -a, -amos, -am&lt;/span&gt;.&lt;/b&gt; You only have five endings to memorise; the stem never changes"><b>Окончания: <span class="pt">-o, -as, -a, -amos, -am</span>.</b> Запоминать нужно ровно пять букв на конце, основа не меняется</li>
+      <li data-cheat data-en="&lt;b&gt;Endings: &lt;span class='pt'&gt;-o, -as, -a, -amos, -am&lt;/span&gt;.&lt;/b&gt; You only have five endings to memorise; the stem never changes"><b>Окончания: <span class="pt">-o, -as, -a, -amos, -am</span>.</b> Запоминать нужно ровно пять букв на конце, основа не меняется</li>
       <li data-en="&lt;b&gt;You can drop the pronoun again.&lt;/b&gt; &lt;span class='pt'&gt;Falo português&lt;/span&gt; — ‘I speak Portuguese’; you don’t need &lt;span class='pt'&gt;eu&lt;/span&gt;, because the &lt;span class='pt'&gt;-o&lt;/span&gt; ending already says ‘I’"><b>Местоимение снова можно опустить.</b> <span class="pt">Falo português</span> — «я говорю по-португальски», <span class="pt">eu</span> не нужен, окончание <span class="pt">-o</span> уже сказало «я»</li>
       <li data-en="&lt;b&gt;Third person and polite ‘you’ share one form again.&lt;/b&gt; &lt;span class='pt'&gt;ele fala&lt;/span&gt;, &lt;span class='pt'&gt;você fala&lt;/span&gt;: the same logic as &lt;span class='se'&gt;ser&lt;/span&gt; and &lt;span class='es'&gt;estar&lt;/span&gt; in topics 0.7–0.9"><b>Третье лицо и «вы» — снова одна форма.</b> <span class="pt">ele fala</span>, <span class="pt">você fala</span>: та же логика, что у <span class="se">ser</span> и <span class="es">estar</span> из тем 0.7–0.9</li>
       <li data-en="&lt;b&gt;Every -ar verb conjugates this way&lt;/b&gt; unless it’s marked ‘irregular’. A wave of irregular -ar verbs is waiting in topics 1.3–1.4, though there aren’t many of them"><b>Так спрягается любой глагол на -ar</b>, у которого нет пометки «неправильный». Волна неправильных глаголов на -ar ждёт в темах 1.3–1.4, но их немного</li>
@@ -6509,7 +6574,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Let’s take &lt;span class='pt'&gt;comer&lt;/span&gt; — ‘to eat’ — and &lt;span class='pt'&gt;partir&lt;/span&gt; — ‘to leave; to divide’:">Возьмём <span class="pt">comer</span> — «есть» (кушать) — и <span class="pt">partir</span> — «уезжать; делить»:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="comer:presente">Comer</th><th data-conj="partir:presente">Partir</th></tr>
       <tr><td class="pt">eu</td><td class="pt">como</td><td class="pt">parto</td></tr>
       <tr><td class="pt">tu</td><td class="pt">comes</td><td class="pt">partes</td></tr>
@@ -6519,7 +6584,7 @@ var APP_VERSION = "2026-12-03.2";
     </table>
 
     <ul class="rule-list">
-      <li data-en="&lt;b&gt;-er endings: &lt;span class='pt'&gt;-o, -es, -e, -emos, -em&lt;/span&gt;.&lt;/b&gt; -ir endings: &lt;span class='pt'&gt;-o, -es, -e, -imos, -em&lt;/span&gt;"><b>Окончания -er: <span class="pt">-o, -es, -e, -emos, -em</span>.</b> Окончания -ir: <span class="pt">-o, -es, -e, -imos, -em</span></li>
+      <li data-cheat data-en="&lt;b&gt;-er endings: &lt;span class='pt'&gt;-o, -es, -e, -emos, -em&lt;/span&gt;.&lt;/b&gt; -ir endings: &lt;span class='pt'&gt;-o, -es, -e, -imos, -em&lt;/span&gt;"><b>Окончания -er: <span class="pt">-o, -es, -e, -emos, -em</span>.</b> Окончания -ir: <span class="pt">-o, -es, -e, -imos, -em</span></li>
       <li data-en="&lt;b&gt;Only one form out of five is different.&lt;/b&gt; For &lt;span class='pt'&gt;eu&lt;/span&gt; both end in &lt;span class='pt'&gt;-o&lt;/span&gt;, for &lt;span class='pt'&gt;eles&lt;/span&gt; both end in &lt;span class='pt'&gt;-em&lt;/span&gt; — every form matches except &lt;span class='pt'&gt;nós&lt;/span&gt;: &lt;span class='pt'&gt;com&lt;b&gt;e&lt;/b&gt;mos&lt;/span&gt; vs &lt;span class='pt'&gt;part&lt;b&gt;i&lt;/b&gt;mos&lt;/span&gt;"><b>Разница только в одной форме из пяти.</b> <span class="pt">eu</span> у обоих на <span class="pt">-o</span>, <span class="pt">eles</span> у обоих на <span class="pt">-em</span> — совпадают все, кроме <span class="pt">nós</span>: <span class="pt">com<b>e</b>mos</span> против <span class="pt">part<b>i</b>mos</span></li>
       <li data-en="&lt;b&gt;The third person uses the same vowel in questions and stories:&lt;/b&gt; &lt;span class='pt'&gt;com&lt;b&gt;e&lt;/b&gt;&lt;/span&gt;, &lt;span class='pt'&gt;part&lt;b&gt;e&lt;/b&gt;&lt;/span&gt; — here both conjugations match"><b>Ту же гласную несёт третье лицо в вопросах и рассказах:</b> <span class="pt">com<b>e</b></span>, <span class="pt">part<b>e</b></span> — здесь совпадают уже оба спряжения</li>
     </ul>
@@ -6713,7 +6778,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="All five follow the same pattern: the &lt;span class='pt'&gt;eu&lt;/span&gt; form is irregular, and for some, &lt;span class='pt'&gt;ele / ela / você&lt;/span&gt; is too. The other three forms usually follow the regular pattern for their conjugation.">Схема у всех пяти одна: ломается форма <span class="pt">eu</span>, у некоторых — ещё и <span class="pt">ele / ela / você</span>. Остальные три формы обычно идут по правилу своего спряжения.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ir:presente">Ir</th><th data-conj="fazer:presente">Fazer</th></tr>
       <tr><td class="pt">eu</td><td class="pt">vou</td><td class="pt">faço</td></tr>
       <tr><td class="pt">tu</td><td class="pt">vais</td><td class="pt">fazes</td></tr>
@@ -6722,7 +6787,7 @@ var APP_VERSION = "2026-12-03.2";
       <tr><td class="pt">eles / elas / vocês</td><td class="pt">vão</td><td class="pt">fazem</td></tr>
     </table>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="poder:presente">Poder</th><th data-conj="querer:presente">Querer</th></tr>
       <tr><td class="pt">eu</td><td class="pt">posso</td><td class="pt">quero</td></tr>
       <tr><td class="pt">tu</td><td class="pt">podes</td><td class="pt">queres</td></tr>
@@ -6731,7 +6796,7 @@ var APP_VERSION = "2026-12-03.2";
       <tr><td class="pt">eles / elas / vocês</td><td class="pt">podem</td><td class="pt">querem</td></tr>
     </table>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ver:presente">Ver</th><th data-en="Translation">Перевод</th></tr>
       <tr><td class="pt">eu</td><td class="pt">vejo</td><td data-en="I see">я вижу</td></tr>
       <tr><td class="pt">tu</td><td class="pt">vês</td><td data-en="you see">ты видишь</td></tr>
@@ -7003,7 +7068,7 @@ var APP_VERSION = "2026-12-03.2";
     </div>
     <div class="quiz-actions">
       <button class="btn btn-check" type="button" data-en="Verificar · Check">Verificar · Проверить</button>
-      <button class="btn btn-hint" type="button" data-en="To the text">К тексту</button>
+      <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
@@ -7034,7 +7099,7 @@ var APP_VERSION = "2026-12-03.2";
   </div>
 
   <div class="pane pane-rule active">
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="vir:presente">Vir</th><th data-conj="dar:presente">Dar</th></tr>
       <tr><td class="pt">eu</td><td class="pt">venho</td><td class="pt">dou</td></tr>
       <tr><td class="pt">tu</td><td class="pt">vens</td><td class="pt">dás</td></tr>
@@ -7043,7 +7108,7 @@ var APP_VERSION = "2026-12-03.2";
       <tr><td class="pt">eles / elas / vocês</td><td class="pt">vêm</td><td class="pt">dão</td></tr>
     </table>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="saber:presente">Saber</th><th data-conj="dizer:presente">Dizer</th></tr>
       <tr><td class="pt">eu</td><td class="pt">sei</td><td class="pt">digo</td></tr>
       <tr><td class="pt">tu</td><td class="pt">sabes</td><td class="pt">dizes</td></tr>
@@ -7052,7 +7117,7 @@ var APP_VERSION = "2026-12-03.2";
       <tr><td class="pt">eles / elas / vocês</td><td class="pt">sabem</td><td class="pt">dizem</td></tr>
     </table>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="pôr:presente">Pôr</th><th data-conj="trazer:presente">Trazer</th></tr>
       <tr><td class="pt">eu</td><td class="pt">ponho</td><td class="pt">trago</td></tr>
       <tr><td class="pt">tu</td><td class="pt">pões</td><td class="pt">trazes</td></tr>
@@ -7238,7 +7303,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="English uses separate words like ‘myself’ and ‘yourself’ (or drops them altogether, as in ‘I get up’). Portuguese uses a short pronoun that changes with each person: &lt;span class='pt'&gt;me, te, se, nos, se&lt;/span&gt;. The verb itself conjugates as usual — there is no new table of endings to learn.">Русское «-ся» приклеено к глаголу намертво: «умываюсь», «называюсь». В португальском это отдельное слово, и у каждого лица оно своё: <span class="pt">me, te, se, nos, se</span>. Глагол при этом спрягается как обычно — никакой новой таблицы окончаний учить не надо.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="chamar:presente">Chamar</th><th data-en="+ pronoun">+ местоимение</th></tr>
       <tr><td class="pt">eu</td><td class="pt">chamo</td><td class="pt">chamo-me</td></tr>
       <tr><td class="pt">tu</td><td class="pt">chamas</td><td class="pt">chamas-te</td></tr>
@@ -7255,7 +7320,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Now for the main rule. The hyphen doesn’t always stay: certain words &lt;b&gt;pull the pronoun towards them&lt;/b&gt;, so it jumps in front of the verb. When that happens, the hyphen disappears.">А теперь главное. Дефис держится не всегда: некоторые слова <b>притягивают местоимение к себе</b>, и оно перепрыгивает вперёд глагола. Дефис при этом исчезает.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Magnet before the verb">Магнит перед глаголом</th><th data-en="What you get">Как получается</th></tr>
       <tr><td data-en="negation &lt;span class='pt'&gt;não, nunca&lt;/span&gt;">отрицание <span class="pt">não, nunca</span></td><td class="pt">Não <b>me</b> chamo Ana.</td></tr>
       <tr><td data-en="question word">вопросительное слово</td><td class="pt">Como <b>te</b> chamas?</td></tr>
@@ -7436,7 +7501,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="The formula is short: conjugate &lt;span class='pt'&gt;ir&lt;/span&gt; (topic 1.3) and put the second verb in the &lt;b&gt;infinitive&lt;/b&gt; — that basic dictionary form, with no endings at all.">Формула короткая: спрягаем <span class="pt">ir</span> (тема 1.3), а второй глагол ставим в <b>инфинитиве</b> — в той самой словарной форме, безо всяких окончаний.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ir:presente">Ir</th><th data-en="Example">Пример</th></tr>
       <tr><td class="pt">eu</td><td class="pt">vou</td><td class="pt">Vou comer.</td></tr>
       <tr><td class="pt">tu</td><td class="pt">vais</td><td class="pt">Vais partir.</td></tr>
@@ -7446,7 +7511,7 @@ var APP_VERSION = "2026-12-03.2";
     </table>
 
     <ul class="rule-list">
-      <li data-en="&lt;b&gt;Only &lt;span class='pt'&gt;ir&lt;/span&gt; changes.&lt;/b&gt; The second verb is never conjugated: &lt;span class='pt'&gt;vou comer&lt;/span&gt;, &lt;span class='pt'&gt;vais comer&lt;/span&gt;, &lt;span class='pt'&gt;vamos comer&lt;/span&gt; — &lt;span class='pt'&gt;comer&lt;/span&gt; stays the same everywhere"><b>Меняется только <span class="pt">ir</span>.</b> Второй глагол не спрягается никогда: <span class="pt">vou comer</span>, <span class="pt">vais comer</span>, <span class="pt">vamos comer</span> — <span class="pt">comer</span> всюду одинаков</li>
+      <li data-cheat data-en="&lt;b&gt;Only &lt;span class='pt'&gt;ir&lt;/span&gt; changes.&lt;/b&gt; The second verb is never conjugated: &lt;span class='pt'&gt;vou comer&lt;/span&gt;, &lt;span class='pt'&gt;vais comer&lt;/span&gt;, &lt;span class='pt'&gt;vamos comer&lt;/span&gt; — &lt;span class='pt'&gt;comer&lt;/span&gt; stays the same everywhere"><b>Меняется только <span class="pt">ir</span>.</b> Второй глагол не спрягается никогда: <span class="pt">vou comer</span>, <span class="pt">vais comer</span>, <span class="pt">vamos comer</span> — <span class="pt">comer</span> всюду одинаков</li>
       <li data-en="&lt;b&gt;This is the most common way to talk about the future.&lt;/b&gt; The actual future tense (&lt;span class='pt'&gt;farei&lt;/span&gt;, &lt;span class='pt'&gt;comerei&lt;/span&gt;) exists, waits in topic 3.1, and comes up noticeably less often in conversation"><b>Это самый обычный способ сказать о будущем.</b> Настоящее будущее время (<span class="pt">farei</span>, <span class="pt">comerei</span>) существует, ждёт в теме 3.1 и в разговоре встречается заметно реже</li>
       <li data-en="&lt;b&gt;&lt;span class='pt'&gt;Vamos&lt;/span&gt; + infinitive is also an invitation:&lt;/b&gt; &lt;span class='pt'&gt;Vamos comer!&lt;/span&gt; means both ‘we’re going to eat’ and ‘let’s go and eat’ — just like English ‘let’s’"><b><span class="pt">Vamos</span> + инфинитив — ещё и приглашение:</b> <span class="pt">Vamos comer!</span> значит и «мы поедим», и «пойдём поедим». Как русское «пошли»</li>
       <li data-en="&lt;b&gt;With reflexive verbs from topic 1.5,&lt;/b&gt; the pronoun attaches to the infinitive: &lt;span class='pt'&gt;vou levantar-me cedo&lt;/span&gt;. Magnets work here too: &lt;span class='pt'&gt;não me vou levantar cedo&lt;/span&gt;"><b>С возвратными глаголами из темы 1.5</b> местоимение цепляется к инфинитиву: <span class="pt">vou levantar-me cedo</span>. Магниты работают и здесь: <span class="pt">não me vou levantar cedo</span></li>
@@ -7700,7 +7765,7 @@ var APP_VERSION = "2026-12-03.2";
     <div class="qitem"><span class="qnum">12.</span> <span class="ru-hint" data-en="From the text. &lsquo;Rita puts the book on the desk&rsquo;:">Из текста. «Рита кладёт книгу на стол»:</span> <span class="pt">A Rita</span> <input class="blank" data-answer="põe" style="width:5em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"> <span class="blank-hint" data-en="(pôr)">(pôr)</span> <span class="pt">o livro na mesa.</span></div>
     <div class="quiz-actions">
       <button class="btn btn-check" type="button" data-en="Verificar · Check">Verificar · Проверить</button>
-      <button class="btn btn-hint" type="button" data-en="To the text">К тексту</button>
+      <button class="btn btn-hint" type="button" data-en="Hint">Подсказка</button>
       <button class="btn btn-reveal" type="button" data-en="Show answers">Показать ответы</button>
       <span class="quiz-result" aria-live="polite"></span>
     </div>
@@ -7733,7 +7798,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Just as English distinguishes ‘I work’ (in general, a job) from ‘I’m working’ (right now), Portuguese uses &lt;b&gt;two different phrases&lt;/b&gt; — and you mustn’t mix them up.">В русском «я работаю» значит и «работаю вообще» (профессия), и «работаю прямо сейчас» — различает контекст. В португальском это <b>две разные фразы</b>, и путать их нельзя.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="What it means">Что сказано</th><th data-en="How it sounds">Как звучит</th></tr>
       <tr><td data-en="in general, usually">вообще, обычно</td><td class="pt">Trabalho num café.</td></tr>
       <tr><td data-en="right now">прямо сейчас</td><td class="pt"><span class="es">Estou</span> a trabalhar.</td></tr>
@@ -7741,7 +7806,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="The formula: &lt;span class='es'&gt;estar&lt;/span&gt; from topic 0.8 + the preposition &lt;span class='pt'&gt;a&lt;/span&gt; + infinitive. Only &lt;span class='es'&gt;estar&lt;/span&gt; changes.">Формула: <span class="es">estar</span> из темы 0.8 + предлог <span class="pt">a</span> + инфинитив. Меняется только <span class="es">estar</span>.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="estar:presente">Estar</th><th data-en="+ a + infinitive">+ a + инфинитив</th></tr>
       <tr><td class="pt">eu</td><td class="pt es">estou</td><td class="pt">estou a comer</td></tr>
       <tr><td class="pt">tu</td><td class="pt es">estás</td><td class="pt">estás a comer</td></tr>
@@ -7930,7 +7995,7 @@ var APP_VERSION = "2026-12-03.2";
       <p data-en="It’s easy to trip up here: both a man and a woman say &lt;span class='pt'&gt;a minha casa&lt;/span&gt;. &lt;span class='pt'&gt;minha&lt;/span&gt; is feminine because &lt;span class='pt'&gt;casa&lt;/span&gt; is feminine — not because a woman is speaking.">Но легко сбиться: <span class="pt">a minha casa</span> говорит и мужчина, и женщина. <span class="pt">minha</span> здесь женского рода потому, что <span class="pt">casa</span> женского, а вовсе не потому, что говорит женщина.</p>
     </div>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Whose">Чьё</th><th class="m" data-en="masc.">муж.</th><th class="f" data-en="fem.">жен.</th></tr>
       <tr><td data-en="my">мой</td><td class="pt m">o meu</td><td class="pt f">a minha</td></tr>
       <tr><td data-en="your (tu)">твой</td><td class="pt m">o teu</td><td class="pt f">a tua</td></tr>
@@ -7940,7 +8005,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="In the plural, each one adds &lt;span class='pt'&gt;-s&lt;/span&gt; — and so does the article:">Во множественном числе к каждому добавляется <span class="pt">-s</span> — и к артиклю тоже:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th class="m" data-en="masc. pl.">муж. мн.</th><th class="f" data-en="fem. pl.">жен. мн.</th></tr>
       <tr><td class="pt m">os meus livros</td><td class="pt f">as minhas casas</td></tr>
       <tr><td class="pt m">os teus amigos</td><td class="pt f">as tuas chaves</td></tr>
@@ -8129,7 +8194,7 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="Word order is simple: question word first, then everything else like a normal sentence. The subject and verb &lt;b&gt;don’t swap places&lt;/b&gt; — in that respect, Portuguese is simpler than English.">Порядок слов простой: вопросительное слово вперёд, дальше всё как в обычной фразе. Подлежащее и глагол местами <b>не меняются</b> — в этом португальский проще английского.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Word">Слово</th><th data-en="Example">Пример</th></tr>
       <tr><td class="pt">o quê</td><td class="pt">O que fazes?</td></tr>
       <tr><td class="pt">quem</td><td class="pt">Quem é aquele homem?</td></tr>
@@ -8152,7 +8217,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Two places where mistakes happen most often.">Два места, где ошибаются чаще всего.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Position">Порядок</th><th data-en="How it’s written">Как пишется</th></tr>
       <tr><td data-en="at the start of a question">в начале вопроса</td><td class="pt"><b>Porque</b> não vens?</td></tr>
       <tr><td data-en="on its own or at the end">отдельно или в конце</td><td class="pt">Não vens? <b>Porquê</b>?</td></tr>
@@ -8333,14 +8398,14 @@ var APP_VERSION = "2026-12-03.2";
   <div class="pane pane-rule active">
     <p data-en="English translation is no help here: both &lt;span class='pt'&gt;por&lt;/span&gt; and &lt;span class='pt'&gt;para&lt;/span&gt; can turn into ‘for’, ‘by’, or ‘through’. So instead of memorising translations, remember &lt;b&gt;which way each one looks&lt;/b&gt;.">Русский перевод тут бесполезен: и <span class="pt">por</span>, и <span class="pt">para</span> становятся то «за», то «для», то «по». Поэтому запоминать надо не перевод, а <b>направление взгляда</b>.</p>
 
-    <div class="contrast">
+    <div data-cheat class="contrast">
       <div class="label" data-en="An arrow forward and an arrow back">Стрелка вперёд и стрелка назад</div>
       <p data-en="&lt;span class='pt'&gt;&lt;b&gt;para&lt;/b&gt;&lt;/span&gt; looks &lt;b&gt;forward&lt;/b&gt;: where we’re going, why we’re doing it, who we’re giving it to, and by when. Ahead is the goal."><span class="pt"><b>para</b></span> смотрит <b>вперёд</b>: куда идём, зачем делаем, кому даём, к какому сроку. Впереди — цель.</p>
       <p data-en="&lt;span class='pt'&gt;&lt;b&gt;por&lt;/b&gt;&lt;/span&gt; looks &lt;b&gt;back or through&lt;/b&gt;: what caused it, what we paid for, what we went through. Behind is the cause or the route."><span class="pt"><b>por</b></span> смотрит <b>назад или насквозь</b>: из-за чего произошло, за что заплатили, через что прошли. Позади — причина или путь.</p>
       <p data-en="Quick check: “Is the goal ahead?” — &lt;span class='pt'&gt;para&lt;/span&gt;. “Is the cause behind, or a path through?” — &lt;span class='pt'&gt;por&lt;/span&gt;.">Проверочный вопрос: «цель впереди?» — <span class="pt">para</span>. «Причина позади или дорога насквозь?» — <span class="pt">por</span>.</p>
     </div>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Meaning">Смысл</th><th data-en="Example">Пример</th></tr>
       <tr><td data-en="where to (end point)">куда (конечная точка)</td><td class="pt">Vou <b>para</b> Lisboa.</td></tr>
       <tr><td data-en="what for (purpose)">зачем (цель)</td><td class="pt">Estudo <b>para</b> o exame.</td></tr>
@@ -8348,7 +8413,7 @@ var APP_VERSION = "2026-12-03.2";
       <tr><td data-en="by what deadline">к какому сроку</td><td class="pt">A carta é <b>para</b> amanhã.</td></tr>
     </table>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Meaning">Смысл</th><th data-en="Example">Пример</th></tr>
       <tr><td data-en="because of what (cause)">из-за чего (причина)</td><td class="pt">Obrigado <b>por</b> tudo.</td></tr>
       <tr><td data-en="in return for (exchange, price)">за что (обмен, цена)</td><td class="pt">Pago dez euros <b>por</b> este livro.</td></tr>
@@ -8533,7 +8598,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="It’s built just like the present: drop &lt;b&gt;-ar&lt;/b&gt;/&lt;b&gt;-er&lt;/b&gt;/&lt;b&gt;-ir&lt;/b&gt; and attach the person ending. Only the endings are different.">Строится он ровно как настоящее: убрать <b>-ar</b>/<b>-er</b>/<b>-ir</b> и приклеить окончание лица. Только окончания другие.</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="falar:preterito">Falar</th><th data-en="Translation">Перевод</th></tr>
       <tr><td class="pt">eu</td><td class="pt">falei</td><td data-en="I spoke">я поговорил</td></tr>
       <tr><td class="pt">tu</td><td class="pt">falaste</td><td data-en="you spoke (tu)">ты поговорил</td></tr>
@@ -8551,7 +8616,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="For &lt;b&gt;-er&lt;/b&gt; and &lt;b&gt;-ir&lt;/b&gt;, the endings almost match — only two out of five persons differ:">У <b>-er</b> и <b>-ir</b> окончания почти совпадают — расходятся только два лица из пяти:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="comer:preterito">Comer</th><th data-conj="partir:preterito">Partir</th></tr>
       <tr><td class="pt">eu</td><td class="pt">comi</td><td class="pt">parti</td></tr>
       <tr><td class="pt">tu</td><td class="pt">comeste</td><td class="pt">partiste</td></tr>
@@ -8574,7 +8639,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Three common &lt;b&gt;-ar&lt;/b&gt; verbs change their spelling in the &lt;span class='pt'&gt;eu&lt;/span&gt; form. The stem sound stays the same; only the spelling changes — because before &lt;span class='pt'&gt;e&lt;/span&gt;, the letters &lt;span class='pt'&gt;c&lt;/span&gt; and &lt;span class='pt'&gt;g&lt;/span&gt; would be pronounced differently:">Три частых глагола на <b>-ar</b> в форме <span class="pt">eu</span> меняют написание. Звук основы остаётся тот же, меняется только запись — потому что перед <span class="pt">e</span> буквы <span class="pt">c</span> и <span class="pt">g</span> читались бы иначе:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Infinitive">Инфинитив</th><th data-en="Would be">Вышло бы</th><th data-en="Written as">Пишется</th></tr>
       <tr><td class="pt">chegar</td><td>chegei</td><td class="pt">cheguei</td></tr>
       <tr><td class="pt">ficar</td><td>ficei</td><td class="pt">fiquei</td></tr>
@@ -8763,7 +8828,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="The pattern is simple. Take the &lt;span class='pt'&gt;eu&lt;/span&gt; form and drop its final vowel — that gives you the past stem. Three endings attach to it, the same for all of them:">Схема простая. Возьми форму <span class="pt">eu</span>, отрежь от неё последнюю гласную — получишь основу прошедшего. К ней приклеиваются три окончания, одни и те же у всех:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-en="Ending">Окончание</th><th data-en="Example">Пример</th></tr>
       <tr><td class="pt">tu</td><td class="pt">-este</td><td class="pt">tiveste</td></tr>
       <tr><td class="pt">nós</td><td class="pt">-emos</td><td class="pt">tivemos</td></tr>
@@ -8772,7 +8837,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="That leaves &lt;span class='pt'&gt;ele / ela / você&lt;/span&gt;. It is built from the same stem too, though in some verbs the stem vowel changes — &lt;span class='pt'&gt;i&lt;/span&gt; becomes &lt;span class='pt'&gt;e&lt;/span&gt;, and &lt;span class='pt'&gt;u&lt;/span&gt; becomes &lt;span class='pt'&gt;ô&lt;/span&gt;:">Остаётся <span class="pt">ele / ela / você</span>. Оно тоже строится от той же основы, но у части глаголов гласная в ней меняется — <span class="pt">i</span> становится <span class="pt">e</span>, <span class="pt">u</span> становится <span class="pt">ô</span>:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ter:preterito">Ter</th><th data-conj="fazer:preterito">Fazer</th></tr>
       <tr><td class="pt">eu</td><td class="pt">tive</td><td class="pt">fiz</td></tr>
       <tr><td class="pt">tu</td><td class="pt">tiveste</td><td class="pt">fizeste</td></tr>
@@ -8798,7 +8863,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Here is the &lt;span class='pt'&gt;eu&lt;/span&gt; form for the remaining six — everything else is built from it:">Вот форма <span class="pt">eu</span> у остальных шести — по ней собирается всё остальное:</p>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Infinitive">Инфинитив</th><th>eu</th><th>ele / ela / você</th></tr>
       <tr><td class="pt">querer</td><td class="pt">quis</td><td class="pt">quis</td></tr>
       <tr><td class="pt">poder</td><td class="pt">pude</td><td class="pt">pôde</td></tr>
@@ -8816,7 +8881,7 @@ var APP_VERSION = "2026-12-03.2";
       <p data-en="&lt;span class='pt'&gt;Fui ao Porto&lt;/span&gt; — ‘I went to Porto’ (movement, a destination). &lt;span class='pt'&gt;Fui professor&lt;/span&gt; — ‘I was a teacher’ (a quality or role). The clue is simple: &lt;b&gt;if there’s a preposition of direction, it’s &lt;span class='pt'&gt;ir&lt;/span&gt;&lt;/b&gt;; without one, it’s &lt;span class='se'&gt;ser&lt;/span&gt;."><span class="pt">Fui ao Porto</span> — «я съездил в Порту» (движение, есть куда). <span class="pt">Fui professor</span> — «я был преподавателем» (свойство, есть кем). Подсказка простая: <b>есть предлог направления — это <span class="pt">ir</span></b>, а без него остаётся <span class="se">ser</span>.</p>
     </div>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ser:preterito">Ser</th><th data-conj="ir:preterito">Ir</th></tr>
       <tr><td class="pt">eu</td><td class="pt">fui</td><td class="pt">fui</td></tr>
       <tr><td class="pt">tu</td><td class="pt">foste</td><td class="pt">foste</td></tr>
@@ -9026,7 +9091,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="There are only two sets of endings, and this is the first tense in the course where &lt;b&gt;-er and -ir are completely identical&lt;/b&gt;:">Окончаний всего два набора, и это первое время в курсе, где <b>-er и -ir не различаются вовсе</b>:</p>
 
-    <table data-conj="skip">
+    <table data-cheat data-conj="skip">
       <tr><th data-en="Person">Лицо</th><th>-ar</th><th>-er / -ir</th></tr>
       <tr><td class="pt">eu</td><td class="pt">-ava</td><td class="pt">-ia</td></tr>
       <tr><td class="pt">tu</td><td class="pt">-avas</td><td class="pt">-ias</td></tr>
@@ -9061,7 +9126,7 @@ var APP_VERSION = "2026-12-03.2";
       <p data-en="Even &lt;span class='es'&gt;estar&lt;/span&gt; is regular here: &lt;span class='pt'&gt;estava&lt;/span&gt;. And &lt;span class='pt'&gt;haver&lt;/span&gt; is too: &lt;span class='pt'&gt;havia&lt;/span&gt; — ‘there was, there were’, the past of &lt;span class='pt'&gt;há&lt;/span&gt;.">Даже <span class="es">estar</span> здесь правильный: <span class="pt">estava</span>. И <span class="pt">haver</span> тоже: <span class="pt">havia</span> — «было, имелось», прошедшее от <span class="pt">há</span>.</p>
     </div>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="ser:imperfeito">Ser</th><th data-conj="ter:imperfeito">Ter</th></tr>
       <tr><td class="pt">eu</td><td class="pt">era</td><td class="pt">tinha</td></tr>
       <tr><td class="pt">tu</td><td class="pt">eras</td><td class="pt">tinhas</td></tr>
@@ -9070,7 +9135,7 @@ var APP_VERSION = "2026-12-03.2";
       <tr><td class="pt">eles / elas / vocês</td><td class="pt">eram</td><td class="pt">tinham</td></tr>
     </table>
 
-    <table>
+    <table data-cheat>
       <tr><th data-en="Person">Лицо</th><th data-conj="vir:imperfeito">Vir</th><th data-conj="pôr:imperfeito">Pôr</th></tr>
       <tr><td class="pt">eu</td><td class="pt">vinha</td><td class="pt">punha</td></tr>
       <tr><td class="pt">tu</td><td class="pt">vinhas</td><td class="pt">punhas</td></tr>
@@ -9286,7 +9351,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="An on-the-spot check — &lt;b&gt;two questions&lt;/b&gt;. Ask the sentence these, and the tense chooses itself:">Проверка на месте — <b>два вопроса</b>. Задай их фразе, и время выберется само:</p>
 
-    <ul class="rule-list">
+    <ul data-cheat class="rule-list">
       <li data-en="&lt;b&gt;“What happened?”&lt;/b&gt; — if the sentence answers this question, use &lt;span class='pt'&gt;perfeito&lt;/span&gt;. A span with edges: &lt;span class='pt'&gt;cheguei, comi, foi, disse&lt;/span&gt;"><b>«Что произошло?»</b> — если фраза отвечает на этот вопрос, ставь <span class="pt">perfeito</span>. Отрезок с краями: <span class="pt">cheguei, comi, foi, disse</span></li>
       <li data-en="&lt;b&gt;“What was it like?”&lt;/b&gt; — if the sentence answers this one, use &lt;span class='pt'&gt;imperfeito&lt;/span&gt;. A frame with no edges: &lt;span class='pt'&gt;estava, havia, tinha, era&lt;/span&gt;"><b>«А как там было?»</b> — если фраза отвечает на этот, ставь <span class="pt">imperfeito</span>. Рамка без краёв: <span class="pt">estava, havia, tinha, era</span></li>
       <li data-en="&lt;b&gt;Don’t ask “would English say ‘did’ or ‘was doing’?”&lt;/b&gt; — that’s an English reflex, and it’s the very thing that causes that fourth mistake out of four"><b>Не спрашивай «завершено ли действие»</b> — это русский вопрос, и именно он даёт ту самую четвёртую ошибку из четырёх</li>
@@ -9294,7 +9359,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="The most common pattern in the language is when both tenses meet in the same sentence: the frame sits in the imperfeito, and the event breaks in using the perfeito.">Самая частая конструкция языка — когда оба времени встречаются в одной фразе: рамка стоит в имперфекте, событие врывается в перфекте.</p>
 
-    <table data-conj="skip">
+    <table data-cheat data-conj="skip">
       <tr><th data-en="Frame (imperfeito)">Рамка (imperfeito)</th><th data-en="Event (perfeito)">Событие (perfeito)</th></tr>
       <tr><td class="pt">Estava a comer</td><td class="pt">quando o João chegou</td></tr>
       <tr><td class="pt">Enquanto eu esperava</td><td class="pt">o telefone tocou</td></tr>
@@ -9321,7 +9386,7 @@ var APP_VERSION = "2026-12-03.2";
 
     <p data-en="Signal words help, but they don’t decide for you: they only show where the speaker is looking.">Слова-маячки помогают, но не решают: они лишь показывают, куда автор смотрит.</p>
 
-    <table data-conj="skip">
+    <table data-cheat data-conj="skip">
       <tr><th data-en="Points to imperfeito">К имперфекту</th><th data-en="Points to perfeito">К перфекту</th></tr>
       <tr><td class="pt">sempre, nunca</td><td class="pt">ontem, anteontem</td></tr>
       <tr><td class="pt">todos os dias</td><td class="pt">de repente</td></tr>
@@ -10123,6 +10188,7 @@ var APP_VERSION = "2026-12-03.2";
     relabelChrome();
     renderBairro();
     if(SH){ SH.h.trs = null; shRender(); }
+    relabelHints();
   }
 
   // Подписи в атрибутах (title, aria-label): data-en переписывает только
@@ -10595,7 +10661,7 @@ var APP_VERSION = "2026-12-03.2";
     var r = loadRev(), was = revClosed(id, r);
     if(!r[id]) r[id] = {};
     var prev = r[id][part] || {};
-    if(part === "quiz") r[id].quiz = { done: val.done || !!prev.done, pct: val.pct, ts: Date.now() };
+    if(part === "quiz") r[id].quiz = { done: val.done || !!prev.done, pct: val.pct, hinted: val.hinted || 0, ts: Date.now() };
     else r[id].dlg = { lvl: Math.max(val.lvl, prev.lvl || 0), runs: (prev.runs || 0) + 1, ts: Date.now() };
     saveRev(r);
     revJustClosed = (!was && revClosed(id, r)) ? id : null;
@@ -13783,10 +13849,15 @@ var APP_VERSION = "2026-12-03.2";
       }
       line.classList.add("bad"); line.classList.remove("ok");
       if(!dgRun.missed){ dgRun.missed = true; dgRun.wrong++; }
-      dgFeed(L("Не то. Слова все нужные — другой порядок.",
-                "Not quite. The words are all right — the order is not."), false);
+      // Лестница 3.12: сначала место ошибки (пропуск / порядок) и вторая
+      // попытка, «Показать ответ» — только после второй неудачи.
+      if(box._last !== buildValue(box)){ box._tries = (box._tries || 0) + 1; box._last = buildValue(box); }
+      var dres = buildDiff(box);
+      applyBuildMarks(box, dres);
+      dgFeed(escapeHtml(L("Не то. ", "Not quite. ") + buildDiffText(dres) +
+             (box._tries < 2 ? " " + L("Поправь и проверь ещё раз.", "Fix it and check again.") : "")), false);
       dgActs('<button type="button" class="btn btn-check" data-dg="check">'+L("Проверить","Check")+'</button>' +
-             '<button type="button" class="btn btn-reveal" data-dg="reveal">'+L("Показать ответ","Show the answer")+'</button>');
+             (box._tries >= 2 ? '<button type="button" class="btn btn-reveal" data-dg="reveal">'+L("Показать ответ","Show the answer")+'</button>' : ""));
       return;
     }
     if(action === "reveal"){
@@ -13848,6 +13919,7 @@ var APP_VERSION = "2026-12-03.2";
       if(!w) return;
       var placeholder = line.querySelector(".qbuild-empty");
       if(placeholder) placeholder.remove();
+      clearBuildMarks(box);
       if(w.parentElement === bank) line.appendChild(w); else bank.appendChild(w);
       line.classList.remove("ok","bad");
       renderBuildEmpty(box);
@@ -14331,7 +14403,9 @@ var APP_VERSION = "2026-12-03.2";
         c.appendChild(partEl("p", "part-msg", L("В банке два лишних слова.","Two of the words in the bank are extra.")));
         var a2 = partEl("div", "part-acts");
         a2.appendChild(partBtn(L("Проверить","Check"), "check", "go"));
-        a2.appendChild(partBtn(L("Показать ответ","Show the answer"), "reveal", "quiet"));
+        var rvb = partBtn(L("Показать ответ","Show the answer"), "reveal", "quiet");
+        rvb.style.display = "none";   // лестница 3.12: появится после второй неверной сборки
+        a2.appendChild(rvb);
         c.appendChild(a2);
         stage.appendChild(c);
         initBuild(box);
@@ -14432,8 +14506,14 @@ var APP_VERSION = "2026-12-03.2";
       if(!buildValue(box)){ partMsg(st, L("Нажимай на слова ниже.","Tap the words below.")); return; }
       if(buildOk(box)){ partDone(st, "bank"); return; }
       box.querySelector(".qbuild-line").classList.add("bad");
-      partMsg(st, L("Не то. Проверь порядок — и помни, что два слова лишние.",
-                    "Not quite. Check the order — and remember two words are extra."));
+      // Лестница 3.12: место ошибки и вторая попытка, ответ — после второй.
+      if(box._last !== buildValue(box)){ box._tries = (box._tries || 0) + 1; box._last = buildValue(box); }
+      var pres = buildDiff(box);
+      applyBuildMarks(box, pres);
+      partMsg(st, L("Не то. ", "Not quite. ") + buildDiffText(pres) + " " +
+        L("Два слова в банке лишние.", "Two of the words in the bank are extra."));
+      var prv = st.stage.querySelector('.part-btn[data-part="reveal"]');
+      if(prv && box._tries >= 2) prv.style.display = "";
       return;
     }
     var inp = st.stage.querySelector(".part-input");
@@ -15104,9 +15184,33 @@ var APP_VERSION = "2026-12-03.2";
     });
   }
 
+  /* ================= ЛЕСТНИЦА ПОДСКАЗОК (3.12) =================
+     Решение ученика 3.12: в заданиях он забывает правило и уходит на Regra,
+     а в сборке пропустил «o» и сразу увидел ответ. Порядок теперь такой:
+     вспомнить сам → опора → ответ (активное вспоминание, вторая попытка до
+     показа ответа). Три опоры:
+     1) шпаргалка правила — ядро темы из блоков Regra с data-cheat; кнопка
+        «Подсказка» открывает её поверх заданий (телефон — шторка снизу,
+        ≥1024 — панель справа, ≥1280 — на месте колонки слов);
+     2) банк вариантов у поля ввода — после первой неверной проверки;
+     3) подсказка места в сборке — LCS собранного и верного: пропуск,
+        лишнее слово, порядок; «Показать ответ» — только после второй.
+     Ответ, данный с опорой, засчитан как верный (в 80% тоже), но помечен
+     «с подсказкой». Сборка с опорой возвращается в очередь фраз раньше.
+     Состояние — в памяти (WeakMap на элемент задания), в прогресс темы
+     пишется только число ответов с подсказкой (hinted). */
+  var HINT = new WeakMap();
+  function hintSt(el){ var s = HINT.get(el); if(!s){ s = { tries: 0 }; HINT.set(el, s); } return s; }
+  function hintUsed(s){ return !!(s && (s.cheat || s.bank || s.diff)); }
+  function quizInputs(pane){
+    return Array.prototype.filter.call(pane.querySelectorAll("input.blank, select.mc"), function(x){ return !inShift(x); });
+  }
+  function quizBuilds(pane){
+    return Array.prototype.filter.call(pane.querySelectorAll(".qbuild"), function(x){ return !inShift(x); });
+  }
+
   function checkQuiz(pane){
-    var inputs = Array.prototype.filter.call(pane.querySelectorAll("input.blank, select.mc"), function(x){ return !inShift(x); });
-    var builds = Array.prototype.filter.call(pane.querySelectorAll(".qbuild"), function(x){ return !inShift(x); });
+    var inputs = quizInputs(pane), builds = quizBuilds(pane);
     var result = pane.querySelector(".quiz-result");
 
     var anyFilled = false;
@@ -15118,33 +15222,55 @@ var APP_VERSION = "2026-12-03.2";
       return;
     }
 
-    var correct = 0;
+    // Проверка при открытой шпаргалке — всё, что заполнено и ещё не было
+    // верным, сдано с опорой.
+    var cheatNow = cheatIsOpenFor(pane.closest(".topic-screen"));
+    var correct = 0, hinted = 0;
     inputs.forEach(function(inp){
+      var st = hintSt(inp), filled = !!norm(inp.value);
+      if(cheatNow && filled && !inp.classList.contains("ok")) st.cheat = true;
       var ok = inputOk(inp);
       inp.classList.toggle("ok", ok);
       inp.classList.toggle("bad", !ok);
-      if(ok) correct++;
+      if(ok){ correct++; if(hintUsed(st)) hinted++; dropBank(inp); }
+      else if(filled && inp.tagName === "INPUT"){ st.tries++; offerBank(inp); }
+      hintTag(inp, ok && hintUsed(st));
     });
     builds.forEach(function(box){
-      var ok = buildOk(box);
-      var line = box.querySelector(".qbuild-line");
+      var st = hintSt(box), line = box.querySelector(".qbuild-line"), filled = !!buildValue(box);
+      if(cheatNow && filled && !line.classList.contains("ok")) st.cheat = true;
+      var ok = !st.shown && buildOk(box);
       line.classList.toggle("ok", ok);
-      line.classList.toggle("bad", !ok);
-      if(ok) correct++;
+      line.classList.toggle("bad", !ok && !st.shown);
+      st.res = null;
+      if(ok){
+        correct++;
+        if(hintUsed(st)){ hinted++; phraseHintBack(box.dataset.answer); }
+      } else if(filled && !st.shown){
+        // Попытка — только новая сборка: повторное «Проверить» без правки не открывает ответ.
+        if(st.last !== buildValue(box)){ st.tries++; st.last = buildValue(box); }
+        st.diff = true;
+        st.res = buildDiff(box);
+        applyBuildMarks(box, st.res);
+      }
+      renderBuildMsg(box);
+      hintTag(box, ok && hintUsed(st));
     });
 
     var total = inputs.length + builds.length;
     var share = correct / total;
-    result.textContent = correct + " / " + total + L(" верно", " correct");
+    result.textContent = correct + " / " + total + L(" верно", " correct") +
+      (hinted ? " · " + hinted + L(" с подсказкой", " with a hint") : "");
     // Порог прохождения — 80%, не 100%: девять верных из десяти раньше
     // визуально равнялись нулю (без отметки и без цвета «верно»), хотя
     // тема по сути усвоена. Отдельная метка для ровно 10/10 остаётся —
-    // это .row-pct рядом с галочкой, см. renderProgress().
+    // это .row-pct рядом с галочкой, см. renderProgress(). Ответы с
+    // подсказкой входят в верные: опора — не наказание.
     result.style.color = (share >= 0.8) ? "var(--ok)" : "var(--bad)";
 
     // Глава Revisão пишет в свой ключ: в ptProgressV1 живут только темы.
     if(pane.dataset.rev && total){
-      revRecord(pane.dataset.rev, "quiz", { done: share >= 0.8, pct: Math.round(share*100) });
+      revRecord(pane.dataset.rev, "quiz", { done: share >= 0.8, pct: Math.round(share*100), hinted: hinted });
       return;
     }
 
@@ -15161,6 +15287,7 @@ var APP_VERSION = "2026-12-03.2";
         done: share >= 0.8 || isDone(prev),
         perfect: share === 1 || !!wasPerfect,
         pct: Math.round(share*100),
+        hinted: hinted,
         attempts: attempts + 1,
         ts: Date.now()
       };
@@ -15175,12 +15302,440 @@ var APP_VERSION = "2026-12-03.2";
       inp.value = (inp.dataset.answer || "").split("|")[0];
       inp.classList.add("ok");
       inp.classList.remove("bad");
+      dropBank(inp);
     });
-    pane.querySelectorAll(".qbuild").forEach(function(b){ if(!inShift(b)) revealBuild(b); });
+    pane.querySelectorAll(".qbuild").forEach(function(b){
+      if(inShift(b)) return;
+      revealBuild(b);
+      hintSt(b).res = null;
+      renderBuildMsg(b);
+    });
     var r = pane.querySelector(".quiz-result");
     r.textContent = L("Ответы показаны", "Answers shown");
     r.style.color = "var(--muted)";
   }
+
+  // Метка «с подсказкой» у задания, ответ на которое верен и дан с опорой.
+  function hintTag(el, on){
+    var st = hintSt(el);
+    if(!on){ if(st.tag){ st.tag.remove(); st.tag = null; } return; }
+    if(!st.tag || !st.tag.isConnected){
+      var t = document.createElement("span");
+      t.className = "hint-tag";
+      var anchor = el;
+      if(el.classList.contains("qbuild")){
+        var qi = el.closest(".qitem");
+        anchor = (qi && qi.querySelector(".ru-hint")) || el;
+      }
+      anchor.parentNode.insertBefore(t, anchor.nextSibling);
+      st.tag = t;
+    }
+    st.tag.textContent = L("с подсказкой", "with a hint");
+  }
+
+  // Сборка, собранная с опорой, приходит в очередь фраз через 10 минут, а
+  // не по своему сроку (коробка 1). Новую фразу не трогаем: она и так придёт.
+  function phraseHintBack(answer){
+    try{
+      var key = partNorm(answer), st = loadPhr(), s = st[key];
+      if(!s) return;
+      var soon = Date.now() + BOX_INTERVAL[1];
+      if((s.b || 0) > 1 || s.d == null || s.d > soon){
+        s.b = Math.min(s.b || 1, 1);
+        s.d = Math.min(s.d == null ? soon : s.d, soon);
+        savePhr(st);
+      }
+    }catch(e){}
+  }
+
+  /* ---- 2. банк вариантов у поля ввода ---- */
+  function offerBank(inp){
+    var st = hintSt(inp);
+    if((st.bankBtn && st.bankBtn.isConnected) || (st.bankEl && st.bankEl.isConnected)) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "wbank-btn"; b.dataset.hint = "bank";
+    b.textContent = L("Показать варианты", "Show options");
+    b._inp = inp;
+    inp.parentNode.insertBefore(b, inp.nextSibling);
+    st.bankBtn = b;
+  }
+  function openBank(btn){
+    var inp = btn._inp, st = hintSt(inp);
+    var wrap = document.createElement("div");
+    wrap.className = "wbank"; wrap.setAttribute("role", "group");
+    wrap.innerHTML = '<span class="wbank-cap">' + L("Одно из этих:", "One of these:") + '</span>' +
+      bankOptions(inp).map(function(o){ return '<button type="button" class="wbank-chip" data-hint="chip">' + escapeHtml(o) + '</button>'; }).join("");
+    wrap._inp = inp;
+    var qi = inp.closest(".qitem") || inp.parentNode;
+    qi.appendChild(wrap);
+    btn.remove(); st.bankBtn = null; st.bankEl = wrap;
+  }
+  function pickBank(chip){
+    var wrap = chip.closest(".wbank"), inp = wrap && wrap._inp;
+    if(!inp || !inp.isConnected) return;
+    inp.value = chip.textContent;
+    inp.classList.remove("bad", "ok");
+    hintSt(inp).bank = true;
+    wrap.querySelectorAll(".wbank-chip").forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+    // На телефоне фокус открыл бы клавиатуру поверх банка — ставим только с мышью.
+    if(isLaptop()){ try{ inp.focus({preventScroll:true}); }catch(e){} }
+  }
+  function dropBank(inp){
+    var st = HINT.get(inp);
+    if(!st) return;
+    if(st.bankBtn){ st.bankBtn.remove(); st.bankBtn = null; }
+    if(st.bankEl){ st.bankEl.remove(); st.bankEl = null; }
+  }
+  function lev(a, b){
+    var m = a.length, n = b.length, row = [], i, j;
+    for(j = 0; j <= n; j++) row[j] = j;
+    for(i = 1; i <= m; i++){
+      var prev = row[0]; row[0] = i;
+      for(j = 1; j <= n; j++){
+        var t = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        prev = t;
+      }
+    }
+    return row[n];
+  }
+  function cheatRulePanes(scr){
+    if(!scr) return [];
+    var rv = scr.dataset.rev ? revById(scr.dataset.rev) : null;
+    var ids = rv ? rv.covers : [scr.id.replace(/^screen-/, "")];
+    return ids.map(function(id){ var s = document.getElementById("screen-" + id); return s && s.querySelector(".pane-rule"); }).filter(Boolean);
+  }
+  // Верная форма + две близкие лишние: из соседних заданий и таблиц правила
+  // той же темы (у главы — охваченных тем), ближе всего по написанию.
+  function bankOptions(inp){
+    var right = (inp.dataset.answer || "").split("|")[0].trim();
+    var rn = norm(right), taken = {}, cands = [];
+    variants(inp.dataset.answer).forEach(function(v){ taken[v] = 1; });
+    if(norm(inp.value)) taken[norm(inp.value)] = 1;   // свой неверный ответ ученик уже видел
+    var lower = right.charAt(0) === right.charAt(0).toLowerCase();
+    // Колонка лиц в таблицах спряжения — не варианты формы, если сам ответ не местоимение.
+    var PRON = /^(eu|tu|ele|ela|você|nós|eles|elas|vocês|o senhor|a senhora)$/;
+    var noPron = !PRON.test(rn);
+    var far = {};   // ответы соседних заданий — запасной источник, таблицы правила важнее
+    function add(s, weak){
+      s = (s || "").replace(/\s+/g, " ").replace(/^[\s.,!?;:«»"()]+|[\s.,!?;:«»"()]+$/g, "").trim();
+      if(!s || s.length > 24 || /[а-яё]/i.test(s) || s.split(" ").length > 3 || /\d/.test(s)) return;
+      if(lower) s = s.charAt(0).toLowerCase() + s.slice(1);
+      var k = norm(s);
+      if(!k || taken[k] || (noPron && PRON.test(k))) return;
+      taken[k] = 1; cands.push(s);
+      if(weak) far[k] = 1;
+    }
+    var pane = inp.closest(".pane-quiz");
+    if(pane){
+      pane.querySelectorAll("input.blank").forEach(function(i){ if(i !== inp && !inShift(i)) add((i.dataset.answer || "").split("|")[0], true); });
+      pane.querySelectorAll("select.mc option").forEach(function(o){ add(o.value); });
+    }
+    cheatRulePanes(inp.closest(".topic-screen")).forEach(function(pr){
+      pr.querySelectorAll("td.pt, td .pt").forEach(function(c){
+        c.textContent.split(/\s*[\/·,;→]\s*/).forEach(add);
+      });
+    });
+    var rw = rn.split(" ").length;
+    cands = cands.map(function(c){
+      var k = norm(c);
+      var d = lev(k, rn) / Math.max(k.length, rn.length);
+      if(k.split(" ").length !== rw) d += 0.6;
+      if(k.charAt(0) === rn.charAt(0)) d -= 0.1;
+      if(far[k]) d += 0.3;
+      d += Math.abs(k.length - rn.length) / Math.max(k.length, rn.length) * 0.3;
+      return { s: c, d: d };
+    }).sort(function(a, b){ return a.d - b.d; });
+    var near = partShuffle(cands.slice(0, 3)).slice(0, 2).map(function(x){ return x.s; });
+    // Запас на случай пустой парадигмы: то же слово с другим окончанием.
+    var SWAP = [["o","a"],["a","o"],["os","as"],["as","os"],["s",""],["ão","ões"],["es","em"],["e","es"],["amos","am"],["mos","m"]];
+    for(var i = 0; near.length < 2 && i < SWAP.length; i++){
+      var a = SWAP[i][0];
+      if(right.slice(-a.length) !== a) continue;
+      var alt = right.slice(0, right.length - a.length) + SWAP[i][1];
+      if(alt && !taken[norm(alt)]){ taken[norm(alt)] = 1; near.push(alt); }
+    }
+    return partShuffle([right].concat(near));
+  }
+
+  /* ---- 3. подсказка места в сборке ---- */
+  // LCS собранного и верного. Слово, выпавшее с одной стороны и вставшее с
+  // другой, — не на месте; оставшиеся вставки — пропуски, удаления — лишние.
+  function buildDiff(box){
+    var els = Array.prototype.slice.call(box.querySelectorAll(".qbuild-line .qword"));
+    var g = els.map(function(e){ return norm(e.textContent); });
+    var w = norm(box.dataset.answer).split(" ").filter(Boolean);
+    var n = g.length, m = w.length, T = [], i, j;
+    for(i = n; i >= 0; i--){
+      T[i] = [];
+      for(j = m; j >= 0; j--){
+        T[i][j] = (i === n || j === m) ? 0 : (g[i] === w[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]));
+      }
+    }
+    var ins = [], del = [];
+    i = 0; j = 0;
+    while(i < n && j < m){
+      if(g[i] === w[j]){ i++; j++; }
+      else if(T[i + 1][j] >= T[i][j + 1]){ del.push({ g: i, tok: g[i] }); i++; }
+      else { ins.push({ at: i, tok: w[j] }); j++; }
+    }
+    for(; i < n; i++) del.push({ g: i, tok: g[i] });
+    for(; j < m; j++) ins.push({ at: n, tok: w[j] });
+    del.forEach(function(d){
+      for(var k = 0; k < ins.length; k++){
+        if(!ins[k].used && ins[k].tok === d.tok){ ins[k].used = true; d.move = true; return; }
+      }
+    });
+    return {
+      gaps: ins.filter(function(x){ return !x.used; }).map(function(x){ return x.at; }),
+      extra: del.filter(function(x){ return !x.move; }).map(function(x){ return x.g; }),
+      moved: del.filter(function(x){ return x.move; }).map(function(x){ return x.g; })
+    };
+  }
+  function clearBuildMarks(box){
+    box.querySelectorAll(".qgap").forEach(function(x){ x.remove(); });
+    box.querySelectorAll(".q-extra, .q-move").forEach(function(x){ x.classList.remove("q-extra", "q-move"); });
+  }
+  function applyBuildMarks(box, res){
+    clearBuildMarks(box);
+    var line = box.querySelector(".qbuild-line");
+    var els = Array.prototype.slice.call(line.querySelectorAll(".qword"));
+    res.extra.forEach(function(k){ if(els[k]) els[k].classList.add("q-extra"); });
+    res.moved.forEach(function(k){ if(els[k]) els[k].classList.add("q-move"); });
+    res.gaps.slice().sort(function(a, b){ return b - a; }).forEach(function(at){
+      var gap = document.createElement("span");
+      gap.className = "qgap"; gap.setAttribute("aria-hidden", "true");
+      line.insertBefore(gap, els[at] || null);
+    });
+  }
+  function buildDiffText(res){
+    var out = [], n;
+    if((n = res.gaps.length)) out.push(n === 1
+      ? L("Не хватает одного слова — место отмечено пунктиром.", "One word is missing — the gap is marked.")
+      : L("Не хватает слов: " + n + " — места отмечены пунктиром.", n + " words are missing — the gaps are marked."));
+    if((n = res.extra.length)) out.push(n === 1
+      ? L("Одно слово лишнее — оно зачёркнуто.", "One word is extra — it is crossed out.")
+      : L("Лишних слов: " + n + " — они зачёркнуты.", n + " words are extra — they are crossed out."));
+    if((n = res.moved.length)) out.push(n === 1
+      ? L("Обведённое слово стоит не на своём месте.", "The outlined word is in the wrong place.")
+      : L("Обведённые слова стоят не на своих местах.", "The outlined words are in the wrong places."));
+    return out.join(" ") || L("Сверь форму слов с правилом.", "Check the word forms against the rule.");
+  }
+  function renderBuildMsg(box){
+    var st = hintSt(box), qi = box.closest(".qitem") || box.parentNode;
+    var p = st.msg;
+    if(!st.res && !st.shown){ if(p){ p.remove(); st.msg = null; } return; }
+    if(!p || !p.isConnected){
+      p = document.createElement("p");
+      p.className = "qbuild-hint"; p.setAttribute("aria-live", "polite");
+      box.parentNode.insertBefore(p, box.nextSibling);
+      st.msg = p;
+    }
+    if(st.shown){
+      p.textContent = L("Ответ показан — в счёт не идёт. В следующий раз собери сам.", "Answer shown — it doesn't count. Next time build it yourself.");
+      return;
+    }
+    p.innerHTML = '<b>' + L("Почти.", "Almost.") + '</b> ' + escapeHtml(buildDiffText(st.res)) + ' ' +
+      (st.tries >= 2
+        ? '<button type="button" class="qbuild-show" data-hint="show">' + L("Показать ответ", "Show the answer") + '</button>'
+        : escapeHtml(L("Поправь и проверь ещё раз.", "Fix it and check again.")));
+  }
+  function showBuildAnswer(btn){
+    var box = btn.closest(".qitem") && btn.closest(".qitem").querySelector(".qbuild");
+    if(!box) return;
+    var st = hintSt(box);
+    revealBuild(box);
+    box.querySelector(".qbuild-line").classList.remove("ok");
+    st.shown = true; st.res = null;
+    renderBuildMsg(box);
+    hintTag(box, false);
+  }
+
+  /* ---- 1. шпаргалка правила ---- */
+  var cheatEl = null, cheatScreen = null, cheatTimer = null, cheatDrag = null;
+  function cheatIsOpenFor(scr){ return !!(scr && cheatScreen === scr); }
+  function cheatNodes(scr){
+    var wrap = document.createElement("div"), list = null;
+    scr.querySelectorAll(".pane-rule [data-cheat]").forEach(function(el){
+      var c = el.cloneNode(true);
+      c.removeAttribute("data-cheat");
+      c.querySelectorAll(".speak, .rule-all, button").forEach(function(x){ x.remove(); });
+      c.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); });
+      if(el.tagName === "LI"){
+        if(!list || list._src !== el.parentNode){
+          list = document.createElement("ul");
+          list.className = el.parentNode.className;
+          list._src = el.parentNode;
+          wrap.appendChild(list);
+        }
+        list.appendChild(c);
+      } else { list = null; wrap.appendChild(c); }
+    });
+    return wrap;
+  }
+  function ensureCheat(){
+    if(cheatEl) return cheatEl;
+    cheatEl = document.createElement("aside");
+    cheatEl.className = "cheat"; cheatEl.id = "cheat"; cheatEl.hidden = true;
+    cheatEl.setAttribute("role", "complementary");
+    cheatEl.innerHTML = '<div class="cheat-grab" aria-hidden="true"></div>' +
+      '<div class="cheat-head"><div class="cheat-title"></div><button type="button" class="cheat-x" data-hint="close">×</button></div>' +
+      '<p class="cheat-note"></p><div class="cheat-body"></div>' +
+      '<div class="cheat-foot"><button type="button" class="cheat-rule" data-hint="rule"></button></div>';
+    document.body.appendChild(cheatEl);
+    // Свайп вниз по шапке закрывает шторку (только телефон).
+    var head = cheatEl.querySelector(".cheat-head"), grab = cheatEl.querySelector(".cheat-grab");
+    [head, grab].forEach(function(h){
+      h.addEventListener("touchstart", function(e){
+        if(isLaptop() || e.target.closest("button")) return;
+        cheatDrag = { y: e.touches[0].clientY, dy: 0 };
+        cheatEl.style.transition = "none";
+      }, {passive:true});
+    });
+    document.addEventListener("touchmove", function(e){
+      if(!cheatDrag) return;
+      cheatDrag.dy = Math.max(0, e.touches[0].clientY - cheatDrag.y);
+      cheatEl.style.transform = "translateY(" + cheatDrag.dy + "px)";
+    }, {passive:true});
+    document.addEventListener("touchend", function(){
+      if(!cheatDrag) return;
+      var far = cheatDrag.dy > 60;
+      cheatDrag = null;
+      cheatEl.style.transition = ""; cheatEl.style.transform = "";
+      if(far) cheatClose();
+    });
+    return cheatEl;
+  }
+  function cheatRender(){
+    if(!cheatEl || !cheatScreen) return;
+    var scr = cheatScreen, rv = scr.dataset.rev ? revById(scr.dataset.rev) : null;
+    var h2 = scr.querySelector(".topic-header h2");
+    cheatEl.setAttribute("aria-label", L("Шпаргалка", "Cheat sheet"));
+    cheatEl.querySelector(".cheat-title").innerHTML = escapeHtml(L("Шпаргалка", "Cheat sheet")) + ' · <span>' +
+      escapeHtml(h2 ? h2.textContent.replace(/\s+/g, " ").trim() : "") + '</span>';
+    cheatEl.querySelector(".cheat-x").setAttribute("aria-label", L("Закрыть шпаргалку", "Close the cheat sheet"));
+    cheatEl.querySelector(".cheat-note").textContent = L("Сначала вспомни сам. Ответ с открытой шпаргалкой засчитается с пометкой «с подсказкой».",
+      "Try to recall first. Answers given with it open count, marked “with a hint”.");
+    var body = cheatEl.querySelector(".cheat-body");
+    body.innerHTML = "";
+    if(rv){
+      rv.covers.forEach(function(c){
+        var s = document.getElementById("screen-" + c);
+        if(!s) return;
+        var d = document.createElement("details");
+        d.innerHTML = '<summary><span class="snum">' + escapeHtml(topicNum(c)) + '</span>' +
+          escapeHtml((topicTitleMap()[c] || c).replace(/^\S+\s+/, "")) + '</summary>';
+        d.appendChild(cheatNodes(s));
+        body.appendChild(d);
+      });
+    } else body.appendChild(cheatNodes(scr));
+    var rule = cheatEl.querySelector(".cheat-rule");
+    rule.hidden = !!rv;
+    rule.textContent = L("Всё правило — вкладка Regra →", "The whole rule — the Regra tab →");
+  }
+  function cheatSize(){
+    if(!cheatEl || !cheatScreen) return;
+    if(isLaptop()){ cheatEl.style.bottom = ""; cheatEl.style.removeProperty("--cheat-max"); document.body.style.removeProperty("--cheat-h"); return; }
+    var vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
+    var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+    cheatEl.style.bottom = kb + "px";
+    cheatEl.style.setProperty("--cheat-max", Math.round(vh * (kb > 0 ? 0.4 : 0.46)) + "px");
+    document.body.style.setProperty("--cheat-h", cheatEl.offsetHeight + "px");
+  }
+  // Поле в фокусе не уходит под шторку: прокручиваем страницу над ней.
+  function cheatKeepVisible(t){
+    if(!cheatScreen || isLaptop() || !t || !t.getBoundingClientRect) return;
+    cheatSize();
+    var r = t.getBoundingClientRect(), top = cheatEl.getBoundingClientRect().top;
+    if(r.bottom > top - 10) window.scrollBy(0, r.bottom - top + 18);
+    else if(r.top < 0) window.scrollBy(0, r.top - 18);
+  }
+  function syncHintBtns(){
+    document.querySelectorAll(".btn-hint").forEach(function(b){
+      b.setAttribute("aria-pressed", cheatScreen && b.closest(".topic-screen") === cheatScreen ? "true" : "false");
+    });
+  }
+  function cheatOpen(scr){
+    ensureCheat();
+    clearTimeout(cheatTimer);
+    cheatScreen = scr;
+    cheatRender();
+    cheatEl.hidden = false;
+    document.body.classList.add("cheat-on");
+    document.body.classList.toggle("cheat-words", scr.classList.contains("has-words"));
+    cheatSize();
+    void cheatEl.offsetWidth;
+    cheatEl.classList.add("open");
+    syncHintBtns();
+    var a = document.activeElement;
+    if(a && a.closest && a.closest(".pane-quiz")) setTimeout(function(){ cheatKeepVisible(a); }, 260);
+  }
+  function cheatClose(){
+    if(!cheatEl || !cheatScreen) return;
+    cheatScreen = null;
+    cheatEl.classList.remove("open");
+    document.body.classList.remove("cheat-on");
+    document.body.style.removeProperty("--cheat-h");
+    syncHintBtns();
+    clearTimeout(cheatTimer);
+    cheatTimer = setTimeout(function(){
+      if(cheatScreen) return;
+      cheatEl.hidden = true;
+      document.body.classList.remove("cheat-words");
+    }, 260);
+  }
+  function toggleCheat(btn){
+    var scr = btn.closest(".topic-screen");
+    if(!scr) return;
+    if(cheatIsOpenFor(scr)) cheatClose(); else cheatOpen(scr);
+  }
+  function handleHintAction(b){
+    var a = b.dataset.hint;
+    if(a === "close"){ cheatClose(); return; }
+    if(a === "rule"){ var s = cheatScreen; cheatClose(); if(s) goPane(s, "rule"); return; }
+    if(a === "bank"){ openBank(b); return; }
+    if(a === "chip"){ pickBank(b); return; }
+    if(a === "show"){ showBuildAnswer(b); return; }
+  }
+  // Смена языка: подписи лестницы рисует код.
+  function relabelHints(){
+    if(cheatScreen) cheatRender();
+    document.querySelectorAll(".hint-tag").forEach(function(t){ t.textContent = L("с подсказкой", "with a hint"); });
+    document.querySelectorAll(".wbank-btn").forEach(function(t){ t.textContent = L("Показать варианты", "Show options"); });
+    document.querySelectorAll(".wbank-cap").forEach(function(t){ t.textContent = L("Одно из этих:", "One of these:"); });
+    document.querySelectorAll(".pane-quiz .qbuild").forEach(function(b){ if(HINT && HINT.get(b)) renderBuildMsg(b); });
+  }
+  // Что набрано или собрано при открытой шпаргалке — сдано с опорой.
+  function hintMarkEdit(e){
+    var t = e.target;
+    if(!cheatScreen || !t.closest) return;
+    var pane = t.closest(".pane-quiz");
+    if(!pane || pane.closest(".topic-screen") !== cheatScreen || inShift(t)) return;
+    if(t.matches("input.blank, select.mc")) hintSt(t).cheat = true;
+    else if(t.closest(".qbuild .qword")) hintSt(t.closest(".qbuild")).cheat = true;
+  }
+  document.addEventListener("input", hintMarkEdit);
+  document.addEventListener("change", hintMarkEdit);
+  document.addEventListener("click", hintMarkEdit, true);
+  document.addEventListener("focusin", function(e){
+    var t = e.target;
+    if(!cheatScreen || isLaptop() || !t.closest || !t.closest(".pane-quiz")) return;
+    setTimeout(function(){ cheatKeepVisible(t); }, 320);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && cheatScreen && !(e.target.classList && e.target.classList.contains("part-input"))) cheatClose();
+  });
+  if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){
+    if(!cheatScreen) return;
+    cheatSize();
+    var a = document.activeElement;
+    if(a && a.closest && a.closest(".pane-quiz")) cheatKeepVisible(a);
+  });
+  window.addEventListener("resize", function(){
+    if(!cheatScreen) return;
+    document.body.classList.toggle("cheat-words", cheatScreen.classList.contains("has-words"));
+    cheatSize();
+  });
 
   /* ================= ЭКРАН CONJUGADOR ================= */
 
@@ -15386,6 +15941,7 @@ var APP_VERSION = "2026-12-03.2";
 
   function showHome(scrollToId){
     stopAll();
+    cheatClose();
     document.querySelectorAll(".topic-screen").forEach(function(s){ s.classList.remove("active"); });
     document.getElementById("home").classList.add("active");
     document.body.classList.remove("topic-open");
@@ -15413,6 +15969,7 @@ var APP_VERSION = "2026-12-03.2";
     var el = document.getElementById("screen-" + id);
     if(!el) return false;
     stopAll();
+    cheatClose();
     rememberHomeScroll();
     document.getElementById("home").classList.remove("active");
     document.querySelectorAll(".topic-screen").forEach(function(s){ s.classList.remove("active"); });
@@ -15471,6 +16028,7 @@ var APP_VERSION = "2026-12-03.2";
 
   function switchPane(screen, key){
     stopAll();
+    cheatClose();
     // «ldlg» — вкладка Diálogo ноутбука: та же pane-texts, у которой видны
     // только диалоги (класс dlg-only). На телефоне такой вкладки нет.
     if(key === "ldlg" && !(isLaptop() && screen.querySelector('.subnav-btn[data-pane="ldlg"]'))) key = "texts";
@@ -17563,9 +18121,13 @@ var APP_VERSION = "2026-12-03.2";
 
     // Между «проверить» и «показать ответы» раньше не было середины:
     // застрявший на первом же задании видел один выход — разбор всех
-    // десяти. Кнопка «Подсказка» возвращает к правилу без ответов.
+    // десяти. Кнопка «Подсказка» раньше уводила на Regra (пункт 9 аудита),
+    // теперь открывает шпаргалку правила поверх заданий (лестница 3.12).
     var hint = e.target.closest(".btn-hint");
-    if(hint){ goPane(hint.closest(".topic-screen"), "rule"); return; }
+    if(hint){ toggleCheat(hint); return; }
+
+    var hAct = e.target.closest("[data-hint]");
+    if(hAct){ handleHintAction(hAct); return; }
 
     var tr = e.target.closest(".btn-translate");
     if(tr){
