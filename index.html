@@ -911,15 +911,13 @@
     .cheat-head{padding-top:18px;}
     body.cheat-on{padding-bottom:0; padding-right:min(380px, 36vw);}
   }
-  @media (min-width:1280px){
-    /* Колонка слов есть — шпаргалка встаёт на её место той же ширины; по закрытии колонка возвращается. */
-    body.cheat-on.cheat-words .topic-screen.active > .words-col{visibility:hidden;}
-    body.cheat-words .cheat{top:28px; right:var(--z5-gap); bottom:auto; width:var(--words-w); max-height:calc(100vh - 56px);
-      border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 28px rgba(0,0,0,0.12);}
-    body.cheat-on.cheat-words{padding-right:calc(var(--words-w) + 2*var(--z5-gap));}
-    body.cheat-words .cheat{transform:translateX(calc(100% + var(--z5-gap) + 12px));}
-    body.cheat-words .cheat.open{transform:none;}
-  }
+  /* ≥1280: карточка в колонке слов под «Palavras скрыто» — в потоке колонки,
+     прокручивается вместе с ней; колонка не прячется. */
+  .words-col .cheat.cheat-incol{position:static; transform:none; transition:none; max-height:none; width:auto;
+    border-radius:14px; box-shadow:none; border:1px solid var(--line); margin:0 0 14px;}
+  .words-col .cheat.cheat-incol .cheat-head{padding-top:12px;}
+  .words-col .cheat.cheat-incol .cheat-body{overflow:visible;}
+  .words-col .cheat.cheat-incol .cheat-foot{padding-bottom:12px;}
   .btn-translate{
     background:transparent; border:1.5px solid #DAE1DE; color:var(--muted);
     font-family:var(--font-ru); font-size:0.8rem; font-weight:600; padding:6px 12px;
@@ -1572,7 +1570,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-03.3";
+var APP_VERSION = "2026-12-03.4";
 </script>
 
 <script>
@@ -15635,7 +15633,7 @@ var APP_VERSION = "2026-12-03.3";
   }
   function cheatSize(){
     if(!cheatEl || !cheatScreen) return;
-    if(isLaptop()){ cheatEl.style.bottom = ""; cheatEl.style.removeProperty("--cheat-max"); document.body.style.removeProperty("--cheat-h"); return; }
+    if(isLaptop() || cheatEl.classList.contains("cheat-incol")){ cheatEl.style.bottom = ""; cheatEl.style.removeProperty("--cheat-max"); document.body.style.removeProperty("--cheat-h"); return; }
     var vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
     var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
     cheatEl.style.bottom = kb + "px";
@@ -15650,6 +15648,23 @@ var APP_VERSION = "2026-12-03.3";
     if(r.bottom > top - 10) window.scrollBy(0, r.bottom - top + 18);
     else if(r.top < 0) window.scrollBy(0, r.top - 18);
   }
+  // ≥1280 с колонкой справа — карточка в колонке под «Palavras скрыто» (макет
+  // дизайн-разбора 3.12, audit/design-screens/04): колонка не прячется, задания
+  // не перекрываются. Иначе — шторка (телефон) или панель справа (1024–1279).
+  var mqWide = window.matchMedia("(min-width:1280px)");
+  function cheatCol(scr){
+    var col = scr && scr.querySelector(":scope > .words-col");
+    return (mqWide.matches && scr.classList.contains("has-words") && col) ? col : null;
+  }
+  function placeCheat(){
+    if(!cheatEl || !cheatScreen) return;
+    var col = cheatCol(cheatScreen);
+    if(col){ if(cheatEl.parentNode !== col) col.appendChild(cheatEl); }
+    else if(cheatEl.parentNode !== document.body) document.body.appendChild(cheatEl);
+    cheatEl.classList.toggle("cheat-incol", !!col);
+    document.body.classList.toggle("cheat-on", !col);
+    if(col) document.body.style.removeProperty("--cheat-h");
+  }
   function syncHintBtns(){
     document.querySelectorAll(".btn-hint").forEach(function(b){
       b.setAttribute("aria-pressed", cheatScreen && b.closest(".topic-screen") === cheatScreen ? "true" : "false");
@@ -15661,11 +15676,11 @@ var APP_VERSION = "2026-12-03.3";
     cheatScreen = scr;
     cheatRender();
     cheatEl.hidden = false;
-    document.body.classList.add("cheat-on");
-    document.body.classList.toggle("cheat-words", scr.classList.contains("has-words"));
+    placeCheat();
     cheatSize();
     void cheatEl.offsetWidth;
     cheatEl.classList.add("open");
+    if(cheatEl.classList.contains("cheat-incol")){ try{ cheatEl.scrollIntoView({block:"nearest"}); }catch(e){} }
     syncHintBtns();
     var a = document.activeElement;
     if(a && a.closest && a.closest(".pane-quiz")) setTimeout(function(){ cheatKeepVisible(a); }, 260);
@@ -15678,11 +15693,13 @@ var APP_VERSION = "2026-12-03.3";
     document.body.style.removeProperty("--cheat-h");
     syncHintBtns();
     clearTimeout(cheatTimer);
+    var inCol = cheatEl.classList.contains("cheat-incol");
     cheatTimer = setTimeout(function(){
       if(cheatScreen) return;
       cheatEl.hidden = true;
-      document.body.classList.remove("cheat-words");
-    }, 260);
+      cheatEl.classList.remove("cheat-incol");
+      if(cheatEl.parentNode !== document.body) document.body.appendChild(cheatEl);
+    }, inCol ? 0 : 260);
   }
   function toggleCheat(btn){
     var scr = btn.closest(".topic-screen");
@@ -15699,7 +15716,7 @@ var APP_VERSION = "2026-12-03.3";
   }
   // Смена языка: подписи лестницы рисует код.
   function relabelHints(){
-    if(cheatScreen) cheatRender();
+    if(cheatScreen){ cheatRender(); placeCheat(); }
     document.querySelectorAll(".hint-tag").forEach(function(t){ t.textContent = L("с подсказкой", "with a hint"); });
     document.querySelectorAll(".wbank-btn").forEach(function(t){ t.textContent = L("Показать варианты", "Show options"); });
     document.querySelectorAll(".wbank-cap").forEach(function(t){ t.textContent = L("Одно из этих:", "One of these:"); });
@@ -15733,7 +15750,7 @@ var APP_VERSION = "2026-12-03.3";
   });
   window.addEventListener("resize", function(){
     if(!cheatScreen) return;
-    document.body.classList.toggle("cheat-words", cheatScreen.classList.contains("has-words"));
+    placeCheat();
     cheatSize();
   });
 
@@ -18978,7 +18995,9 @@ var APP_VERSION = "2026-12-03.3";
           "While you do exercises and write your own lines the words stay out of sight: that is recall, not recognition. “I don't remember” and “Hint” work as usual.") +
         '<br><button type="button" data-wc="show">' + L("Показать слова", "Show the words") + '</button></div>';
     }
+    var keepCheat = col && cheatEl && cheatEl.parentNode === col ? cheatEl : null;
     if(!html){
+      if(keepCheat) document.body.appendChild(keepCheat);
       if(col) col.remove();
       screen.classList.remove("has-words");
       return;
@@ -18990,6 +19009,7 @@ var APP_VERSION = "2026-12-03.3";
     }
     col.setAttribute("aria-label", rv ? L("Глава", "Chapter") : L("Слова темы", "Topic words"));
     col.innerHTML = html;
+    if(keepCheat) col.appendChild(keepCheat);
     screen.classList.add("has-words");
     syncWords(screen);
   }
