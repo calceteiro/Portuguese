@@ -4,7 +4,7 @@
   "description": "Курс европейского португальского для начинающих: чтение, ser и estar, спряжение глаголов. Правило, тексты и задания с проверкой в каждой теме. Офлайн, без рекламы, без регистрации.",
   "start_url": "./index.html",
   "scope": "./",
-  "id": "/Portuguese-grammar/",
+  "id": "/Portuguese/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#F2F5F4",

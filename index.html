@@ -111,6 +111,9 @@
     --estar-ink:#5CA8E0;
     --masc-ink:#5F97DC;
     --fem-ink:#DE6F9F;
+    /* Ссылки в тексте: акцентный зелёный, осветлённый под тёмный фон —
+       8:1 на --bg, 7.3:1 на --card. Браузерный #0000EE здесь нечитаем. */
+    --link:#4FC08D;
   }
   /* :not(.active) обязателен. Без него активная вкладка в тёмной теме теряет
      заливку: у «body.dark .subnav-btn» специфичность выше, чем у
@@ -127,6 +130,12 @@
   body.dark .chip{border-color:#2F3A36;}
   body.dark .sound-row{border-top-color:#27312D;}
   body.dark .conj-out{border-top-color:#27312D;}
+  /* :where — чтобы не перебить ссылки со своим цветом (.credit a и т. п.
+     объявлены ниже с той же специфичностью и выигрывают порядком). На
+     светлых плашках, которые остаются светлыми и в тёмной теме, — тёмный
+     зелёный: 7.9:1 на --base-tint. */
+  body.dark :where(a:not([class])){color:var(--link);}
+  body.dark :where(.trap, .tip, .contrast, .pair-cell) a{color:var(--base-deep);}
   /* Акцентные блоки намеренно сохраняют светлый фон и в тёмной теме —
      читаются как заметки маркером. Значит и текст в них надо приколотить
      к тёмной краске, иначе --ink перевернётся и станет невидимым. */
@@ -1498,7 +1507,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-02.1";
+var APP_VERSION = "2026-12-03.1";
 </script>
 
 <script>
@@ -1922,7 +1931,7 @@ var APP_VERSION = "2026-12-02.1";
     <div class="era-header">
       <span class="tag" data-group="passado" data-en="Block 2 · A2–B1 · 7 topics">Блок 2 · A2–B1 · 7 тем</span>
       <h2 data-en="Two pasts instead of one">Два прошедших вместо одного</h2>
-      <div class="sub" data-en="English gets by with one past tense; Portuguese has two, and choosing between them is mandatory in every sentence. The second-hardest knot in the course, after the subjuntivo.">В русском одно прошедшее время, в португальском их два, и выбор между ними обязателен в каждой фразе. Второй по трудности узел курса после subjuntivo.</div>
+      <div class="sub" data-en="English splits the past along its own lines — I did, I have done, I was doing. Portuguese draws the line elsewhere: between the perfeito and the imperfeito, and the choice is mandatory in every sentence. The second-hardest knot in the course, after the conjuntivo.">В русском одно прошедшее время, в португальском их два, и выбор между ними обязателен в каждой фразе. Второй по трудности узел курса после conjuntivo.</div>
     </div>
     <div class="topic-list">
       <button type="button" class="topic-row" data-open="preterito">
@@ -1971,7 +1980,7 @@ var APP_VERSION = "2026-12-02.1";
   <div class="topic-group" id="expansao">
     <div class="era-header">
       <span class="tag" data-group="expansao" data-en="Block 3 · B1 · 14 topics">Блок 3 · B1 · 14 тем</span>
-      <h2 data-en="Moods, object pronouns, and the subjuntivo">Наклонения, местоимения-дополнения и subjuntivo</h2>
+      <h2 data-en="Moods, object pronouns, and the conjuntivo">Наклонения, местоимения-дополнения и conjuntivo</h2>
       <div class="sub" data-en="This block holds forms English doesn&rsquo;t have at all: the conjuntivo in every tense, the future subjunctive, and the personal infinitive. They&rsquo;re constant in real speech, so this block is required, not &lsquo;for advanced learners&rsquo;.">Здесь лежат формы, которых нет в русском вообще: conjuntivo во всех временах, будущее сослагательное и личный инфинитив. В живой речи они постоянные, поэтому блок обязательный, а не «для продвинутых».</div>
     </div>
     <div class="topic-list">
@@ -2653,7 +2662,7 @@ var APP_VERSION = "2026-12-02.1";
       <div class="pair-cell estar">
         <div class="p-title" data-en="m or n closes the syllable">m или n закрывает слог</div>
         <div class="p-big">sim<br>bom</div>
-        <div class="p-note" data-en="the letter is not read at all; it only nasalises the vowel in front of it">буква не читается, она только «оносовляет» гласную перед собой</div>
+        <div class="p-note" data-en="the letter is not read at all; it only nasalises the vowel in front of it">буква не читается, она только делает гласную перед собой носовой</div>
       </div>
     </div>
 
@@ -2811,9 +2820,9 @@ var APP_VERSION = "2026-12-02.1";
       </select>
     </div>
     <div class="qitem" data-en="&lt;span class='qnum'&gt;8.&lt;/span&gt; The letter m in &lt;span class='pt'&gt;bom&lt;/span&gt;: &lt;select class='mc' data-answer='silent, it only nasalises the vowel'&gt;&lt;option value=''&gt;—&lt;/option&gt;&lt;option value='silent, it only nasalises the vowel'&gt;silent, it only nasalises the vowel&lt;/option&gt;&lt;option value='pronounced with the lips, as in English'&gt;pronounced with the lips, as in English&lt;/option&gt;&lt;/select&gt;"><span class="qnum">8.</span> <span class="ru-hint">Буква</span> m <span class="ru-hint">в слове</span> <span class="pt">bom</span>:
-      <select class="mc" data-answer="не звучит, только оносовляет гласную">
+      <select class="mc" data-answer="не звучит, только делает гласную носовой">
         <option value="">—</option>
-        <option value="не звучит, только оносовляет гласную">не звучит, только оносовляет гласную</option>
+        <option value="не звучит, только делает гласную носовой">не звучит, только делает гласную носовой</option>
         <option value="звучит губами, как русское «м»">звучит губами, как русское «м»</option>
       </select>
     </div>
@@ -7307,7 +7316,7 @@ var APP_VERSION = "2026-12-02.1";
     <div class="reading-block">
       <div class="text-label" data-en="Texto · A rotina da Ana — Ana’s daily routine">Texto · A rotina da Ana — распорядок дня Аны</div>
       <div class="mini-text">
-        <p class="storytext">A Ana levanta-se cedo, às sete da manhã. Lava-se, vê-se no espelho e senta-se à mesa da cozinha. Não se preocupa com as horas: a aula é só às dez. O João levanta-se devagar e nunca se deita antes das duas da noite. Por isso não se levanta cedo. A Ana lembra-se sempre das aulas, mas o João esquece-se quase sempre. À noite os dois sentam-se na sala e veem um filme juntos.</p>
+        <p class="storytext">A Ana levanta-se cedo, às sete da manhã. Lava-se, vê-se no espelho e senta-se à mesa da cozinha. Não se preocupa com as horas: a aula é só às dez. O João levanta-se devagar e nunca se deita antes das duas da manhã. Por isso não se levanta cedo. A Ana lembra-se sempre das aulas, mas o João esquece-se quase sempre. À noite os dois sentam-se na sala e veem um filme juntos.</p>
         <button class="btn btn-translate" type="button">Показать перевод</button>
         <p class="ru-translation" data-en="Ana gets up early, at seven in the morning. She washes, looks at herself in the mirror, and sits down at the kitchen table. She doesn’t worry about the time: class isn’t until ten. João gets up slowly and never goes to bed before two in the morning. That’s why he doesn’t get up early. Ana always remembers her classes, but João almost always forgets. In the evening, the two of them sit in the living room and watch a film together.">Ана встаёт рано, в семь утра. Умывается, смотрится в зеркало и садится за стол на кухне. О времени не беспокоится: пара только в десять. Жуан встаёт медленно и никогда не ложится раньше двух ночи. Поэтому и не встаёт рано. Ана всегда помнит про пары, а Жуан почти всегда забывает. Вечером оба садятся в гостиной и вместе смотрят фильм.</p>
         <p class="why-note" data-en="&lt;b&gt;Why it works this way:&lt;/b&gt; &lt;span class='pt'&gt;levanta-se&lt;/span&gt;, &lt;span class='pt'&gt;lava-se&lt;/span&gt;, &lt;span class='pt'&gt;senta-se&lt;/span&gt; — there’s nothing before the verb, so the pronoun goes at the end with a hyphen.&lt;br&gt;&lt;br&gt;&lt;span class='pt'&gt;Não &lt;b&gt;se&lt;/b&gt; preocupa&lt;/span&gt; and &lt;span class='pt'&gt;nunca &lt;b&gt;se&lt;/b&gt; deita&lt;/span&gt; — the negation magnet kicks in, so the pronoun moves in front.&lt;br&gt;&lt;br&gt;&lt;span class='pt'&gt;Por isso não &lt;b&gt;se&lt;/b&gt; levanta&lt;/span&gt; — same &lt;span class='pt'&gt;não&lt;/span&gt;, same jump. Meanwhile, in the next clause, &lt;span class='pt'&gt;esquece-se&lt;/span&gt; goes back to the hyphen because there’s no magnet before it."><b>Почему так:</b> <span class="pt">levanta-se</span>, <span class="pt">lava-se</span>, <span class="pt">senta-se</span> — перед глаголом пусто, значит местоимение сзади через дефис.<br><br><span class="pt">Não <b>se</b> preocupa</span> и <span class="pt">nunca <b>se</b> deita</span> — сработал магнит-отрицание, местоимение ушло вперёд.<br><br><span class="pt">Por isso não <b>se</b> levanta</span> — тот же <span class="pt">não</span>, тот же прыжок. А в соседнем предложении <span class="pt">esquece-se</span> снова с дефисом: перед ним магнита нет.</p>
@@ -9305,7 +9314,7 @@ var APP_VERSION = "2026-12-02.1";
       <tr><td class="pt">conhecer</td><td class="pt" data-en="conhecia — knew (someone)">conhecia — был знаком</td><td class="pt" data-en="conheci — met (for the first time)">conheci — познакомился</td></tr>
       <tr><td class="pt">querer</td><td class="pt" data-en="queria — wanted">queria — хотел</td><td class="pt" data-en="quis — tried, decided to">quis — взялся, решил</td></tr>
       <tr><td class="pt">poder</td><td class="pt" data-en="podia — could (in general)">podia — мог вообще</td><td class="pt" data-en="pude — managed to (that time)">pude — сумел в тот раз</td></tr>
-      <tr><td class="pt">ter</td><td class="pt" data-en="tinha — had">tinha — было у меня</td><td class="pt" data-en="teve — got, received">teve — получил</td></tr>
+      <tr><td class="pt">ter</td><td class="pt" data-en="tinha — had">tinha — было у меня</td><td class="pt" data-en="tive — got, received">tive — получил</td></tr>
     </table>
 
     <p data-en="The logic is the same across the board: imperfeito gives the state (‘knew’), perfeito gives the moment that state began (‘found out’). &lt;span class='pt'&gt;Sabia que ele estava em Lisboa&lt;/span&gt; — I knew, simple as that. &lt;span class='pt'&gt;Soube ontem&lt;/span&gt; — I didn’t know until yesterday, and since yesterday I do.">Логика везде одна и та же: имперфект даёт состояние («знал»), перфект — момент, когда состояние началось («узнал»). <span class="pt">Sabia que ele estava em Lisboa</span> — знал и всё. <span class="pt">Soube ontem</span> — до вчера не знал, со вчера знаю.</p>
@@ -10111,8 +10120,22 @@ var APP_VERSION = "2026-12-02.1";
     document.querySelectorAll(".topic-screen[data-prepared]").forEach(buildWordsCol);
     document.querySelectorAll(".topic-screen[data-prepared]").forEach(syncRuleVoice);
     relabelImages();
+    relabelChrome();
     renderBairro();
     if(SH){ SH.h.trs = null; shRender(); }
+  }
+
+  // Подписи в атрибутах (title, aria-label): data-en переписывает только
+  // innerHTML и до них не дотягивается. Элементы панели Z5 создаёт код,
+  // и при старте их ещё нет — тогда подпись ставит сам initLaptop.
+  function relabelChrome(){
+    function set(sel, attr, ru, en){ var e = document.querySelector(sel); if(e) e.setAttribute(attr, L(ru, en)); }
+    set("#updX", "aria-label", "Закрыть", "Close");
+    set("#side", "aria-label", "Разделы курса", "Course sections");
+    set(".side-resize", "aria-label", "Ширина панели", "Panel width");
+    set(".words-resize", "aria-label", "Ширина колонки слов", "Word column width");
+    var sp = document.getElementById("speedToggle");
+    if(sp) sp.title = speedTitle();
   }
 
   function setLang(v){
@@ -10244,8 +10267,8 @@ var APP_VERSION = "2026-12-02.1";
                 note:"Так же ломаются его родственники: impedir, despedir-se.",
                 noteEn:"Its relatives break the same way: impedir, despedir-se." },
     "perder": { presente:["perco","perdes","perde","perdemos","perdem"] },
-    "sair":   { presente:["saio","sais","sai","saímos","saem"], preterito:["saí","saíste","saiu","saímos","saíram"] },
-    "cair":   { presente:["caio","cais","cai","caímos","caem"], preterito:["caí","caíste","caiu","caímos","caíram"] },
+    "sair":   { presente:["saio","sais","sai","saímos","saem"], preterito:["saí","saíste","saiu","saímos","saíram"], imperfeito:["saía","saías","saía","saíamos","saíam"] },
+    "cair":   { presente:["caio","cais","cai","caímos","caem"], preterito:["caí","caíste","caiu","caímos","caíram"], imperfeito:["caía","caías","caía","caíamos","caíam"] },
     "dormir": { presente:["durmo","dormes","dorme","dormimos","dormem"],
                 note:"Меняется только форма «eu»: o→u. Тот же тип, что subir и seguir.",
                 noteEn:"Only the ‘eu’ form changes: o→u. Same type as subir and seguir." },
@@ -10254,8 +10277,53 @@ var APP_VERSION = "2026-12-02.1";
     "conseguir": { presente:["consigo","consegues","consegue","conseguimos","conseguem"] },
     "servir": { presente:["sirvo","serves","serve","servimos","servem"] },
     "preferir":{ presente:["prefiro","preferes","prefere","preferimos","preferem"] },
-    "vestir": { presente:["visto","vestes","veste","vestimos","vestem"] }
+    "vestir": { presente:["visto","vestes","veste","vestimos","vestem"] },
+    "medir":  { presente:["meço","medes","mede","medimos","medem"] },
+    "repetir":{ presente:["repito","repetes","repete","repetimos","repetem"] },
+    "sentir": { presente:["sinto","sentes","sente","sentimos","sentem"] },
+    "passear":{ presente:["passeio","passeias","passeia","passeamos","passeiam"],
+                note:"В формах с ударением на основе между e и окончанием вырастает i: passeio, passeia. Там, где ударение уходит на окончание, его нет: passeamos.",
+                noteEn:"Where the stress falls on the stem, an i grows between the e and the ending: passeio, passeia. Where the stress moves to the ending, it isn't there: passeamos." }
   };
+
+  // Приставочные от неправильных: com+pôr, des+fazer, man+ter. Они ломаются
+  // там же и так же, как глагол-основа, поэтому своих таблиц у них нет —
+  // формы берутся у основы и склеиваются с приставкой. Список явный, а не
+  // «всё, что кончается на -ter / -ver»: meter, bater, escrever, viver —
+  // правильные. Исключение — -por: так кончаются только родственники pôr.
+  var DERIV = {
+    desfazer:"fazer", refazer:"fazer", satisfazer:"fazer",
+    impedir:"pedir", despedir:"pedir", expedir:"pedir",
+    manter:"ter", conter:"ter", obter:"ter", deter:"ter", reter:"ter", entreter:"ter",
+    rever:"ver", prever:"ver"
+  };
+  // У приставочных от ter ударение падает на последний слог, и односложные
+  // формы получают акут: tens → conténs, tem → contém (а têm остаётся têm).
+  var DERIV_ACCENT = { ter: { tens:"téns", tem:"tém" } };
+
+  function verbBase(w){
+    if(w !== "pôr" && /.p[oô]r$/.test(w)) return { base:"pôr", pre:w.slice(0, -3) };
+    if(DERIV[w]) return { base:DERIV[w], pre:w.slice(0, w.length - DERIV[w].length) };
+    return null;
+  }
+  function derivIrreg(d){
+    var src = IRREG[d.base], acc = DERIV_ACCENT[d.base] || {}, out = {};
+    Object.keys(src).forEach(function(t){
+      if(t === "note" || t === "noteEn") return;
+      out[t] = src[t].map(function(f){ return d.pre + (acc[f] || f); });
+    });
+    out.note   = "Приставочный глагол: " + d.pre + "- + " + d.base + ". Ломается там же и так же, как " + d.base + ".";
+    out.noteEn = "A prefixed verb: " + d.pre + "- + " + d.base + ". It breaks in the same places and the same way as " + d.base + ".";
+    return out;
+  }
+  // Ввод с циркумфлексом у родственников pôr (compôr) — ошибка записи:
+  // шляпка есть только у самого pôr, чтобы отличать его от предлога por.
+  function normInf(inf){
+    var w = (inf || "").trim().toLowerCase();
+    if(w === "por") return "pôr";
+    if(/.pôr$/.test(w)) return w.slice(0, -2) + "or";
+    return w;
+  }
 
   var VERB_TR = {
     "falar":"говорить","comer":"есть","partir":"уезжать; делить","ser":"быть (свойство)",
@@ -10268,7 +10336,11 @@ var APP_VERSION = "2026-12-02.1";
     "haver":"иметься","morar":"жить, проживать","trabalhar":"работать","estudar":"учиться",
     "gostar":"нравиться","chegar":"приходить, прибывать","ficar":"оставаться; находиться",
     "começar":"начинать","beber":"пить","viver":"жить","escrever":"писать","abrir":"открывать",
-    "vestir":"надевать","crer":"верить","cair":"падать","conhecer":"быть знакомым"
+    "vestir":"надевать","crer":"верить","cair":"падать","conhecer":"быть знакомым",
+    "medir":"измерять","repetir":"повторять","sentir":"чувствовать","passear":"гулять",
+    "compor":"составлять, сочинять","supor":"предполагать","propor":"предлагать","dispor":"располагать",
+    "desfazer":"разбирать, отменять","impedir":"мешать, препятствовать","manter":"поддерживать, сохранять",
+    "conter":"содержать","obter":"получать","rever":"пересматривать; снова увидеть"
   };
 
   // Английские значения тех же глаголов. Отдельный объект, а не поле в
@@ -10284,7 +10356,11 @@ var APP_VERSION = "2026-12-02.1";
     "haver":"there to be","morar":"to live, to reside","trabalhar":"to work","estudar":"to study",
     "gostar":"to like","chegar":"to arrive","ficar":"to stay; to be located",
     "começar":"to begin","beber":"to drink","viver":"to live","escrever":"to write","abrir":"to open",
-    "vestir":"to put on, to wear","crer":"to believe","cair":"to fall","conhecer":"to know (a person, a place)"
+    "vestir":"to put on, to wear","crer":"to believe","cair":"to fall","conhecer":"to know (a person, a place)",
+    "medir":"to measure","repetir":"to repeat","sentir":"to feel","passear":"to go for a walk",
+    "compor":"to compose, to make up","supor":"to suppose","propor":"to propose","dispor":"to arrange; to have at one's disposal",
+    "desfazer":"to undo, to unpack","impedir":"to prevent","manter":"to keep, to maintain",
+    "conter":"to contain","obter":"to obtain","rever":"to review; to see again"
   };
 
   function conjKind(inf){
@@ -10320,12 +10396,12 @@ var APP_VERSION = "2026-12-02.1";
     if(tense === "futuro" || tense === "condicional") return inf + TAIL[tense][i];
     var group = kind === "pôr" ? "er" : kind;
     var stem  = inf.slice(0, -2);
-    if(kind === "pôr") stem = "po";
+    if(kind === "pôr") stem = inf.slice(0, -3) + "po";
     return spell(stem, REG[tense][group][i], inf);
   }
 
   function conjugate(inf, tense){
-    var w = (inf || "").trim().toLowerCase();
+    var w = normInf(inf);
     if(!w) return null;
     var kind = conjKind(w);
     // Движок не знает про язык: проверка 6 вырезает его из файла и исполняет
@@ -10334,16 +10410,20 @@ var APP_VERSION = "2026-12-02.1";
     if(!kind) return { error:"Инфинитив в португальском кончается на -ar, -er или -ir (и только pôr стоит особняком).",
                        errorEn:"A Portuguese infinitive ends in -ar, -er or -ir — and only pôr stands apart." };
 
-    var irr = IRREG[w] || null;
+    var der = IRREG[w] ? null : verbBase(w);
+    var irr = IRREG[w] || (der ? derivIrreg(der) : null);
     var fromInfinitive = (tense === "futuro" || tense === "condicional");
     // У dizer, fazer, trazer и pôr будущее с условным строятся от ужатого
     // инфинитива: dizer → dir + ei. Ломается при этом не одно лицо, а все
     // пять сразу, и ломается ровно основа — поэтому её и подсвечиваем.
-    var futStem = fromInfinitive ? (FUT_STEM[w] || null) : null;
+    var futStem = fromInfinitive ? (FUT_STEM[w] || (der && FUT_STEM[der.base] ? der.pre + FUT_STEM[der.base] : null)) : null;
+    // compor + por → compor: у родственников pôr инфинитив и так без шляпки,
+    // ужимать нечего, и будущее у них выходит по правилу.
+    if(futStem === w) futStem = null;
 
     var forms = [], regs = [], broken = [], ortho = null;
     var group = kind === "pôr" ? "er" : kind;
-    var stem  = kind === "pôr" ? "po" : w.slice(0, -2);
+    var stem  = kind === "pôr" ? w.slice(0, -3) + "po" : w.slice(0, -2);
     for(var i = 0; i < 5; i++){
       var reg = regularForm(w, tense, i);
       var got = (irr && irr[tense]) ? irr[tense][i]
@@ -11599,7 +11679,7 @@ var APP_VERSION = "2026-12-02.1";
     if(btn){
       nowBtn = btn; btn.classList.add("playing");
       btn.dataset.title = btn.title || "";
-      btn.title = "Остановить";
+      btn.title = L("Остановить", "Stop");
     }
     function over(){ if(btn && nowBtn === btn && tok === playTok) clearNow(); }
     if(audio){
@@ -12874,10 +12954,10 @@ var APP_VERSION = "2026-12-02.1";
           npc: { pt:"Muito bem. E o couvert? Pão, azeitonas e queijo.", say:"му́йту бай~. и у куве́р? пáу~, азэйто́наш и кэ́йжу", ru:"Отлично. А куверт? Хлеб, оливки и сыр.", en:"Very good. And the couvert? Bread, olives and cheese." },
           goal: "Couvert платный. Откажись.",
           goalEn: "The couvert is not free. Turn it down.",
-          answer: "Não, obrigado. Só a água.",
-          say: "нау~, убригáду. со́ а áгуа",
-          answerRu: "Нет, спасибо. Только вода.",
-          answerEn: "No, thank you. Just the water.",
+          answer: "Não, obrigado.",
+          say: "нау~, убригáду",
+          answerRu: "Нет, спасибо.",
+          answerEn: "No, thank you.",
           wrong: [
             { t:"Sim, se faz favor.", why:"Согласие — и хлеб с оливками появятся в счёте отдельной строкой. Это не бесплатное угощение.", whyEn:"Say yes and the bread and olives show up as their own line on the bill. It is not a free welcome snack." },
             { t:"Não percebi.", why:"Щит уместен, когда не понял; вопрос здесь ясен, а уклончивый ответ оставит couvert на столе — и в счёте.", whyEn:"The shield phrase is for when you did not understand; here the question is clear, and a vague answer leaves the couvert on the table — and on the bill." }
@@ -13305,7 +13385,7 @@ var APP_VERSION = "2026-12-02.1";
   function renderDgEar(box, sc, step, head, log){
     var done = dgRun.answered;
     var now = done
-      ? dgBubble(THEM(), "now", step.npc.pt, step.npc.say, L(step.npc.ru, step.npc.en), true)
+      ? dgBubble(THEM(), "now", step.npc.pt, step.npc.say, L(step.npc.ru, step.npc.en), true, step.npc.audio)
       : '<div class="dg-turn now"><div class="dg-who">'+THEM()+'</div><div class="dg-bubble">' +
           '<div class="dg-pt dg-ear-hidden">• • •</div>' +
           earListenHtml(step.npc.pt, step.npc.audio, L("Послушать","Listen")) + '</div></div>';
@@ -15113,9 +15193,12 @@ var APP_VERSION = "2026-12-02.1";
 
     var groupName = L({ ar:"первое (-ar)", er:"второе (-er)", ir:"третье (-ir)", "pôr":"особое (pôr)" }[r.kind],
                       { ar:"first (-ar)", er:"second (-er)", ir:"third (-ir)", "pôr":"a class of its own (pôr)" }[r.kind]);
+    // У ir основы нет вовсе (ir − ir = пусто): фраза «основа -» была бы пустой.
+    var stemShown = r.kind === "pôr" ? r.inf.slice(0,-3) + "po" : r.inf.slice(0,-2);
     var html = '<span class="step"><b>1.</b> ' +
-               L("Спряжение " + groupName + ", основа", "The " + groupName + " conjugation, stem") + ' <b>' +
-               escapeHtml(r.kind === "pôr" ? "po-" : r.inf.slice(0,-2) + "-") + '</b>.</span>';
+               (stemShown
+                 ? L("Спряжение " + groupName + ", основа", "The " + groupName + " conjugation, stem") + ' <b>' + escapeHtml(stemShown + "-") + '</b>.'
+                 : L("Спряжение " + groupName + ".", "The " + groupName + " conjugation.")) + '</span>';
 
     if(tense === "futuro" || tense === "condicional"){
       html += '<span class="step"><b>2.</b> ' +
@@ -15408,9 +15491,9 @@ var APP_VERSION = "2026-12-02.1";
     if(!exitToast){
       exitToast = document.createElement("div");
       exitToast.className = "exit-toast";
-      exitToast.textContent = "Нажми «назад» ещё раз, чтобы выйти";
       document.body.appendChild(exitToast);
     }
+    exitToast.textContent = L("Нажми «назад» ещё раз, чтобы выйти", "Press “back” again to exit");
     exitToast.classList.add("show");
     clearTimeout(exitTimer);
     exitTimer = setTimeout(hideExitToast, 2500);
@@ -17174,7 +17257,7 @@ var APP_VERSION = "2026-12-02.1";
     }
     var can = a1Pick().length >= 5;
     if(!can) h += '<p class="a1-note">' + L("Срез собирается из пройденного: пройди ещё несколько тем — и он появится.", "The check-in is built from what you've done: finish a few more topics and it will appear.") + '</p>';
-    else if(due) h += '<div class="part-acts"><button type="button" class="part-btn go" data-a1="start">' + L("Пройти срез · ~15 мин", "Take the check-in · ~15 min") + '</button></div>';
+    else if(due || !last) h += '<div class="part-acts"><button type="button" class="part-btn go" data-a1="start">' + L("Пройти срез · ~15 мин", "Take the check-in · ~15 min") + '</button></div>';
     else {
       var left = Math.max(1, Math.ceil((A1_SREZ_DAYS * 864e5 - (Date.now() - last.ts)) / 864e5));
       h += '<p class="a1-note">' + L("Следующий срез — примерно через " + left + " " + plural(left, "день", "дня", "дней") + ".", "The next check-in is due in about " + left + (left === 1 ? " day." : " days.")) + '</p>' +
@@ -18137,7 +18220,7 @@ var APP_VERSION = "2026-12-02.1";
       rep += '<h2 class="plain">' + L("Повторить " + pn + " " + plural(pn, "фразу", "фразы", "фраз"), "Review " + pn + " " + (pn === 1 ? "phrase" : "phrases")) + '</h2>' +
              '<p>' + L("Фразы из пройденных тем вперемешку: сначала пишешь сам, «Не помню» открывает слова. Лучше в начале занятия.", "Phrases from finished topics, mixed together: first you write it yourself, “I don't remember” opens the words. Best at the start of a session.") + '</p>' +
              '<div class="go"><button type="button" class="btn btn-line" data-open="fila">' + L("Начать повторение", "Start the review") + '</button><span class="mins">~5' + L(" мин", " min") + '</span></div>' +
-             (due ? '<p class="alt">' + due + ' ' + (LANG === "en" ? (due === 1 ? "word is" : "words are") + ' also due in <button type="button" class="wc-link" data-open="vocab">Dicionário</button>' : plural(due, "слово", "слова", "слов") + ' ждут и в <button type="button" class="wc-link" data-open="vocab">Dicionário</button>') + '</p>' : '');
+             (due ? '<p class="alt">' + due + ' ' + (LANG === "en" ? (due === 1 ? "word is" : "words are") + ' also due in <button type="button" class="wc-link" data-open="vocab">Dicionário</button>' : plural(due, "слово ждёт", "слова ждут", "слов ждут") + ' и в <button type="button" class="wc-link" data-open="vocab">Dicionário</button>') + '</p>' : '');
     } else if(due){
       rep += '<h2 class="plain">' + due + ' ' + (LANG === "en" ? (due === 1 ? "word is" : "words are") + ' due for review' : plural(due, "слово ждёт", "слова ждут", "слов ждут") + ' повторения') + '</h2>' +
              '<p>' + L("Слова из Dicionário вперемешку по темам. Лучше сделать это в начале занятия.", "Words from Dicionário, mixed across topics. Best done at the start of a session.") + '</p>' +
@@ -18349,7 +18432,7 @@ var APP_VERSION = "2026-12-02.1";
     var h = document.createElement("div");
     h.className = "words-resize"; h.tabIndex = 0;
     h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical");
-    h.setAttribute("aria-label", "Ширина колонки слов");
+    h.setAttribute("aria-label", L("Ширина колонки слов", "Word column width"));
     document.body.appendChild(h);
     function colEl(){ return document.querySelector(".topic-screen.active.has-words > .words-col"); }
     function curW(){ return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--words-w"), 10) || DEF; }
@@ -18406,7 +18489,7 @@ var APP_VERSION = "2026-12-02.1";
     // Панель.
     var side = document.createElement("aside");
     side.className = "side"; side.id = "side";
-    side.setAttribute("aria-label", "Разделы курса");
+    side.setAttribute("aria-label", L("Разделы курса", "Course sections"));
     document.body.insertBefore(side, document.body.firstChild);
     side.addEventListener("click", function(e){
       var act = e.target.closest("[data-sideact]");
@@ -18447,7 +18530,7 @@ var APP_VERSION = "2026-12-02.1";
     var handle = document.createElement("div");
     handle.className = "side-resize"; handle.tabIndex = 0;
     handle.setAttribute("role", "separator"); handle.setAttribute("aria-orientation", "vertical");
-    handle.setAttribute("aria-label", "Ширина панели");
+    handle.setAttribute("aria-label", L("Ширина панели", "Panel width"));
     handle.setAttribute("aria-valuemin", "200");
     document.body.insertBefore(handle, side.nextSibling);
     var savedW = 0;

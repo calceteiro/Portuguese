@@ -188,7 +188,9 @@ function checkIrregulars() {
   const start = html.indexOf('var IRREG = {');
   const end   = html.indexOf('\n  };', start);
   if (start < 0 || end < 0) { bad('не нашёл таблицу IRREG'); return; }
-  const body = html.slice(start, end);
+  // Вместе с закрывающей «\n  };»: без неё у последнего глагола нет опоры
+  // для просмотра вперёд в регулярке ниже, и он молча выпадает из подсчёта.
+  const body = html.slice(start, end + '\n  };'.length);
 
   let verbs = 0, problems = 0;
   for (const v of body.matchAll(/"([^"]+)":\s*\{([\s\S]*?)\n(?=\s*"|\s*\};)/g)) {
@@ -430,7 +432,7 @@ function checkConjugadorEn() {
     const start = html.indexOf(marker);
     if (start < 0) return null;
     const end = html.indexOf('\n  };', start);
-    return end < 0 ? null : html.slice(start, end);
+    return end < 0 ? null : html.slice(start, end + '\n  };'.length);
   };
 
   let problems = 0;
