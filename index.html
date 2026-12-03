@@ -49,20 +49,20 @@
   @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
   :root{
-    --bg:#F2F5F4;
+    --bg:#F6F5F1;   /* тёплый известняк (разбор 3.12): ближе к кремовым иллюстрациям */
     --card:#FFFFFF;
-    --ink:#16211C;
-    --ink-fixed:#16211C;
-    --muted:#5A6A63;
+    --ink:#18201C;
+    --ink-fixed:#18201C;
+    --muted:#56625C;
     /* Пара к --ink-fixed: приглушённый текст на светлых плашках, которые
        остаются светлыми и в тёмной теме. Не переворачивается. */
-    --muted-fixed:#5A6A63;
+    --muted-fixed:#56625C;
 
     /* Блоки курса */
-    --base:#1F7A5A;      --base-tint:#E3F3EC;      --base-deep:#14523F;
-    --presente:#2D6FBF;  --presente-tint:#E6EEF9;  --presente-deep:#1B4880;
-    --passado:#B5452F;   --passado-tint:#FBEAE6;   --passado-deep:#7A2C1D;
-    --expansao:#7A4FA3;  --expansao-tint:#F0E9F7;  --expansao-deep:#4E2F6B;
+    --base:#1B6F52;      --base-tint:#E3F3EC;      --base-deep:#14523F;
+    --presente:#2362B0;  --presente-tint:#E6EEF9;  --presente-deep:#1B4880;
+    --passado:#B3412B;   --passado-tint:#FBEAE6;   --passado-deep:#7A2C1D;
+    --expansao:#72469C;  --expansao-tint:#F0E9F7;  --expansao-deep:#4E2F6B;
 
     /* ser / estar — сквозная цветовая пара всего курса. Это главное
        разделение португальского, и оно значит одно и то же на любом экране:
@@ -74,8 +74,8 @@
        в тёмной теме 3.9:1 — мало для мелких подписей. Плашки и маркеры красим
        базовой парой, буквы — этой. Пара -fixed не переворачивается: она стоит
        на светлых плашках, которые светлые в обеих темах. */
-    --ser-ink:#8A5416;   --ser-ink-fixed:#8A5416;
-    --estar-ink:#2F5FC0; --estar-ink-fixed:#2F5FC0;
+    --ser-ink:#875114;   --ser-ink-fixed:#875114;
+    --estar-ink:#2556B5; --estar-ink-fixed:#2556B5;
 
     /* Род существительного — вторая сквозная пара, нужна с темы 0.5.
        Устроена так же, как ser/estar: базовая пара держит плашки и тинты,
@@ -86,68 +86,92 @@
     --masc-ink:#2A62A8; --masc-ink-fixed:#2A62A8;
     --fem-ink:#B03A70;  --fem-ink-fixed:#B03A70;
 
-    --ok:#2E9E5B; --ok-tint:#E4F5EA;
-    --bad:#C4453A; --bad-tint:#FDECEC;
+    --ok:#1E7A46; --ok-tint:#E5F4EB;
+    --bad:#B8362C; --bad-tint:#FDECEB;
+    /* Цвет блока для ТЕКСТА и цифр. На светлом совпадает с самим блоком,
+       в тёмной теме осветлён (6.2–7.5:1 на --card); заливки с белым текстом
+       (чипы, активные кнопки) держит базовый, тёмный цвет блока. */
+    --base-ink:var(--base); --presente-ink:var(--presente); --passado-ink:var(--passado); --expansao-ink:var(--expansao);
+    /* Врезки «совет» и «ловушка»: светлые на светлом, тёмный тинт с яркой
+       полосой — в тёмной теме. Текст в них переворачивается вместе с фоном. */
+    --tip-bg:#EAF6EE; --tip-ink:var(--ink); --trap-bg:#FDF0EE; --trap-ink:var(--ink);
+    /* Тёмная зелень для ссылок на светлых плашках .pair-cell — они светлые в обеих темах. */
+    --base-deep-fixed:#14523F;
 
-    --radius:16px;
+    /* Радиусы (разбор 3.12): контролы, врезки и поля, карточки. */
+    --r-sm:8px; --r-md:12px; --r-lg:16px;
+    --radius:var(--r-lg);
     --font-pt:'Manrope','Golos Text',sans-serif;
     --font-ru:'Golos Text',sans-serif;
     --font-lat:'Manrope','Golos Text',sans-serif;
 
     /* Z5: ноутбучный вид (≥1024px). Телефон этих переменных не читает. */
-    --line:#DFE5E2;          /* рамки и разделители панели */
-    --side-bg:#E9EFEC;       /* фон левой панели — на тон темнее --bg */
+    --line:#E3DFD6;          /* hairline: рамки карточек и разделители */
+    --line-strong:#D3CEC3;   /* рамки полей ввода и пунктиры — заметнее hairline */
+    --side-bg:#EFECE5;       /* фон левой панели — на тон темнее --bg */
     --side-current:#D3EBDF;  /* строка текущей темы */
-    --side-w:272px; --side-rail:64px; --words-w:288px; --read-w:680px; --z5-gap:32px;
+    --side-w:280px; --side-rail:64px; --words-w:288px; --read-w:680px; --z5-gap:32px;
   }
 
   body.dark{
-    --line:#2F3A36; --side-bg:#0B100E; --side-current:#1C3329;
-    --bg:#101614;
-    --card:#19211E;
-    --ink:#ECF1EE;
-    --muted:#97A8A0;
+    --line:rgba(255,255,255,0.09); --line-strong:rgba(255,255,255,0.16); --side-bg:#0C100E; --side-current:#1C3329;
+    --bg:#111614;
+    --card:#19201D;
+    --ink:#EEF2EF;
+    --muted:#9AA8A1;
+    --base-ink:#4CC293; --presente-ink:#6AA6EC; --passado-ink:#EB816A; --expansao-ink:#BA92E3;
+    /* Тинты и «глубокие» цвета блоков переворачиваются: тёмная подложка,
+       светлая буква. Прежде тинты оставались светлыми и в тёмной теме
+       и работали как прожектор (разбор 3.12, §3). */
+    --base-tint:#183128;     --base-deep:#8EE0BD;
+    --presente-tint:#1A2740; --presente-deep:#A9C8F2;
+    --passado-tint:#36211C;  --passado-deep:#F4AE9C;
+    --expansao-tint:#2B2139; --expansao-deep:#D4BCEE;
+    --ok:#4CC281; --ok-tint:#162920;
+    --bad:#F0756C; --bad-tint:#2E1A19;
+    --tip-bg:#172821; --tip-ink:#D8ECE2; --trap-bg:#2C1B1A; --trap-ink:#F6DFDD;
     --ser-ink:#D9973F;
     --estar-ink:#5CA8E0;
     --masc-ink:#5F97DC;
     --fem-ink:#DE6F9F;
     /* Ссылки в тексте: акцентный зелёный, осветлённый под тёмный фон —
        8:1 на --bg, 7.3:1 на --card. Браузерный #0000EE здесь нечитаем. */
-    --link:#4FC08D;
+    --link:#52C99A;
   }
   /* :not(.active) обязателен. Без него активная вкладка в тёмной теме теряет
      заливку: у «body.dark .subnav-btn» специфичность выше, чем у
      «.subnav-btn.active» (лишний элемент body), и порядок правил не спасает. */
-  body.dark .subnav-btn:not(.active){background:var(--card); border-color:#2F3A36;}
-  body.dark .examples li{border-top-color:#27312D;}
-  body.dark .why-note{border-top-color:#27312D;}
-  body.dark .mini-text .ru-translation{border-top-color:#27312D;}
-  body.dark th, body.dark td{border-bottom-color:#27312D;}
-  body.dark .tool-row{border-color:#2F3A36;}
-  body.dark .btn-reveal, body.dark .btn-translate{border-color:#2F3A36;}
+  body.dark .subnav-btn:not(.active){background:var(--card); border-color:var(--line-strong);}
+  body.dark .examples li{border-top-color:var(--line);}
+  body.dark .why-note{border-top-color:var(--line);}
+  body.dark .mini-text .ru-translation{border-top-color:var(--line);}
+  body.dark th, body.dark td{border-bottom-color:var(--line);}
+  body.dark .tool-row{border-color:var(--line-strong);}
+  body.dark .btn-reveal, body.dark .btn-translate{border-color:var(--line-strong);}
   body.dark .back-btn:active{background:rgba(255,255,255,0.08);}
-  body.dark .settings-btn{border-color:#2F3A36;}
-  body.dark .chip{border-color:#2F3A36;}
-  body.dark .sound-row{border-top-color:#27312D;}
-  body.dark .conj-out{border-top-color:#27312D;}
+  body.dark .settings-btn{border-color:var(--line-strong);}
+  body.dark .chip{border-color:var(--line-strong);}
+  body.dark .sound-row{border-top-color:var(--line);}
+  body.dark .conj-out{border-top-color:var(--line);}
   /* :where — чтобы не перебить ссылки со своим цветом (.credit a и т. п.
      объявлены ниже с той же специфичностью и выигрывают порядком). На
-     светлых плашках, которые остаются светлыми и в тёмной теме, — тёмный
-     зелёный: 7.9:1 на --base-tint. */
+     светлых плашках .pair-cell, которые остаются светлыми и в тёмной теме, —
+     тёмный зелёный --base-deep-fixed. */
   body.dark :where(a:not([class])){color:var(--link);}
-  body.dark :where(.trap, .tip, .contrast, .pair-cell) a{color:var(--base-deep);}
-  /* Акцентные блоки намеренно сохраняют светлый фон и в тёмной теме —
-     читаются как заметки маркером. Значит и текст в них надо приколотить
-     к тёмной краске, иначе --ink перевернётся и станет невидимым. */
-  body.dark .trap, body.dark .tip, body.dark .contrast .label,
-  body.dark .contrast p,
+  body.dark :where(.pair-cell) a{color:var(--base-deep-fixed);}
+  /* Врезки .tip / .trap / .contrast (3.12, разбор Antigravity): в тёмной теме
+     больше НЕ светлые. Прежнее решение «светлые плашки — заметки маркером»
+     отменено: светлый прямоугольник на тёмном экране бил по глазам. Теперь —
+     тёмный тинт и яркая левая полоса; текст переворачивается вместе с фоном
+     (--tip-ink / --trap-ink / --ink), буквы ser/estar и рода — обычной
+     переворачиваемой парой -ink (на тёмном тинте ≥5:1, проверено скриптом).
+     Светлой в обеих темах осталась только .pair-cell: её смысл — сам цвет
+     ячейки (охра/синий, м./ж.), поэтому текст в ней приколочен -fixed. */
   body.dark .pair-cell{ color:var(--ink-fixed); }
-  /* Буквы ser/estar и рода внутри этих же светлых плашек — закреплённой парой
-     -ink-fixed: перевёрнутый --ser-ink (#D9973F) на #EAF6EE даёт ~2:1. */
-  .tip .se, .trap .se, .contrast .se, .pair-cell .se{color:var(--ser-ink-fixed);}
-  .tip .es, .trap .es, .contrast .es, .pair-cell .es{color:var(--estar-ink-fixed);}
-  .tip .m, .trap .m, .contrast .m, .pair-cell .m{color:var(--masc-ink-fixed);}
-  .tip .f, .trap .f, .contrast .f, .pair-cell .f{color:var(--fem-ink-fixed);}
+  .pair-cell .se{color:var(--ser-ink-fixed);}
+  .pair-cell .es{color:var(--estar-ink-fixed);}
+  .pair-cell .m{color:var(--masc-ink-fixed);}
+  .pair-cell .f{color:var(--fem-ink-fixed);}
   /* Метки рода красятся парой --masc-ink / --fem-ink, и она переворачивается
      здесь же, вместе с --ser-ink / --estar-ink. Отдельных правил для .m и .f
      больше не нужно: базовые --masc и --fem остались нетронутыми и держат
@@ -173,7 +197,7 @@
   .settings-btn{
     font-family:var(--font-lat); font-weight:800; font-size:0.78rem;
     padding:7px 13px; min-height:34px; border-radius:20px;
-    border:1.5px solid #DFE5E2; background:var(--card); color:var(--muted); cursor:pointer;
+    border:1.5px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer;
   }
 
   /* ---------- ПЕРЕХОД ПО БЛОКАМ ---------- */
@@ -200,14 +224,14 @@
   .hero{max-width:640px; margin:0 auto; padding:18px 16px 6px;}
   .eyebrow{
     font-family:var(--font-lat); font-size:0.7rem; font-weight:800; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--base);
+    text-transform:uppercase; color:var(--base-ink);
   }
   .hero h1{font-size:1.6rem; line-height:1.25; margin:8px 0 10px; font-weight:700;}
   .hero p{margin:0 0 10px; color:var(--muted); font-size:0.95rem;}
   .hero-note{font-size:0.85rem !important;}
   [hidden]{display:none !important;}
   .hero p.hero-facts{font-family:var(--font-lat); font-size:0.8rem; font-weight:700; color:var(--ink); margin:0 0 4px;}
-  .hero-facts b{color:var(--base); font-weight:800;}
+  .hero-facts b{color:var(--base-ink); font-weight:800;}
   .hero-sample{margin:12px 0 0;}
   .sample-tab{
     display:inline-block; font-family:var(--font-lat); font-size:0.72rem; font-weight:700;
@@ -216,7 +240,7 @@
   .sample-win{background:var(--card); border-radius:0 var(--radius) var(--radius) var(--radius); padding:10px 14px 12px;}
   .hero .sample-win .dline{color:var(--ink); font-size:1rem; margin:0 0 3px;}
   .sample-gloss{
-    display:inline-block; margin-top:8px; padding:6px 11px; border-radius:9px;
+    display:inline-block; margin-top:8px; padding:6px 11px; border-radius:var(--r-sm);
     background:var(--base-tint); color:var(--base-deep); font-family:var(--font-ru); font-size:0.84rem;
   }
   .sample-gloss:empty{display:none;}
@@ -225,35 +249,35 @@
   .credit{font-size:0.76rem; color:var(--muted); margin:10px 0 0; text-align:center;}
   .credit a{color:inherit; text-decoration:underline; text-underline-offset:2px;}
   .app-meta{font-size:0.85rem; color:var(--muted); margin:0 0 6px;}
-  .app-meta button{background:none; border:none; padding:0; margin-left:4px; color:var(--base); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .app-meta button{background:none; border:none; padding:0; margin-left:4px; color:var(--base-ink); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
   .upd-status{margin-left:6px;}
   .side-meta{display:none;}
   /* Плашка «Доступно обновление»: тёмная в обеих темах (пара -fixed не
      переворачивается), узкая, прижата к низу; пока видна, у body есть запас
      снизу, чтобы не закрывать последние строки. */
   .upd-bar{position:fixed; left:12px; right:12px; bottom:12px; margin:0 auto; max-width:420px; z-index:60;
-    display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:14px;
+    display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:var(--r-lg);
     background:var(--ink-fixed); color:#fff; border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 16px rgba(0,0,0,.28);
     font-family:var(--font-ru); font-size:0.84rem;}
   .upd-bar[hidden]{display:none;}
   .upd-bar span{flex:1; min-width:0;}
   .upd-bar button{font-family:var(--font-ru); cursor:pointer;}
-  .upd-bar .upd-go{background:#fff; color:var(--ink-fixed); border:none; border-radius:9px; padding:7px 14px; font-size:0.84rem; font-weight:700;}
+  .upd-bar .upd-go{background:#fff; color:var(--ink-fixed); border:none; border-radius:var(--r-sm); padding:7px 14px; font-size:0.84rem; font-weight:700;}
   .upd-bar .upd-x{background:none; border:none; color:#fff; opacity:.75; font-size:1.2rem; line-height:1; padding:4px 8px;}
   body.has-update{padding-bottom:72px;}
   .install-note{font-size:0.82rem; color:var(--muted); margin:-8px 0 14px;}
   .install-note button{
-    background:none; border:1.5px solid var(--base); color:var(--base); border-radius:10px;
+    background:none; border:1.5px solid var(--base); color:var(--base-ink); border-radius:var(--r-sm);
     padding:7px 12px; font-family:var(--font-ru); font-size:0.85rem; font-weight:600; cursor:pointer;
   }
   .about-link{
     display:block; width:100%; text-align:left; margin:6px 0 16px; padding:0;
-    background:none; border:none; color:var(--base); font-family:var(--font-ru);
+    background:none; border:none; color:var(--base-ink); font-family:var(--font-ru);
     font-size:0.88rem; font-weight:600; cursor:pointer;
   }
 
   .progress-wrap{margin:14px 0 6px;}
-  .progress-track{height:8px; border-radius:6px; background:#E0E7E4; overflow:hidden;}
+  .progress-track{height:8px; border-radius:6px; background:var(--line); overflow:hidden;}
   body.dark .progress-track{background:#26302C;}
   .progress-fill{height:100%; width:0; background:var(--base); border-radius:6px; transition:width .3s;}
   .progress-text{font-size:0.82rem; color:var(--muted); margin-top:6px;}
@@ -265,7 +289,7 @@
   .level-meter-label{font-size:0.82rem; font-weight:700;}
   .level-meter-pct{font-family:var(--font-lat); font-weight:800; font-size:1.05rem;}
   .level-track{display:flex; gap:3px; height:10px; margin:10px 0 8px;}
-  .level-seg{border-radius:5px; overflow:hidden; background:#E0E7E4;}
+  .level-seg{border-radius:5px; overflow:hidden; background:var(--line);}
   body.dark .level-seg{background:#26302C;}
   .level-seg span{display:block; height:100%; border-radius:5px;}
   .level-legend{display:flex; flex-wrap:wrap; gap:10px; font-size:0.72rem; color:var(--muted);}
@@ -279,7 +303,7 @@
   .review-head{font-size:0.8rem; font-weight:800; color:var(--bad); margin-bottom:8px;}
   .review-item{
     display:block; width:100%; text-align:left; background:var(--card);
-    border:1.5px solid #F0C9C5; border-radius:10px; padding:9px 12px; margin-bottom:6px;
+    border:1.5px solid #F0C9C5; border-radius:var(--r-sm); padding:9px 12px; margin-bottom:6px;
     font-family:var(--font-ru); font-size:0.88rem; cursor:pointer; color:var(--ink);
   }
   .review-title{font-weight:600;}
@@ -287,13 +311,13 @@
   .review-item.start-item{display:flex; align-items:center; gap:10px; border-color:var(--base);}
   .start-text{flex:1; min-width:0;}
   .start-text .review-why{margin-top:0; margin-bottom:1px;}
-  .start-minutes{flex:none; font-family:var(--font-lat); font-size:0.76rem; font-weight:800; color:var(--base);}
+  .start-minutes{flex:none; font-family:var(--font-lat); font-size:0.76rem; font-weight:800; color:var(--base-ink);}
 
   main{max-width:640px; margin:0 auto; padding:8px 16px 60px;}
 
   .level-divider{display:flex; align-items:center; gap:10px; margin:26px 0 12px; color:var(--muted);}
-  .level-divider::before, .level-divider::after{content:""; flex:1; height:1px; background:#DDE4E1;}
-  body.dark .level-divider::before, body.dark .level-divider::after{background:#27312D;}
+  .level-divider::before, .level-divider::after{content:""; flex:1; height:1px; background:var(--line);}
+  body.dark .level-divider::before, body.dark .level-divider::after{background:var(--line);}
   .level-divider span{font-family:var(--font-lat); font-size:0.7rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;}
 
   .era-header{margin:0 0 10px;}
@@ -311,7 +335,7 @@
   .topic-list{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
   .topic-row{
     display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-    background:var(--card); border:none; border-radius:12px; padding:13px 14px;
+    background:var(--card); border:none; border-radius:var(--r-md); padding:13px 14px;
     font-family:var(--font-ru); font-size:0.95rem; color:var(--ink); cursor:pointer;
   }
   .topic-row:active{transform:scale(0.995);}
@@ -349,10 +373,10 @@
 
   .tool-row{
     display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-    background:transparent; border:1.5px dashed #D2DBD7; border-radius:12px; padding:12px 14px;
+    background:transparent; border:1.5px dashed var(--line-strong); border-radius:var(--r-md); padding:12px 14px;
     font-family:var(--font-ru); font-size:0.92rem; color:var(--ink); cursor:pointer; font-weight:600;
   }
-  .tool-icon{font-size:1.05rem;}
+  .tool-icon{display:inline-flex; color:var(--muted); flex:none;}
   /* Инструменты: отдельный блок над курсом, три группы с тихими подписями.
      Подпись — не заголовок раздела: мелкая, цвета --muted, без капса. */
   .tools-group{margin-bottom:30px;}
@@ -371,18 +395,19 @@
 
   /* ---------- Иллюстрации: .scene-img, «O bairro da Ana» ---------- */
   .scene-img{margin:0 0 14px;}
-  .scene-img img{display:block; width:100%; height:auto; border-radius:14px;}
+  .scene-img img{display:block; width:100%; height:auto; border-radius:var(--r-lg);}
   .scene-img figcaption{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.4;}
   body.dark .scene-img img{filter:brightness(.88); border:1px solid var(--line);}
   /* Главная: полоса героев под «Начать здесь» (только пока прогресса нет) и
      миниатюра сцены цели в «Продолжить». Обрезка — CSS-ом, файл тот же. */
   .cast-strip{display:block; width:100%; margin:12px 0 14px; padding:0; border:0; background:none; text-align:left; cursor:pointer; color:var(--ink); font-family:var(--font-ru);}
-  .cast-strip img{display:block; width:100%; height:108px; object-fit:cover; object-position:50% 8%; border-radius:14px;}
-  .cast-strip .cast-cap{display:block; font-size:0.84rem; font-weight:600; color:var(--base); margin:6px 2px 0; line-height:1.35;}
-  .go-thumb{flex:none; width:68px; height:68px; object-fit:cover; border-radius:12px; display:block;}
+  .cast-strip{display:flex; align-items:center; gap:12px; padding:9px 12px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--card);}
+  .cast-strip .cast-cap{display:block; font-size:0.84rem; color:var(--muted); line-height:1.35;}
+  .cast-strip .cast-cap b{color:var(--ink); font-weight:700;}
+  .go-thumb{flex:none; width:68px; height:68px; object-fit:cover; border-radius:var(--r-md); display:block;}
   .review-item.has-thumb{display:flex; align-items:center; gap:12px;}
   .review-item.has-thumb .th-text{flex:1; min-width:0;}
-  body.dark .cast-strip img, body.dark .go-thumb{filter:brightness(.88); border:1px solid var(--line);}
+  body.dark .go-thumb{filter:brightness(.88); border:1px solid var(--line);}
   .cast-list{list-style:none; margin:0 0 6px; padding:0;}
   .cast-list li{padding:9px 0; border-top:1px solid var(--line); font-size:0.92rem; line-height:1.45;}
   .cast-list li:first-child{border-top:none;}
@@ -390,7 +415,7 @@
   .map-hint{color:var(--muted); font-size:0.88rem; margin:0 0 10px;}
   .bairro-wrap{max-width:560px; margin:0 auto;}
   .bairro-map{position:relative;}
-  .bairro-map img{display:block; width:100%; height:auto; border-radius:14px;}
+  .bairro-map img{display:block; width:100%; height:auto; border-radius:var(--r-lg);}
   body.dark .bairro-map img{filter:brightness(.88); border:1px solid var(--line);}
   .bairro-pins{position:absolute; inset:0;}
   .place-pin{position:absolute; transform:translate(-50%,-50%); width:36px; height:36px; padding:0; border-radius:50%;
@@ -398,19 +423,21 @@
     display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,.35);}
   .place-pin.on{background:#FFD66B; transform:translate(-50%,-50%) scale(1.15); z-index:2;}
   .place-pin:focus-visible{outline:3px solid #1B66D1; outline-offset:2px;}
-  .place-panel{margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--ink);}
+  .place-panel{margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px 14px; color:var(--ink);}
   .place-panel .place-hint{margin:0; color:var(--muted); font-size:0.9rem;}
   .place-name{font-weight:800; font-size:1.05rem;}
   .place-name small{font-weight:600; color:var(--muted); font-size:0.85rem;}
   .place-note{margin:4px 0 0; font-size:0.88rem; color:var(--muted);}
   .place-grp{margin:12px 0 2px; font-size:0.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted);}
   .place-link{display:flex; gap:8px; align-items:baseline; width:100%; min-height:40px; text-align:left; margin-top:6px; padding:9px 12px;
-    background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; font-family:var(--font-ru); font-size:0.92rem; cursor:pointer;}
+    background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:var(--r-sm); font-family:var(--font-ru); font-size:0.92rem; cursor:pointer;}
   .place-link b{font-family:var(--font-lat); color:var(--base-deep);}
-  body.dark .place-link b{color:var(--base);}
+  body.dark .place-link b{color:var(--base-ink);}
 
   /* ---------- ЭКРАН ТЕМЫ ---------- */
-  .topic-screen{max-width:640px; margin:0 auto; padding:0 16px 70px;}
+  /* Снизу запас под плавающую «← Все темы» (≈40px + 18px от края): без него
+     пилюля закрывала последние строки таблицы или карточки на 390px. */
+  .topic-screen{max-width:640px; margin:0 auto; padding:0 16px 96px;}
   .topic-topbar{position:sticky; top:0; background:var(--bg); padding:12px 0 8px; z-index:5; display:flex; align-items:center; gap:8px;}
 
   /* Переключатель языка. Стоит только на Frases и Diálogos: темы курса
@@ -419,20 +446,20 @@
   .lang-switch{display:flex; gap:4px; margin-left:auto;}
   .lang-switch button{
     font-family:var(--font-lat); font-size:0.7rem; font-weight:800; letter-spacing:0.04em;
-    background:none; border:1px solid #D8E0DC; color:var(--muted);
+    background:none; border:1px solid var(--line-strong); color:var(--muted);
     border-radius:999px; padding:4px 10px; cursor:pointer;
   }
-  body.dark .lang-switch button{border-color:#2F3A36;}
+  body.dark .lang-switch button{border-color:var(--line-strong);}
   .lang-switch button.active{background:var(--base); border-color:var(--base); color:#fff;}
   /* Транскрипция курса написана русскими буквами — англоязычному она не
      помогает, а мешает. В EN её место занимает кнопка 🔊. */
   body.lang-en .fr-say, body.lang-en .dg-say{display:none;}
   .lang-note{display:none; font-size:0.84rem; color:var(--muted); background:var(--card);
-    border-radius:12px; padding:10px 12px; margin:0 0 16px;}
+    border-radius:var(--r-md); padding:10px 12px; margin:0 0 16px;}
   body.lang-en .lang-note{display:block;}
   .back-btn{
     background:none; border:none; padding:6px 8px 6px 0; font-family:var(--font-ru);
-    font-size:0.9rem; font-weight:600; color:var(--muted); cursor:pointer; border-radius:8px;
+    font-size:0.9rem; font-weight:600; color:var(--muted); cursor:pointer; border-radius:var(--r-sm);
   }
   .topic-header{display:flex; align-items:center; gap:10px; margin-bottom:4px;}
   .topic-header .marker{width:5px; height:26px; align-self:auto; border-radius:3px;}
@@ -447,7 +474,7 @@
   .subnav{display:flex; gap:6px; margin-bottom:14px;}
   .subnav-btn{
     flex:1; display:flex; flex-direction:column; align-items:center; gap:1px;
-    padding:7px 4px; border-radius:10px; border:1.5px solid #DFE5E2;
+    padding:7px 4px; border-radius:var(--r-sm); border:1.5px solid var(--line);
     background:var(--card); color:var(--muted); font-family:var(--font-ru);
     cursor:pointer;
   }
@@ -462,23 +489,24 @@
   .rule-list{margin:0 0 16px; padding-left:20px;}
   .rule-list li{margin-bottom:7px;}
   .examples{list-style:none; margin:0 0 18px; padding:0;}
-  .examples li{padding:10px 0; border-top:1px solid #E3E9E6; font-family:var(--font-pt); font-size:1.02rem;}
+  .examples li{padding:10px 0; border-top:1px solid var(--line); font-family:var(--font-pt); font-size:1.02rem;}
   .examples li:first-child{border-top:none;}
   .examples .ru{display:block; font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin-top:3px;}
 
-  .contrast{background:var(--base-tint); border-radius:12px; padding:12px 14px; margin:0 0 16px; color:var(--ink-fixed);}
+  .contrast{background:var(--base-tint); border-radius:var(--r-md); padding:12px 14px; margin:0 0 16px; color:var(--ink);}
+  body.dark .contrast{border-left:3.5px solid var(--base-ink); border-radius:0 var(--r-md) var(--r-md) 0;}
   .contrast .label{font-size:0.78rem; font-weight:800; margin-bottom:6px; color:var(--base-deep);}
   .contrast p{margin:0 0 6px; font-size:0.9rem;}
   .contrast p:last-child{margin-bottom:0;}
 
   /* armadilha — ловушка. Место, где рука сама пишет неправильно. */
   .trap{
-    background:#FDF0EE; border-left:4px solid var(--bad); border-radius:0 10px 10px 0;
-    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--ink-fixed);
+    background:var(--trap-bg); border-left:4px solid var(--bad); border-radius:0 var(--r-md) var(--r-md) 0;
+    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--trap-ink);
   }
   .tip{
-    background:#EAF6EE; border-left:4px solid var(--ok); border-radius:0 10px 10px 0;
-    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--ink-fixed);
+    background:var(--tip-bg); border-left:4px solid var(--ok); border-radius:0 var(--r-md) var(--r-md) 0;
+    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--tip-ink);
   }
 
   table{width:100%; border-collapse:collapse; margin:0 0 16px; font-size:0.88rem;}
@@ -492,7 +520,7 @@
   html.font-plus .pane td, html.font-plus .pane th{padding-right:2px;}
   html.font-plus .pane td:first-child, html.font-plus .pane th:first-child{overflow-wrap:anywhere;}
   th{text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:800; padding:6px 6px 6px 0;}
-  td{padding:8px 6px 8px 0; border-bottom:1px solid #E3E9E6; vertical-align:top;}
+  td{padding:8px 6px 8px 0; border-bottom:1px solid var(--line); vertical-align:top;}
 
   .pt{font-family:var(--font-pt); font-weight:600;}
   .se{color:var(--ser-ink); font-weight:700;}    /* ser */
@@ -509,7 +537,7 @@
   /* Пара «одно против другого»: ser/estar, мужской/женский, este/esse.
      Тот же приём, что таблица гласных в казахском: цвет несёт смысл. */
   .pair-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px;}
-  .pair-cell{border-radius:12px; padding:12px; color:var(--ink-fixed);}
+  .pair-cell{border-radius:var(--r-md); padding:12px; color:var(--ink-fixed);}
   .pair-cell.ser{background:var(--ser-tint);}
   .pair-cell.estar{background:var(--estar-tint);}
   .pair-cell.masc{background:var(--masc-tint);}
@@ -528,7 +556,7 @@
   .sound-list{margin:0 0 16px;}
   .sound-row{
     display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
-    padding:9px 0; border-top:1px solid #E3E9E6;
+    padding:9px 0; border-top:1px solid var(--line);
   }
   .sound-row:first-child{border-top:none;}
   .sound-key{
@@ -554,12 +582,11 @@
     background:var(--base-tint); color:var(--base-deep); border:none; border-radius:999px;
     padding:7px 13px; cursor:pointer;
   }
-  body.dark .fr-jump button{background:#1B3129; color:#7FD9B4;}
 
   .fr-list{margin:0 0 18px;}
-  .fr-row{padding:11px 0; border-top:1px solid #E3E9E6;}
+  .fr-row{padding:11px 0; border-top:1px solid var(--line);}
   .fr-row:first-child{border-top:none;}
-  body.dark .fr-row{border-top-color:#27312D;}
+  body.dark .fr-row{border-top-color:var(--line);}
   .fr-pt{font-family:var(--font-pt); font-size:1.08rem; font-weight:700; line-height:1.35;}
   .fr-say{font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); margin-top:2px;}
   .fr-say::before{content:"[";}
@@ -570,30 +597,29 @@
     font-size:0.82rem; margin-top:6px; padding-left:10px;
     border-left:3px solid var(--base-tint); color:var(--muted);
   }
-  body.dark .fr-reply{border-left-color:#1B3129;}
   .fr-reply b{font-family:var(--font-pt); color:var(--ink); font-weight:700;}
 
   /* ---------- CONJUGADOR ---------- */
-  .conjbox{background:var(--card); border-radius:14px; padding:14px; margin:0 0 16px;}
+  .conjbox{background:var(--card); border-radius:var(--r-lg); padding:14px; margin:0 0 16px;}
   .conjbox-title{font-size:0.8rem; font-weight:800; margin-bottom:10px;}
   .conjbox label{display:block; font-size:0.75rem; color:var(--muted); margin:0 0 4px;}
   .conj-input{
-    width:100%; padding:11px 12px; border-radius:10px; border:1.5px solid #DAE1DE;
+    width:100%; padding:11px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong);
     font-family:var(--font-pt); font-size:1.05rem; font-weight:600; background:var(--bg); color:var(--ink);
   }
   .conj-select{
-    width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid #DAE1DE;
+    width:100%; padding:10px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong);
     font-family:var(--font-ru); font-size:0.9rem; background:var(--bg); color:var(--ink); margin-top:10px;
   }
   .chips{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0;}
   .chip{
     display:inline-flex; flex-direction:column; align-items:center; gap:0;
-    padding:5px 11px; border-radius:14px; border:1.5px solid #DFE5E2; background:transparent;
+    padding:5px 11px; border-radius:var(--r-lg); border:1.5px solid var(--line); background:transparent;
     color:var(--ink); cursor:pointer; line-height:1.25;
   }
   .chip-w{font-family:var(--font-pt); font-size:0.85rem; font-weight:700;}
   .chip-t{font-family:var(--font-ru); font-size:0.66rem; font-weight:500; color:var(--muted);}
-  .conj-out{margin-top:14px; padding-top:12px; border-top:1px solid #E3E9E6;}
+  .conj-out{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
   .conj-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
   .conj-inf{font-family:var(--font-pt); font-size:1.25rem; font-weight:700;}
   .conj-kind{
@@ -607,7 +633,7 @@
   .conj-p{font-family:var(--font-pt); font-size:0.82rem; color:var(--muted); font-weight:600;}
   .conj-f{font-family:var(--font-pt); font-size:1.02rem; font-weight:600;}
   .conj-f em{font-style:normal; padding:0 2px; border-radius:4px; background:var(--bad-tint); color:var(--passado-deep);}
-  .conj-f u{text-decoration:none; color:var(--base); font-weight:800;}
+  .conj-f u{text-decoration:none; color:var(--base-ink); font-weight:800;}
   .conj-why{font-size:0.85rem; color:var(--muted); margin-top:10px;}
   .conj-why b{color:var(--ink);}
   .conj-why .step{display:block; margin-top:4px;}
@@ -615,7 +641,7 @@
   /* ---------- ТЕКСТЫ ---------- */
   .reading-block{margin-bottom:20px;}
   .text-label{font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
-  .mini-text{background:var(--card); border-radius:14px; padding:14px 16px;}
+  .mini-text{background:var(--card); border-radius:var(--r-lg); padding:14px 16px;}
   .storytext{font-family:var(--font-pt); font-size:1.04rem; line-height:1.75; margin:0;}
   .dialogue{margin:0;}
   .dline{font-family:var(--font-pt); font-size:1.02rem; margin:0 0 7px;}
@@ -623,11 +649,10 @@
      Брендовый --base на тёмной карточке его не даёт, поэтому в тёмной теме
      берётся осветлённый вариант. Менять сам --base нельзя: он держит акценты
      всего курса. */
-  .speaker{font-weight:700; color:#1B6B4E; margin-right:5px;}
-  body.dark .speaker{color:#5FBF97;}
-  .ru-translation{display:none; font-size:0.87rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid #E3E9E6;}
+  .speaker{font-weight:700; color:var(--base-ink); margin-right:5px;}
+  .ru-translation{display:none; font-size:0.87rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line);}
   .mini-text.show-translation .ru-translation{display:block;}
-  .why-note{font-size:0.83rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid #E3E9E6;}
+  .why-note{font-size:0.83rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line);}
 
   /* Наборы слов: слово, транскрипция, перевод. Единственный источник лексики
      курса — из них собирается и словарь, и перевод по тапу. */
@@ -645,13 +670,13 @@
   .tap-word.on{background:var(--base-tint); color:var(--base-deep);}
   .tap-popup{
     position:fixed; z-index:60; background:var(--ink-fixed); color:#fff;
-    padding:7px 11px; border-radius:9px; font-family:var(--font-ru); font-size:0.84rem;
+    padding:7px 11px; border-radius:var(--r-sm); font-family:var(--font-ru); font-size:0.84rem;
     max-width:70vw; box-shadow:0 6px 20px rgba(0,0,0,0.25);
   }
   .tap-hint{
     display:flex; align-items:center; gap:8px;
     background:var(--base-tint); color:var(--base-deep);
-    font-size:0.8rem; font-weight:600; border-radius:10px;
+    font-size:0.8rem; font-weight:600; border-radius:var(--r-sm);
     padding:9px 12px; margin:0 0 14px;
   }
   .tap-hint::before{content:"👆"; font-size:0.95rem;}
@@ -665,7 +690,7 @@
     line-height:1; opacity:0.55; color:inherit;
   }
   .speak:hover{opacity:1;}
-  .speak.playing{opacity:1; color:var(--base); animation:speakPulse 1s ease-in-out infinite;}
+  .speak.playing{opacity:1; color:var(--base-ink); animation:speakPulse 1s ease-in-out infinite;}
   @keyframes speakPulse{50%{opacity:0.45;}}
   @media (prefers-reduced-motion:reduce){ .speak.playing{animation:none;} }
   .audio-note{font-size:0.78rem; color:var(--muted); margin:0 0 12px;}
@@ -683,51 +708,51 @@
   .rule-all-cap{font-family:var(--font-ru); font-size:0.78rem; color:var(--muted);}
   .rule-voice-hint{font-family:var(--font-ru); font-size:0.8rem; line-height:1.45; color:var(--muted); margin:0 0 12px;}
   .rule-voice-hint .rv-line{display:flex; justify-content:space-between; gap:8px; align-items:flex-start;}
-  .rule-voice-hint .rv-how{background:none; border:none; padding:0; font:inherit; color:var(--base); text-decoration:underline; cursor:pointer;}
-  body.dark .rule-voice-hint .rv-how{color:#5FBF97;}
+  .rule-voice-hint .rv-how{background:none; border:none; padding:0; font:inherit; color:var(--base-ink); text-decoration:underline; cursor:pointer;}
+  body.dark .rule-voice-hint .rv-how{color:var(--base-ink);}
   .rule-voice-hint .rv-close{background:none; border:none; padding:0 4px; font-size:1.1rem; line-height:1; color:var(--muted); cursor:pointer;}
   .rule-voice-hint .rv-steps{margin-top:4px;}
   .rule-voice-hint .rv-steps[hidden]{display:none;}
 
   /* ---------- ЗАДАНИЯ ---------- */
   .quiz-instruction{font-size:0.86rem; color:var(--muted); margin:0 0 14px;}
-  .qitem{background:var(--card); border-radius:12px; padding:12px 14px; margin-bottom:9px; font-family:var(--font-pt); font-size:1rem; line-height:2;}
+  .qitem{background:var(--card); border-radius:var(--r-md); padding:12px 14px; margin-bottom:9px; font-family:var(--font-pt); font-size:1rem; line-height:2;}
   .qitem .ru-hint{font-family:var(--font-ru);}
   .qnum{font-family:var(--font-lat); font-weight:800; color:var(--muted); margin-right:7px; font-size:0.85rem;}
   .hint{font-family:var(--font-ru); font-size:0.78rem; color:var(--muted);}
   .blank, .mc{
     font-family:var(--font-pt); font-size:1rem; font-weight:600; padding:5px 8px;
-    border-radius:8px; border:1.5px solid #DAE1DE; background:var(--bg); color:var(--ink);
+    border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink);
   }
   /* Длинный вариант ответа задаёт select-у собственную ширину, и он вылезает
      за карточку и за экран. Ограничиваем шириной карточки — раскрытый список
      всё равно показывает вариант целиком, это делает сам браузер. */
   .mc{max-width:100%;}
-  .blank.ok, .mc.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink-fixed);}
-  .blank.bad, .mc.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .blank.ok, .mc.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink);}
+  .blank.bad, .mc.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink);}
 
   .qbuild-line{
-    min-height:52px; border-radius:10px; border:1.5px dashed #D2DBD7; background:var(--bg);
+    min-height:52px; border-radius:var(--r-sm); border:1.5px dashed var(--line-strong); background:var(--bg);
     padding:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:4px 0 8px;
   }
   .qbuild-line.ok{border-color:var(--ok); border-style:solid; background:var(--ok-tint);}
   .qbuild-line.bad{border-color:var(--bad); border-style:solid; background:var(--bad-tint);}
-  .qbuild-line.ok .qbuild-empty, .qbuild-line.bad .qbuild-empty{color:var(--muted-fixed);}
+  .qbuild-line.ok .qbuild-empty, .qbuild-line.bad .qbuild-empty{color:var(--muted);}
   .qbuild-bank{display:flex; flex-wrap:wrap; gap:6px;}
   .qword{
-    padding:6px 12px; border-radius:9px; border:1.5px solid #DAE1DE; background:var(--card);
+    padding:6px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--card);
     font-family:var(--font-pt); font-size:0.95rem; font-weight:600; color:var(--ink); cursor:pointer;
   }
   .qbuild-line .qword{background:var(--base); border-color:var(--base); color:#fff;}
   .qbuild-empty{font-family:var(--font-ru); font-size:0.82rem; color:var(--muted);}
 
   /* ---------- СТУПЕНИ ТЕМЫ (Z2) ---------- */
-  .stage-card{background:var(--card); border-radius:12px; padding:11px 13px; margin:0 0 14px;}
+  .stage-card{background:var(--card); border-radius:var(--r-md); padding:11px 13px; margin:0 0 14px;}
   .stage-steps{display:flex; gap:6px; flex-wrap:wrap;}
   .stage-step{font-family:var(--font-ru); font-size:0.78rem; font-weight:700; padding:4px 11px; border-radius:20px;
-    border:1.5px solid #DAE1DE; color:var(--muted);}
-  body.dark .stage-step{border-color:#2F3A36;}
-  .stage-step.on{background:var(--ok-tint); border-color:transparent; color:var(--ink-fixed);}
+    border:1.5px solid var(--line-strong); color:var(--muted);}
+  body.dark .stage-step{border-color:var(--line-strong);}
+  .stage-step.on{background:var(--ok-tint); border-color:transparent; color:var(--ink);}
   .stage-hint{font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin:8px 0 0;}
   .stage-card .part-btn{margin-top:9px;}
   .stage-card.just-up{box-shadow:0 0 0 2px var(--ok);}
@@ -738,14 +763,14 @@
      ступеней, маркер пунктиром, а не сплошной — «привал на знакомом», а не
      ещё один подъём. Финиш главы — плашка «Глава N закрыта», без очков. */
   .rev-row{background:transparent; border:1.5px solid var(--card); padding:11px 14px;}
-  body.dark .rev-row{border-color:#2F3A36;}
+  body.dark .rev-row{border-color:var(--line-strong);}
   .rev-marker{background:repeating-linear-gradient(to bottom, var(--base) 0 4px, transparent 4px 7px) !important;}
   .rev-row .topic-num{color:var(--base-deep);}
-  body.dark .rev-row .topic-num{color:var(--base);}
-  .rev-flag{font-family:var(--font-ru); font-size:0.7rem; font-weight:800; color:var(--ink-fixed); background:var(--ok-tint);
+  body.dark .rev-row .topic-num{color:var(--base-ink);}
+  .rev-flag{font-family:var(--font-ru); font-size:0.7rem; font-weight:800; color:var(--ink); background:var(--ok-tint);
     padding:3px 8px; border-radius:20px; white-space:nowrap;}
   .rev-card .stage-step{font-size:0.76rem;}
-  .rev-finish{background:var(--ok-tint); color:var(--ink-fixed); border-radius:12px; padding:12px 14px; margin:0 0 14px;
+  .rev-finish{background:var(--ok-tint); color:var(--ink); border-radius:var(--r-md); padding:12px 14px; margin:0 0 14px;
     font-family:var(--font-ru);}
   .rev-finish b{display:block; font-size:1.02rem;}
   .rev-finish span{display:block; font-size:0.84rem; margin-top:3px;}
@@ -754,14 +779,11 @@
   .rev-listen{margin:0 0 12px; background:var(--tint-color,var(--base)); color:#fff; border:none; font-weight:700;}
   .rev-listen[hidden]{display:none;}
   .rev-screen .storytext + .storytext{margin-top:10px;}
-  /* .tip светлый в обеих темах — ser/estar на нём только парой -ink-fixed. */
-  .rev-screen .tip .se{color:var(--ser-ink-fixed);}
-  .rev-screen .tip .es{color:var(--estar-ink-fixed);}
 
   /* ---------- УЧАСТВОВАТЬ В ДИАЛОГЕ (Z1) ----------
      Режим рисуется кодом поверх готовой разметки .dialogue. Реплики ученика
-     и итог стоят на светлых плашках (--ok-tint), которые остаются светлыми и
-     в тёмной теме, поэтому текст в них — только -fixed. */
+     и итог стоят на плашках --ok-tint; с 3.12 тинт в тёмной теме тёмный и
+     переворачивается вместе с текстом (--ink / --muted), -fixed здесь не нужен. */
   /* Z1: «Участвовать» — вторичная кнопка под диалогом: диалог по умолчанию
      читается, а играть роль предлагается тому, кто уже читает без перевода. */
   .part-bar{margin-top:14px; display:flex; flex-direction:column; align-items:flex-start; gap:5px;}
@@ -777,12 +799,12 @@
   .blank-hint{font-family:var(--font-ru); font-size:0.88rem; color:var(--muted); white-space:nowrap;}
   .part-btn{
     font-family:var(--font-ru); font-size:0.8rem; font-weight:700; padding:7px 13px;
-    border-radius:8px; cursor:pointer; background:transparent;
+    border-radius:var(--r-sm); cursor:pointer; background:transparent;
     border:1.5px solid var(--tint-color,var(--base)); color:var(--ink);
   }
-  .part-btn.quiet{border-color:#DAE1DE; color:var(--muted); font-weight:600;}
+  .part-btn.quiet{border-color:var(--line-strong); color:var(--muted); font-weight:600;}
   .part-btn.go{background:var(--tint-color,var(--base)); color:#fff; border-color:transparent;}
-  body.dark .part-btn.quiet{border-color:#2F3A36;}
+  body.dark .part-btn.quiet{border-color:var(--line-strong);}
   /* Z9: повтор за диктором — те же .part-*; «Записать» красным, пока идёт запись. */
   .part-bar .part-btn[aria-pressed]{white-space:nowrap;}
   .part-shadow .part-acts{margin-top:8px;}
@@ -797,37 +819,36 @@
   .part-stage{margin-top:2px;}
   .part-head{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;
     font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted);}
-  .part-line{border-radius:10px; padding:8px 11px; margin:0 0 8px; font-family:var(--font-pt); font-size:1.02rem; background:var(--bg);}
+  .part-line{border-radius:var(--r-sm); padding:8px 11px; margin:0 0 8px; font-family:var(--font-pt); font-size:1.02rem; background:var(--bg);}
   .part-line .part-tr{display:block; font-family:var(--font-ru); font-size:0.82rem; color:var(--muted); margin-top:2px;}
-  .part-line.part-me{background:var(--ok-tint); color:var(--ink-fixed); margin-left:18px;}
-  .part-line.part-me .speaker{color:#1B6B4E;}
-  body.dark .part-line.part-me .speaker{color:#1B6B4E;}
-  .part-line.part-me .part-tr, .part-line .part-tag, .part-line .part-note{color:var(--muted-fixed);}
+  .part-line.part-me{background:var(--ok-tint); color:var(--ink); margin-left:18px;}
+
+  .part-line.part-me .part-tr, .part-line .part-tag, .part-line .part-note{color:var(--muted);}
   .part-tag{display:inline-block; font-family:var(--font-ru); font-size:0.7rem; font-weight:800; margin-left:6px;}
   .part-note{display:block; font-family:var(--font-ru); font-size:0.82rem; margin-top:3px;}
-  .part-card{border:1.5px dashed #D2DBD7; border-radius:12px; padding:11px; margin:0 0 8px;}
-  body.dark .part-card{border-color:#2F3A36;}
+  .part-card{border:1.5px dashed var(--line-strong); border-radius:var(--r-md); padding:11px; margin:0 0 8px;}
+  body.dark .part-card{border-color:var(--line-strong);}
   .part-cue{font-family:var(--font-ru); font-size:0.9rem; margin:0 0 9px;}
   .part-cue b{font-weight:700;}
   .part-input{
     width:100%; box-sizing:border-box; font-family:var(--font-pt); font-size:1rem; font-weight:600;
-    padding:9px 10px; border-radius:8px; border:1.5px solid #DAE1DE; background:var(--bg); color:var(--ink);
+    padding:9px 10px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink);
   }
-  body.dark .part-input{border-color:#2F3A36;}
+  body.dark .part-input{border-color:var(--line-strong);}
   .accent-bar{display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 0;}
   .accent-key{
     font-family:var(--font-pt); font-size:0.9rem; font-weight:600; line-height:1; min-width:28px; padding:5px 6px;
     border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer;
   }
-  .accent-key:hover{background:var(--side-bg); color:var(--ink);}  .part-input.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .accent-key:hover{background:var(--side-bg); color:var(--ink);}  .part-input.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink);}
   .part-msg{font-family:var(--font-ru); font-size:0.84rem; margin:8px 0 0; min-height:1.2em; color:var(--muted);}
   .part-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
   .part-sum{list-style:none; margin:6px 0 10px; padding:0; font-family:var(--font-ru); font-size:0.92rem;}
   .part-sum li{padding:3px 0;}
   .part-sum b{font-size:1.05rem;}
   /* Z8: «Переделай фразу» — после заданий темы, отдельно от их счёта. */
-  .shift-block{margin-top:26px; padding-top:16px; border-top:1.5px dashed #D2DBD7;}
-  body.dark .shift-block{border-top-color:#2F3A36;}
+  .shift-block{margin-top:26px; padding-top:16px; border-top:1.5px dashed var(--line-strong);}
+  body.dark .shift-block{border-top-color:var(--line-strong);}
   .shift-title{font-family:var(--font-ru); font-size:1.02rem; font-weight:800; margin:0 0 4px;}
   .shift-intro{font-family:var(--font-ru); font-size:0.84rem; line-height:1.45; color:var(--muted); margin:0 0 6px;}
   .shift-score{font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--muted); margin:0 0 10px; min-height:0;}
@@ -836,17 +857,17 @@
   .shift-src{font-family:var(--font-pt); font-size:1.02rem; margin:0; overflow-wrap:anywhere;}
   .shift-num{font-family:var(--font-ru); font-size:0.8rem; font-weight:800; color:var(--muted); margin-right:6px;}
   .shift-cue{display:inline-block; font-family:var(--font-ru); font-size:0.82rem; font-weight:800; margin:8px 0 2px;
-    padding:3px 10px; border-radius:999px; background:var(--base-tint); color:var(--ink-fixed);}
+    padding:3px 10px; border-radius:999px; background:var(--base-tint); color:var(--ink);}
   .shift-tr{font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); margin:2px 0 9px;}
   .shift-done{margin:0; font-weight:600; overflow-wrap:anywhere;}
 
   .quiz-actions{display:flex; align-items:center; gap:9px; margin-top:14px; flex-wrap:wrap;}
   .btn{
     font-family:var(--font-ru); font-size:0.88rem; font-weight:700; padding:10px 18px;
-    border-radius:10px; border:none; cursor:pointer; min-height:42px;
+    border-radius:var(--r-sm); border:none; cursor:pointer; min-height:42px;
   }
   .btn-check{background:var(--tint-color,var(--base)); color:#fff;}
-  .btn-reveal{background:transparent; border:1.5px solid #DAE1DE; color:var(--muted);}
+  .btn-reveal{background:transparent; border:1.5px solid var(--line-strong); color:var(--muted);}
   /* Подсказка стоит между «проверить» и «показать ответы» — заметнее
      сдачи (var(--ink), не var(--muted); рамка цветом темы, не серая),
      иначе самый заметный призыв на первом же застревании вёл бы мимо
@@ -867,10 +888,10 @@
     font-size:0.8rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
   .wbank{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; align-items:center;}
   .wbank-cap{font-family:var(--font-ru); font-size:0.76rem; color:var(--muted); margin-right:2px;}
-  .wbank-chip{font-family:var(--font-pt); font-size:0.95rem; font-weight:600; padding:6px 12px; min-height:36px; border-radius:9px;
+  .wbank-chip{font-family:var(--font-pt); font-size:0.95rem; font-weight:600; padding:6px 12px; min-height:36px; border-radius:var(--r-sm);
     border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;}
   .wbank-chip:active{transform:translateY(1px);}
-  .qgap{display:inline-block; width:40px; height:30px; border:2px dashed var(--bad); border-radius:8px; vertical-align:middle; flex:none;}
+  .qgap{display:inline-block; width:40px; height:30px; border:2px dashed var(--bad); border-radius:var(--r-sm); vertical-align:middle; flex:none;}
   .qbuild-line .qword.q-extra{outline:2.5px solid var(--bad); outline-offset:2px; text-decoration:line-through; opacity:0.75;}
   .qbuild-line .qword.q-move{outline:2.5px dashed var(--bad); outline-offset:2px;}
   .qbuild-hint{margin:8px 0 0; font-family:var(--font-ru); font-size:0.84rem; color:var(--ink); line-height:1.4;}
@@ -914,20 +935,20 @@
   /* ≥1280: карточка в колонке слов под «Palavras скрыто» — в потоке колонки,
      прокручивается вместе с ней; колонка не прячется. */
   .words-col .cheat.cheat-incol{position:static; transform:none; transition:none; max-height:none; width:auto;
-    border-radius:14px; box-shadow:none; border:1px solid var(--line); margin:0 0 14px;}
+    border-radius:var(--r-lg); box-shadow:none; border:1px solid var(--line); margin:0 0 14px;}
   .words-col .cheat.cheat-incol .cheat-head{padding-top:12px;}
   .words-col .cheat.cheat-incol .cheat-body{overflow:visible;}
   .words-col .cheat.cheat-incol .cheat-foot{padding-bottom:12px;}
   .btn-translate{
-    background:transparent; border:1.5px solid #DAE1DE; color:var(--muted);
+    background:transparent; border:1.5px solid var(--line-strong); color:var(--muted);
     font-family:var(--font-ru); font-size:0.8rem; font-weight:600; padding:6px 12px;
-    border-radius:8px; cursor:pointer; margin-top:11px;
+    border-radius:var(--r-sm); cursor:pointer; margin-top:11px;
   }
   .quiz-result{font-size:0.86rem; font-weight:700;}
 
   .next-card{
     display:flex; align-items:center; gap:11px; width:100%; text-align:left; margin-top:26px;
-    background:var(--card); border:none; border-radius:12px; padding:14px;
+    background:var(--card); border:none; border-radius:var(--r-md); padding:14px;
     font-family:var(--font-ru); color:var(--ink); cursor:pointer;
   }
   .next-marker{width:5px; align-self:stretch; border-radius:3px; background:var(--tint-color,var(--base)); flex:0 0 5px;}
@@ -939,31 +960,33 @@
      «Frases и Diálogos живут вне этого порядка»), поэтому пунктир и прозрачный
      фон отличают её от сплошной .next-card: это не следующий шаг курса,
      а необязательное ответвление рядом с ним. */
-  .next-card.aside{background:transparent; border:1.5px dashed #D2DBD7; margin-top:10px;}
-  body.dark .next-card.aside{border-color:#2F3A36;}
+  .next-card.aside{background:transparent; border:1.5px dashed var(--line-strong); margin-top:10px;}
+  body.dark .next-card.aside{border-color:var(--line-strong);}
 
   .pane-next-btn{
     display:block; width:100%; margin-top:24px; padding:13px;
-    background:var(--card); border:1.5px solid #DFE5E2; border-radius:12px;
+    background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-md);
     font-family:var(--font-ru); font-size:0.9rem; font-weight:700;
-    color:var(--tint-color,var(--base)); cursor:pointer;
+    color:var(--tint-ink,var(--base-ink)); cursor:pointer;
   }
-  body.dark .pane-next-btn{border-color:#2F3A36;}
+  body.dark .pane-next-btn{border-color:var(--line-strong);}
 
   /* ---------- DICIONÁRIO ---------- */
   .vocab-stats{display:flex; gap:8px; margin:0 0 14px;}
   .vocab-stat{
-    flex:1; background:var(--card); border-radius:12px; padding:11px 10px; text-align:center;
+    flex:1; background:var(--card); border-radius:var(--r-md); padding:11px 10px; text-align:center;
   }
   .vocab-stat b{display:block; font-family:var(--font-lat); font-size:1.25rem; font-weight:800; line-height:1.2;}
   .vocab-stat span{font-size:0.68rem; color:var(--muted); line-height:1.25; display:block; margin-top:2px;}
   .vocab-stat.due b{color:var(--bad);}
   .vocab-stat.known b{color:var(--ok);}
 
-  .vocab-trainer{background:var(--card); border-radius:14px; padding:16px; margin:0 0 16px; text-align:center;}
+  .vocab-trainer{background:var(--card); border-radius:var(--r-lg); padding:16px; margin:0 0 16px; text-align:center;}
   .vocab-card-word{font-family:var(--font-pt); font-size:1.85rem; font-weight:700; line-height:1.3; margin:6px 0;}
   .vocab-card-tr{font-size:1.05rem; color:var(--muted); min-height:1.6em; margin-bottom:4px;}
   .vocab-card-tr.hidden{color:transparent;}
+  .vocab-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .vocab-stop{background:none; border:none; padding:4px 0; font-family:var(--font-ru); font-size:0.8rem; font-weight:600; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
   .vocab-progress{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; color:var(--muted); letter-spacing:0.05em;}
   .vocab-actions{display:flex; gap:8px; margin-top:14px;}
   .vocab-actions .btn{flex:1;}
@@ -990,13 +1013,13 @@
   }
   .vocab-row{
     display:flex; align-items:baseline; gap:8px; background:var(--card);
-    border-radius:10px; padding:8px 12px; margin-bottom:5px;
+    border-radius:var(--r-sm); padding:8px 12px; margin-bottom:5px;
   }
   /* Сочетания пакетов Situações длиннее слова: при крупном шрифте перевод
      рядом с ними не помещается и уходит на строку ниже, а не за экран. */
   .vocab-row{flex-wrap:wrap;}
   .vocab-row .vw{font-family:var(--font-pt); font-weight:700; flex:0 1 auto; min-width:0;}
-  .vocab-row .vt{color:var(--muted); font-size:0.86rem; flex:1 1 9em; min-width:0;}
+  .vocab-row .vt{color:var(--muted); font-size:0.86rem; flex:1 1 9em; min-width:0; overflow-wrap:anywhere;}
   .vocab-box{display:flex; gap:2px; flex:0 0 auto;}
   .vocab-box i{width:5px; height:5px; border-radius:50%; background:#D6DEDA; display:block;}
   body.dark .vocab-box i{background:#313B37;}
@@ -1006,16 +1029,16 @@
   .vocab-settings{margin:0 0 14px; text-align:left;}
   .vocab-select{
     width:100%; font-family:var(--font-ru); font-size:0.86rem; padding:9px 10px;
-    border-radius:10px; border:1.5px solid #DAE1DE; background:var(--bg); color:var(--ink);
+    border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink);
     margin-bottom:8px; appearance:auto;
   }
-  body.dark .vocab-select{border-color:#2F3A36;}
+  body.dark .vocab-select{border-color:var(--line-strong);}
   .vocab-toggle-row{display:flex; gap:8px; flex-wrap:wrap;}
-  .vocab-toggle{display:flex; flex:1 1 140px; background:var(--bg); border-radius:10px; padding:3px; gap:3px;}
+  .vocab-toggle{display:flex; flex:1 1 140px; background:var(--bg); border-radius:var(--r-sm); padding:3px; gap:3px;}
   body.dark .vocab-toggle{background:#1B211E;}
   .vocab-toggle button{
     flex:1; border:none; background:none; font-family:var(--font-ru); font-size:0.78rem; font-weight:700;
-    padding:7px 4px; border-radius:8px; color:var(--muted); cursor:pointer;
+    padding:7px 4px; border-radius:var(--r-sm); color:var(--muted); cursor:pointer;
   }
   .vocab-toggle button.active{background:var(--card); color:var(--ink);}
 
@@ -1027,7 +1050,7 @@
   .vocab-mc-options{display:grid; gap:8px; margin-top:14px;}
   .mc-opt, .dg-opt{
     font-family:var(--font-ru); font-size:0.94rem; font-weight:600; text-align:left;
-    padding:12px 14px; border-radius:10px; border:1.5px solid #DAE1DE; background:var(--bg); color:var(--ink);
+    padding:12px 14px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink);
     cursor:pointer;
   }
   .mc-opt.mc-pt, .dg-opt{font-family:var(--font-pt); font-weight:700;}
@@ -1036,12 +1059,12 @@
      разбора. Тот же лишний элемент body, на котором уже горела активная
      вкладка. */
   body.dark .mc-opt:not(.mc-correct):not(.mc-wrong),
-  body.dark .dg-opt:not(.mc-correct):not(.mc-wrong){border-color:#2F3A36;}
-  /* ink-fixed, не --ok/--bad: тот же приём, что у .blank.ok в заданиях —
-     цветной текст на светлом тинте недобирает контраст (3:1 у --ok),
-     а разметку «верно/неверно» и так несёт цвет рамки и фона. */
-  .mc-opt.mc-correct, .dg-opt.mc-correct{border-color:var(--ok); background:var(--ok-tint); color:var(--ink-fixed);}
-  .mc-opt.mc-wrong, .dg-opt.mc-wrong{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  body.dark .dg-opt:not(.mc-correct):not(.mc-wrong){border-color:var(--line-strong);}
+  /* --ink, не --ok/--bad: тот же приём, что у .blank.ok в заданиях —
+     разметку «верно/неверно» несёт цвет рамки и фона, текст остаётся
+     обычным (тинт с 3.12 переворачивается в тёмной теме, -fixed не нужен). */
+  .mc-opt.mc-correct, .dg-opt.mc-correct{border-color:var(--ok); background:var(--ok-tint); color:var(--ink);}
+  .mc-opt.mc-wrong, .dg-opt.mc-wrong{border-color:var(--bad); background:var(--bad-tint); color:var(--ink);}
   .mc-opt:disabled, .dg-opt:disabled{cursor:default;}
 
   /* ============ DIÁLOGOS: сцена с состоянием ============
@@ -1050,7 +1073,7 @@
      (припоминание). Второй проход без первого слишком тяжёл, первый без
      второго не учит говорить — поэтому режима именно два, а не один. */
   .dg-intro{font-size:0.9rem; color:var(--muted); margin:0 0 14px;}
-  .dg-scene{background:var(--card); border-radius:14px; padding:14px; margin:0 0 12px;}
+  .dg-scene{background:var(--card); border-radius:var(--r-lg); padding:14px; margin:0 0 12px;}
   .dg-scene-head{display:flex; align-items:baseline; gap:8px;}
   .dg-scene-icon{font-size:1.1rem; flex:0 0 auto;}
   .dg-scene-title{font-family:var(--font-pt); font-size:1.02rem; font-weight:700; flex:1;}
@@ -1061,7 +1084,7 @@
   /* Сцена вслух с Claude (A0): третья кнопка тише двух проходов — это выход
      из приложения, а не ещё один режим. Панель раскрывается под кнопкой. */
   .dg-claude-btn{
-    display:block; width:100%; margin-top:8px; padding:9px 12px; border-radius:10px;
+    display:block; width:100%; margin-top:8px; padding:9px 12px; border-radius:var(--r-sm);
     border:1px dashed var(--muted); background:transparent; color:var(--ink);
     font:inherit; font-size:0.88rem; cursor:pointer;
   }
@@ -1070,10 +1093,10 @@
   .dg-claude li{margin-bottom:3px;}
   .dg-claude textarea{
     width:100%; box-sizing:border-box; height:140px; margin-top:6px; padding:8px;
-    border:1px solid #E3E9E6; border-radius:8px; background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:var(--r-sm); background:var(--card); color:var(--ink);
     font:0.78rem/1.4 ui-monospace, Consolas, monospace; resize:vertical;
   }
-  body.dark .dg-claude textarea{border-color:#27312D;}
+  body.dark .dg-claude textarea{border-color:var(--line);}
   .dg-claude-ok{color:var(--ok); font-weight:700;}
   .dg-claude-tr{display:flex; gap:8px; align-items:center; margin-bottom:8px; cursor:pointer;}
   .dg-claude-go{display:block; text-align:center; text-decoration:none;}
@@ -1084,7 +1107,7 @@
   .sit-step-head{display:flex; align-items:center; gap:10px; margin:26px 0 8px; scroll-margin-top:70px;}
   .sit-num{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--base); color:#fff; font-weight:800; font-size:0.85rem; display:flex; align-items:center; justify-content:center;}
   .sit-step-title{flex:1; font-weight:800; font-size:1.02rem;}
-  .sit-mark{flex:0 0 auto; font:inherit; font-size:0.78rem; padding:5px 10px; border-radius:999px; border:1px solid #CBD5D0; background:transparent; color:var(--muted); cursor:pointer;}
+  .sit-mark{flex:0 0 auto; font:inherit; font-size:0.78rem; padding:5px 10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); cursor:pointer;}
   .sit-mark.on{border-color:var(--ok); color:var(--ok); font-weight:700;}
   body.dark .sit-mark{border-color:#3A4641;}
   .sit-lead{font-size:0.88rem; color:var(--muted); margin:0 0 10px;}
@@ -1097,7 +1120,7 @@
   /* Leituras: эпизод — предсказание, текст, вопросы. Варианты ответа берут
      оформление у .dg-opt (там же разобрана тёмная тема); здесь только то,
      чего у диалогов нет. */
-  .lt-card{background:var(--card); border-radius:14px; padding:14px; margin:0 0 12px;}
+  .lt-card{background:var(--card); border-radius:var(--r-lg); padding:14px; margin:0 0 12px;}
   .lt-card.locked{opacity:0.72;}
   .lt-meta{font-size:0.78rem; color:var(--muted); margin:-4px 0 10px;}
   .lt-lock{font-size:0.84rem; color:var(--muted);}
@@ -1109,19 +1132,19 @@
   .lt-hint summary{cursor:pointer; font-size:0.78rem;}
   .lt-text{font-family:var(--font-pt); font-size:1.04rem; line-height:1.75; margin:0 0 10px;}
   .lt-new{border-bottom:2px solid var(--base); font-weight:700;}
-  .lt-gloss{font-size:0.86rem; margin:8px 0 12px; padding:10px 12px; border-radius:10px; background:var(--bg); border:1px solid #E3E9E6;}
-  body.dark .lt-gloss{background:#1B211E; border-color:#27312D;}
+  .lt-gloss{font-size:0.86rem; margin:8px 0 12px; padding:10px 12px; border-radius:var(--r-sm); background:var(--bg); border:1px solid var(--line);}
+  body.dark .lt-gloss{background:#1B211E; border-color:var(--line);}
   .lt-gloss b{font-family:var(--font-pt);}
   .lt-star{color:var(--ok); font-weight:800; margin-left:4px;}
   /* Догадка до чтения не бывает верной или неверной, поэтому выбранный
      вариант красится в цвет курса, а не в зелёный «верно». */
-  .dg-opt.lt-picked{border-color:var(--base); background:var(--base-tint); color:var(--ink-fixed);}
+  .dg-opt.lt-picked{border-color:var(--base); background:var(--base-tint); color:var(--ink);}
   .lt-peek{width:100%; margin:0 0 12px;}
   .lt-events{display:grid; gap:8px; margin-top:8px;}
   .lt-result{font-size:0.95rem; margin:18px 0 8px;}
   .lt-result b{font-size:1.1rem;}
 
-  .dg-stage{background:var(--card); border-radius:14px; padding:14px; margin:0 0 16px;}
+  .dg-stage{background:var(--card); border-radius:var(--r-lg); padding:14px; margin:0 0 16px;}
   .dg-bar{display:flex; align-items:baseline; gap:8px; margin-bottom:10px;}
   .dg-bar .dg-scene-title{font-size:0.92rem;}
   .dg-step{
@@ -1138,16 +1161,15 @@
   .dg-turn{margin-bottom:8px; max-width:88%;}
   .dg-turn.me{margin-left:auto;}
   .dg-bubble{
-    border-radius:12px; padding:9px 12px;
-    background:var(--bg); border:1px solid #E3E9E6;
+    border-radius:var(--r-md); padding:9px 12px;
+    background:var(--bg); border:1px solid var(--line);
   }
-  body.dark .dg-bubble{background:#1B211E; border-color:#27312D;}
-  /* Светлая плашка в обеих темах, как .trap и .tip: без приколоченной
-     краски --ink и --muted переворачиваются, и своя реплика пропадает. */
-  .dg-turn.me .dg-bubble{background:var(--ok-tint); border-color:transparent; color:var(--ink-fixed);}
-  /* .dg-who сюда не входит: подпись «ты» стоит НАД пузырём, на фоне
-     страницы, и приколоченная краска сделала бы её нечитаемой в тёмной теме. */
-  .dg-turn.me .dg-bubble .dg-say, .dg-turn.me .dg-bubble .dg-ru{color:var(--muted-fixed);}
+  body.dark .dg-bubble{background:#1B211E; border-color:var(--line);}
+  /* Своя реплика — на --ok-tint; с 3.12 тинт тёмный в тёмной теме, текст
+     переворачивается вместе с ним. */
+  .dg-turn.me .dg-bubble{background:var(--ok-tint); border-color:transparent; color:var(--ink);}
+  
+  .dg-turn.me .dg-bubble .dg-say, .dg-turn.me .dg-bubble .dg-ru{color:var(--muted);}
   .dg-who{
     font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em;
     color:var(--muted); margin-bottom:2px;
@@ -1162,8 +1184,8 @@
   /* Пока сцена идёт, сразу под её кнопкой начинается текст экрана
      (Armadilha, подсказка). Без отбивки «Дальше» читается как заголовок
      розовой врезки, а не как кнопка следующей реплики. */
-  #dgStage:not(:empty){display:block; margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid #E3E9E6;}
-  body.dark #dgStage:not(:empty){border-bottom-color:#27312D;}
+  #dgStage:not(:empty){display:block; margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--line);}
+  body.dark #dgStage:not(:empty){border-bottom-color:var(--line);}
 
   .dg-goal{
     font-size:0.9rem; margin:12px 0 10px; padding-left:10px;
@@ -1176,7 +1198,7 @@
   .dg-opt.dg-tr{font-family:var(--font-ru); font-weight:600;}
   .dg-ear-listen{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
   .dg-ear-listen .speak{
-    font-size:0.95rem; opacity:1; padding:9px 14px; border-radius:10px;
+    font-size:0.95rem; opacity:1; padding:9px 14px; border-radius:var(--r-sm);
     border:1.5px solid var(--tint-color,var(--base)); font-family:var(--font-ru); font-weight:700;
   }
   .dg-ear-hidden{color:var(--muted); letter-spacing:0.2em;}
@@ -1184,8 +1206,8 @@
   .dg-answer-note b{color:var(--ink);}
   .dg-answer-ru{display:block; margin-top:3px;}
   .dg-why{
-    font-size:0.86rem; margin-top:12px; padding:10px 12px; border-radius:10px;
-    background:var(--bad-tint); color:var(--ink-fixed);
+    font-size:0.86rem; margin-top:12px; padding:10px 12px; border-radius:var(--r-sm);
+    background:var(--bad-tint); color:var(--ink);
   }
   .dg-why.ok{background:var(--ok-tint);}
   .dg-why b{font-family:var(--font-pt);}
@@ -1200,6 +1222,8 @@
     padding:10px 20px; font-family:var(--font-ru); font-size:0.85rem; font-weight:600;
     cursor:pointer; z-index:40; opacity:0; transition:transform .22s, opacity .22s; pointer-events:none;
   }
+  /* В тёмной теме тёмная пилюля сливалась с фоном — обводка hairline-ом. */
+  body.dark .float-back, body.dark .exit-toast{border:1px solid var(--line-strong);}
   .float-back.show{transform:translateX(-50%) translateY(0); opacity:1; pointer-events:auto;}
 
   .exit-toast{
@@ -1240,7 +1264,7 @@
     .words-resize::after{content:""; position:absolute; top:0; bottom:0; left:3px; width:2px; background:transparent; transition:background .15s;}
     .words-resize:hover::after, .words-resize:focus-visible::after, body.side-dragging .words-resize::after{background:var(--base);}
     .color-pop{position:fixed; bottom:16px; z-index:40; width:240px; background:var(--card); color:var(--ink); border:1px solid var(--line);
-      border-radius:12px; padding:12px 14px; box-shadow:0 8px 28px rgba(0,0,0,0.2); font-family:var(--font-ru); font-size:0.82rem;}
+      border-radius:var(--r-md); padding:12px 14px; box-shadow:0 8px 28px rgba(0,0,0,0.2); font-family:var(--font-ru); font-size:0.82rem;}
     .color-pop b{display:block; margin-bottom:2px;}
     .color-pop small{display:block; color:var(--muted); margin-bottom:10px;}
     .color-pop label{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0;}
@@ -1248,16 +1272,15 @@
     .color-pop button{margin-top:6px; background:none; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; padding:2px 0;}
     body.side-dragging{cursor:col-resize; user-select:none;}
     .side-head{display:flex; align-items:center; gap:8px; padding:16px 14px 10px 18px; position:sticky; top:0; background:var(--side-bg); z-index:2;}
-    .side-brand{flex:1; min-width:0; background:none; border:none; padding:4px 6px; margin:-4px -6px; text-align:left; color:inherit; font:inherit; cursor:pointer; border-radius:8px;}
+    .side-brand{flex:1; min-width:0; background:none; border:none; padding:4px 6px; margin:-4px -6px; text-align:left; color:inherit; font:inherit; cursor:pointer; border-radius:var(--r-sm);}
     .side-brand:hover{background:var(--card);}
     .side-brand:hover b{text-decoration:underline; text-underline-offset:3px;}
-    .brand-ic{font-style:normal; color:var(--base); margin-right:2px;}
     .side-brand b{display:block; font-family:var(--font-lat); font-weight:800; font-size:0.95rem; letter-spacing:-0.01em;}
     .side-brand span{display:block; font-size:0.72rem; color:var(--muted);}
-    .side-ibtn{width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line); background:var(--card);
+    .side-ibtn{width:34px; height:34px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:var(--card);
       color:var(--muted); cursor:pointer; display:grid; place-items:center; font-size:0.95rem; flex:none; padding:0;}
     .side-ibtn:hover{color:var(--ink);}
-    .side-home{display:flex; align-items:center; gap:10px; margin:2px 10px 6px; padding:8px 10px; border-radius:10px;
+    .side-home{display:flex; align-items:center; gap:10px; margin:2px 10px 6px; padding:8px 10px; border-radius:var(--r-sm);
       background:none; border:none; cursor:pointer; text-align:left; font-family:var(--font-ru); font-size:0.88rem; font-weight:600; color:var(--ink);}
     .side-home:hover{background:var(--card);}
     .side-home.cur{background:var(--side-current);}
@@ -1268,7 +1291,7 @@
     .side-gap{height:10px;}
     body.side-min .side-gap{height:6px;}
     .sblk{margin:0 10px 4px;}
-    .sblk-head{display:flex; align-items:center; gap:8px; width:100%; padding:7px 8px; border:none; background:none; border-radius:9px;
+    .sblk-head{display:flex; align-items:center; gap:8px; width:100%; padding:7px 8px; border:none; background:none; border-radius:var(--r-sm);
       cursor:pointer; text-align:left; color:var(--ink); font-family:var(--font-ru);}
     .sblk-head:hover{background:var(--card);}
     .sblk-chip{width:22px; height:22px; border-radius:7px; color:#fff; font-family:var(--font-lat); font-weight:800; font-size:0.72rem;
@@ -1282,7 +1305,7 @@
     .sblk-list{display:none; padding:2px 0 6px;}
     .sblk.open .sblk-list{display:block;}
     .srow{display:flex; align-items:center; gap:8px; width:100%; padding:6px 8px 6px 10px; margin:1px 0; border:none; background:none;
-      border-radius:8px; cursor:pointer; text-align:left; position:relative; min-height:34px; color:var(--ink); font-family:var(--font-ru);}
+      border-radius:var(--r-sm); cursor:pointer; text-align:left; position:relative; min-height:34px; color:var(--ink); font-family:var(--font-ru);}
     .srow:hover{background:var(--card);}
     .srow .snum{font-family:var(--font-lat); font-weight:800; font-size:0.72rem; color:var(--muted); width:30px; flex:none;}
     .srow .sttl{flex:1; min-width:0; font-family:var(--font-pt); font-weight:600; font-size:0.86rem; line-height:1.3;
@@ -1294,11 +1317,11 @@
     .srow:disabled:hover{background:none;}
     .srow.rev{border:1.5px dashed var(--line); margin:3px 0;}
     .srow.rev .snum{color:var(--base-deep);}
-    body.dark .srow.rev .snum{color:var(--base);}
+    body.dark .srow.rev .snum{color:var(--base-ink);}
     .srow.rev .sttl{font-family:var(--font-ru); font-weight:600; font-size:0.8rem;}
-    .sflag{font-size:0.66rem; font-weight:800; color:var(--ink-fixed); background:var(--ok-tint); padding:1px 7px; border-radius:20px; white-space:nowrap;}
+    .sflag{font-size:0.66rem; font-weight:800; color:var(--ink); background:var(--ok-tint); padding:1px 7px; border-radius:20px; white-space:nowrap;}
     .stool{display:flex; align-items:center; gap:10px; width:calc(100% - 20px); margin:1px 10px; padding:7px 10px; border:none; background:none;
-      border-radius:9px; cursor:pointer; text-align:left; font-family:var(--font-ru); font-size:0.86rem; font-weight:600; color:var(--ink);}
+      border-radius:var(--r-sm); cursor:pointer; text-align:left; font-family:var(--font-ru); font-size:0.86rem; font-weight:600; color:var(--ink);}
     .stool:hover{background:var(--card);}
     .stool.cur{background:var(--side-current);}
     .stool .sic{width:22px; text-align:center; flex:none;}
@@ -1315,7 +1338,7 @@
     .side-reset{background:none; border:none; color:var(--muted); font-family:var(--font-ru); font-size:0.72rem; text-decoration:underline; cursor:pointer; padding:6px 4px;}
     /* рейка (панель свёрнута) */
     .rail-cur{display:none; margin:8px auto 4px; font-family:var(--font-lat); font-weight:800; font-size:0.72rem; background:var(--side-current);
-      border-radius:8px; padding:4px 0; width:44px; text-align:center;}
+      border-radius:var(--r-sm); padding:4px 0; width:44px; text-align:center;}
     .rail-sep{display:none;}
     body.side-min .side-sub, body.side-min .side-brand, body.side-min .side-sec, body.side-min .sblk-name, body.side-min .sblk-count,
     body.side-min .schev, body.side-min .sblk-list, body.side-min .stool .slbl, body.side-min .stool .sdue,
@@ -1336,7 +1359,7 @@
     .topic-topbar{padding:26px 0 0; position:static; background:none;}
     .topic-screen[data-topic] .back-btn, .rev-screen .back-btn{display:none;}
     .crumb{display:block; font-family:var(--font-lat); font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
-    .crumb b{color:var(--base);}
+    .crumb b{color:var(--base-ink);}
     .topic-header{margin:6px 0 2px; gap:12px;}
     .topic-header .marker{height:32px;}
     .topic-header h2{font-size:2rem; line-height:1.2; font-weight:800; letter-spacing:-0.01em;}
@@ -1345,10 +1368,10 @@
     /* полоса ступеней */
     .stage-card{background:none; padding:0; margin:0 0 6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
     .stage-card .stage-hint{margin:0 0 0 6px; font-size:0.86rem;}
-    .stage-card .part-btn{margin:0; border:none; padding:0; color:var(--base); font-size:0.86rem; background:none;}
-    body.dark .stage-card .part-btn{color:#5FBF97;}
-    .stage-card .part-btn.go{background:none; color:var(--base);}
-    body.dark .stage-card .part-btn.go{color:#5FBF97;}
+    .stage-card .part-btn{margin:0; border:none; padding:0; color:var(--base-ink); font-size:0.86rem; background:none;}
+    body.dark .stage-card .part-btn{color:var(--base-ink);}
+    .stage-card .part-btn.go{background:none; color:var(--base-ink);}
+    body.dark .stage-card .part-btn.go{color:var(--base-ink);}
     .stage-card.rev-card, .rev-card{display:block;}
     /* вкладки */
     .subnav{position:sticky; top:0; z-index:5; background:var(--bg); gap:4px; border-bottom:1.5px solid var(--line);
@@ -1363,7 +1386,7 @@
     .tdot{display:block; width:7px; height:7px; border-radius:50%; background:var(--ok); align-self:center;}
     /* чтение крупнее, чем на телефоне */
     .pane-rule > p, .pane-rule li{font-size:1.06rem; line-height:1.7;}
-    .pane-rule table{font-size:0.98rem; background:var(--card); border-radius:12px; overflow:hidden;}
+    .pane-rule table{font-size:0.98rem; background:var(--card); border-radius:var(--r-md); overflow:hidden;}
     .pane-rule th{padding:10px 14px 8px;}
     .pane-rule td{padding:9px 14px;}
     .storytext{font-size:1.22rem; line-height:1.85;}
@@ -1403,7 +1426,7 @@
     #home.home-today .level-meter{margin-top:16px; padding:16px 20px;}
     #home .about-link{margin-top:22px;}
     .today-wrap{display:block;}
-    .today-eyebrow{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--base);}
+    .today-eyebrow{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--base-ink);}
     .today-wrap h1{font-size:1.9rem; line-height:1.25; margin:6px 0 4px; font-weight:700;}
     .today-sub{color:var(--muted); margin:0 0 24px;}
     .today{display:grid; grid-template-columns:1.25fr 1fr; gap:16px;}
@@ -1414,16 +1437,16 @@
     .tcard h2.plain{font-family:var(--font-ru); font-size:1.15rem;}
     .tcard p{margin:6px 0 0; color:var(--muted); font-size:0.92rem;}
     .tcard .stage-steps{margin-top:6px;}
-    .tcard .step{margin:14px 0 0; padding:12px 14px; border-radius:12px; background:var(--bg); font-size:0.92rem;}
+    .tcard .step{margin:14px 0 0; padding:12px 14px; border-radius:var(--r-md); background:var(--bg); font-size:0.92rem;}
     .tcard .step b{display:block;}
     .tcard .thumbrow{display:flex; gap:14px; align-items:center;}
     .tcard .thumbrow > div{min-width:0;}
     .tcard .go{margin-top:auto; padding-top:16px; display:flex; gap:10px; align-items:center;}
-    .tcard .mins{font-family:var(--font-lat); font-weight:800; font-size:0.8rem; color:var(--base);}
+    .tcard .mins{font-family:var(--font-lat); font-weight:800; font-size:0.8rem; color:var(--base-ink);}
     .tcard.rep{border:1.5px dashed var(--line); background:transparent;}
     .tcard p.alt{margin:12px 0 0; font-size:0.84rem;}
-    .tcard .alt .wc-link{font-size:inherit; color:var(--base); font-weight:700; cursor:pointer; background:none; border:none; padding:0; font-family:inherit; text-decoration:underline;}
-    body.dark .tcard .alt .wc-link{color:#5FBF97;}
+    .tcard .alt .wc-link{font-size:inherit; color:var(--base-ink); font-weight:700; cursor:pointer; background:none; border:none; padding:0; font-family:inherit; text-decoration:underline;}
+    body.dark .tcard .alt .wc-link{color:var(--base-ink);}
     .tcard .btn{font-size:0.9rem;}
     .btn-go{background:var(--base); color:#fff;}
     .btn-line{background:transparent; border:1.5px solid var(--base); color:var(--ink);}
@@ -1447,7 +1470,7 @@
     .topic-screen.has-words .pane-texts .reading-block.has-wordset:not(:has(.why-note)) .wordset{display:none;}
     .topic-screen.has-words .pane-texts .reading-block.has-wordset .mini-text:not(:has(.why-note)){display:none;}
     .topic-screen.has-words .pane-texts .reading-block.has-wordset:not(:has(.why-note)) .text-label{display:none;}
-    .wbox{background:var(--card); border-radius:14px; padding:14px 16px 6px; margin:0 0 14px;}
+    .wbox{background:var(--card); border-radius:var(--r-lg); padding:14px 16px 6px; margin:0 0 14px;}
     .wbox h3{font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; display:flex; justify-content:space-between; gap:8px;}
     .wrow{display:grid; grid-template-columns:1fr auto; gap:0 6px; padding:6px 0; border-top:1px solid var(--line); align-items:center;}
     .wrow:first-of-type{border-top:none;}
@@ -1455,13 +1478,13 @@
     .wrow .wt{grid-column:1; font-size:0.84rem; color:var(--muted); line-height:1.3;}
     .wrow .speak{grid-row:1 / span 2; grid-column:2; width:28px; height:28px; border-radius:50%; border:1.5px solid var(--line);
       background:var(--bg); opacity:1; padding:0; display:grid; place-items:center; font-size:0.75rem;}
-    .words-hidden{background:var(--card); border-radius:14px; padding:16px; font-size:0.88rem; color:var(--muted);}
+    .words-hidden{background:var(--card); border-radius:var(--r-lg); padding:16px; font-size:0.88rem; color:var(--muted);}
     .words-hidden b{display:block; color:var(--ink); font-size:0.92rem; margin-bottom:4px;}
-    .words-hidden button{margin-top:10px; background:none; border:1.5px solid var(--line); border-radius:9px; padding:7px 12px; font-size:0.84rem;
+    .words-hidden button{margin-top:10px; background:none; border:1.5px solid var(--line); border-radius:var(--r-sm); padding:7px 12px; font-size:0.84rem;
       font-weight:600; cursor:pointer; color:var(--ink); font-family:var(--font-ru);}
     .topic-screen.words-off .words-col .wbox{display:none;}
     .topic-screen:not(.words-off) .words-col .words-hidden{display:none;}
-    .side-card{background:var(--card); border-radius:14px; padding:14px 16px; margin:0 0 14px; font-size:0.9rem;}
+    .side-card{background:var(--card); border-radius:var(--r-lg); padding:14px 16px; margin:0 0 14px; font-size:0.9rem;}
     .side-card h3{font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:0 0 8px;}
     .wc-check{display:flex; gap:8px; align-items:baseline; padding:4px 0;}
     .wc-check i{font-style:normal; width:18px; flex:none; color:var(--muted);}
@@ -1470,8 +1493,8 @@
     .wc-cov:first-of-type{border-top:none;}
     .wc-cov .snum{font-family:var(--font-lat); font-weight:800; font-size:0.72rem; color:var(--muted); width:26px;}
     .wc-cov .sttl{flex:1; font-family:var(--font-pt); font-weight:600;}
-    .wc-cov .wc-link{font-size:0.78rem; color:var(--base); font-weight:700; cursor:pointer; background:none; border:none; padding:0; font-family:var(--font-ru);}
-    body.dark .wc-cov .wc-link{color:#5FBF97;}
+    .wc-cov .wc-link{font-size:0.78rem; color:var(--base-ink); font-weight:700; cursor:pointer; background:none; border:none; padding:0; font-family:var(--font-ru);}
+    body.dark .wc-cov .wc-link{color:var(--base-ink);}
     .wc-note{font-size:0.8rem; color:var(--muted); margin:8px 0 0;}
   }
   @media (min-width:1440px){ :root{--z5-gap:48px;} }
@@ -1483,8 +1506,8 @@
   .a1-note{font-family:var(--font-ru); font-size:0.84rem; line-height:1.45; color:var(--muted); margin:6px 0 0;}
   .a1-hero{display:flex; gap:16px; align-items:center; background:var(--card); border-radius:var(--radius); padding:16px 18px; margin:6px 0 0;}
   .a1-big{display:flex; flex-direction:column; align-items:center; min-width:84px;}
-  .a1-pct{font-family:var(--font-lat); font-size:2.3rem; font-weight:800; line-height:1.05; color:var(--base);}
-  body.dark .a1-pct{color:#5FBF97;}
+  .a1-pct{font-family:var(--font-lat); font-size:2.3rem; font-weight:800; line-height:1.05; color:var(--base-ink);}
+  body.dark .a1-pct{color:var(--base-ink);}
   .a1-cap{font-family:var(--font-lat); font-size:0.74rem; font-weight:800; letter-spacing:0.12em; color:var(--muted);}
   .a1-hero-t{flex:1; min-width:0;}
   .a1-line{font-family:var(--font-ru); font-size:0.95rem; margin:0;}
@@ -1492,29 +1515,29 @@
   .a1-bar i{display:block; height:100%; border-radius:6px; background:var(--base);}
   body.dark .a1-bar i{background:#3FA37E;}
   .a1-goals{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .a1-goal{background:var(--card); border-radius:12px; padding:12px 13px; min-width:0;}
+  .a1-goal{background:var(--card); border-radius:var(--r-md); padding:12px 13px; min-width:0;}
   .a1-goal-h b{font-family:var(--font-ru); font-size:0.9rem; font-weight:800;}
   .a1-goal-n{font-family:var(--font-lat); font-size:1.05rem; font-weight:800; margin-top:4px;}
-  .a1-skill{background:var(--card); border-radius:12px; padding:11px 13px; margin:0 0 8px;}
+  .a1-skill{background:var(--card); border-radius:var(--r-md); padding:11px 13px; margin:0 0 8px;}
   .a1-skill-h{display:flex; justify-content:space-between; font-family:var(--font-ru); font-size:0.92rem;}
   .a1-skill-h span{font-family:var(--font-lat); font-weight:800;}
-  .a1-toggle{display:inline-flex; border:1.5px solid var(--line); border-radius:10px; overflow:hidden; margin:0 0 6px;}
+  .a1-toggle{display:inline-flex; border:1.5px solid var(--line); border-radius:var(--r-sm); overflow:hidden; margin:0 0 6px;}
   .a1-toggle button{font-family:var(--font-ru); font-size:0.82rem; font-weight:700; padding:6px 14px; border:0; background:transparent; color:var(--muted); cursor:pointer;}
   .a1-toggle button.on{background:var(--base); color:#fff;}
   .a1-grp{font-family:var(--font-ru); font-size:0.78rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px;}
   .a1-list{list-style:none; margin:0; padding:0;}
-  .a1-item{display:flex; gap:11px; align-items:flex-start; background:var(--card); border-radius:12px; padding:10px 12px; margin:0 0 7px;}
-  .a1-mark{flex:0 0 auto; min-width:46px; text-align:center; font-family:var(--font-lat); font-size:0.78rem; font-weight:800; padding:3px 7px; border-radius:14px; background:var(--bg); color:var(--muted); margin-top:1px;}
-  .a1-mark.ok{background:var(--ok-tint); color:#1B6B4E;}
-  .a1-mark.redo{background:var(--bad-tint); color:#8A2A22;}
+  .a1-item{display:flex; gap:11px; align-items:flex-start; background:var(--card); border-radius:var(--r-md); padding:10px 12px; margin:0 0 7px;}
+  .a1-mark{flex:0 0 auto; min-width:46px; text-align:center; font-family:var(--font-lat); font-size:0.78rem; font-weight:800; padding:3px 7px; border-radius:var(--r-lg); background:var(--bg); color:var(--muted); margin-top:1px;}
+  .a1-mark.ok{background:var(--ok-tint); color:var(--ok);}
+  .a1-mark.redo{background:var(--bad-tint); color:var(--bad);}
   .a1-mark.none{background:transparent;}
   .a1-it{min-width:0; flex:1;}
   .a1-t{font-family:var(--font-ru); font-size:0.9rem; line-height:1.4; margin:0;}
-  .a1-tag{display:inline-block; font-family:var(--font-lat); font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:8px; border:1px solid var(--line); color:var(--muted); vertical-align:1px;}
+  .a1-tag{display:inline-block; font-family:var(--font-lat); font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:var(--r-sm); border:1px solid var(--line); color:var(--muted); vertical-align:1px;}
   .a1-sub{font-family:var(--font-ru); font-size:0.8rem; line-height:1.4; color:var(--muted); margin:4px 0 0; overflow-wrap:anywhere;}
   .a1-sub.gap{font-size:0.76rem;}
-  .a1-next{font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--base); background:none; border:0; padding:0; cursor:pointer; text-align:left;}
-  body.dark .a1-next{color:#5FBF97;}
+  .a1-next{font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--base-ink); background:none; border:0; padding:0; cursor:pointer; text-align:left;}
+  body.dark .a1-next{color:var(--base-ink);}
   .a1-next.off{color:var(--muted); font-weight:600; cursor:default;}
   .a1-forecast{font-family:var(--font-ru); font-size:0.92rem; margin:0;}
   .a1-chart{width:100%; height:auto; max-width:420px; display:block; margin:10px 0 0;}
@@ -1523,15 +1546,15 @@
   path.a1-pth{fill:none; stroke:var(--base); stroke-width:1.5;}
   .a1-dot{fill:var(--base);}
   .a1-live-dot{fill:none; stroke:var(--muted); stroke-width:1.5;}
-  body.dark path.a1-pth{stroke:#5FBF97;}
-  body.dark .a1-dot{fill:#5FBF97;}
-  .a1-form{background:var(--card); border-radius:12px; padding:12px 13px; margin:0 0 10px;}
+  body.dark path.a1-pth{stroke:var(--base-ink);}
+  body.dark .a1-dot{fill:var(--base-ink);}
+  .a1-form{background:var(--card); border-radius:var(--r-md); padding:12px 13px; margin:0 0 10px;}
   .a1-form label{display:block; font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--muted); margin:0 0 8px;}
-  .a1-form input, .a1-form textarea{display:block; width:100%; box-sizing:border-box; margin-top:4px; font-family:var(--font-pt); font-size:1rem; padding:8px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);}
+  .a1-form input, .a1-form textarea{display:block; width:100%; box-sizing:border-box; margin-top:4px; font-family:var(--font-pt); font-size:1rem; padding:8px 10px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:var(--bg); color:var(--ink);}
   .a1-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px;}
-  .a1-chips button{font-family:var(--font-ru); font-size:0.78rem; padding:4px 10px; border-radius:14px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer;}
+  .a1-chips button{font-family:var(--font-ru); font-size:0.78rem; padding:4px 10px; border-radius:var(--r-lg); border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer;}
   .a1-goalpick{display:flex; gap:8px; margin:0 0 10px;}
-  .a1-goalpick button{font-size:1.2rem; line-height:1; padding:6px 10px; border-radius:10px; border:1.5px solid var(--line); background:transparent; cursor:pointer;}
+  .a1-goalpick button{font-size:1.2rem; line-height:1; padding:6px 10px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:transparent; cursor:pointer;}
   .a1-goalpick button.on{border-color:var(--base); background:var(--base-tint);}
   .a1-acts{display:flex; gap:8px;}
   .a1-feed{list-style:none; margin:10px 0 0; padding:0;}
@@ -1546,10 +1569,10 @@
   .a1-hint{font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin:2px 0 6px;}
   .a1-text{font-size:1rem; margin:0 0 8px; line-height:1.5;}
   .a1-opts{display:flex; flex-direction:column; gap:7px; margin:8px 0 4px;}
-  .a1-opt{text-align:left; font-family:var(--font-ru); font-size:0.95rem; padding:9px 12px; border-radius:9px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;}
+  .a1-opt{text-align:left; font-family:var(--font-ru); font-size:0.95rem; padding:9px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;}
   .a1-opt.pt{font-family:var(--font-pt);}
-  .a1-opt.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink-fixed);}
-  .a1-opt.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .a1-opt.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink);}
+  .a1-opt.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink);}
   .a1-opt:disabled{cursor:default;}
 
   .why-block{margin:0 0 12px;}
@@ -1558,19 +1581,132 @@
   .why-del{flex:0 0 auto; font-family:var(--font-ru); font-size:0.74rem; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:0;}
   .why-link{font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); background:none; border:0; text-decoration:underline; cursor:pointer; padding:0;}
   .why-link.live{display:block; margin-top:8px;}
-  .why-ta{width:100%; box-sizing:border-box; font-family:var(--font-ru); font-size:0.9rem; padding:8px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);}
+  .why-ta{width:100%; box-sizing:border-box; font-family:var(--font-ru); font-size:0.9rem; padding:8px 10px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:var(--bg); color:var(--ink);}
   .why-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
   .why-slot{margin:0 0 14px;}
   .why-slot:empty{display:none;}
   @media (max-width:420px){ .a1-goals{grid-template-columns:1fr;} .a1-hero{flex-direction:column; align-items:flex-start;} }
+
+  /* =====================================================================
+     ДИЗАЙН-ПАКЕТ 3.12 (разбор Antigravity, audit/antigravity-design-2026-12-03.md)
+     Стоит в конце, чтобы при равной специфичности выигрывать порядком.
+     ===================================================================== */
+  /* Иконки Lucide: одна толщина линии, цвет — от текста вокруг. */
+  .ic{width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px;}
+  .tool-icon .ic{width:19px; height:19px;}
+  .tool-row:hover .tool-icon{color:var(--base-ink);}
+  .settings-btn{display:inline-flex; align-items:center; gap:5px;}
+  .settings-btn .ic{width:15px; height:15px;}
+  /* Ссылки: в светлой теме браузерный #0000EE выглядел заглушкой. */
+  :root{--link:#1B6F52;}
+  :where(a:not([class])){color:var(--link);}
+
+  /* Переход по блокам на телефоне: тихие тинтовые пилюли вместо четырёх
+     ярких заливок — они перекрикивали заголовок и «Начать». */
+  .blockbar button{font-weight:700; letter-spacing:0.03em; padding:6px 11px;}
+  .blockbar .base{background:var(--base-tint); color:var(--base-deep);}
+  .blockbar .presente{background:var(--presente-tint); color:var(--presente-deep);}
+  .blockbar .passado{background:var(--passado-tint); color:var(--passado-deep);}
+  .blockbar .expansao{background:var(--expansao-tint); color:var(--expansao-deep);}
+
+  /* «Как устроен курс ▾» на главной. */
+  .hero-more{margin:0 0 12px;}
+  .hero-more > summary{cursor:pointer; list-style:none; font-family:var(--font-ru); font-size:0.88rem; font-weight:600; color:var(--base-ink); padding:4px 0; width:max-content; max-width:100%;}
+  .hero-more > summary::-webkit-details-marker{display:none;}
+  .hero-more > summary::after{content:" ▾"; font-size:0.8em;}
+  .hero-more[open] > summary::after{content:" ▴";}
+  .hero-more > p{margin-top:8px;}
+
+  /* Аватары героев: CSS-спрайт из cast-640.webp (640×430), новых картинок нет.
+     --ax/--ay — центр лица на исходнике в пикселях, в кадр берётся квадрат
+     56px исходника; --av — размер кружка. */
+  .av{--av:26px; display:inline-block; width:var(--av); height:var(--av); border-radius:50%; flex:none; vertical-align:middle;
+    background:#F7F1E3 url(assets/img/cast-640.webp) no-repeat;
+    background-size:calc(var(--av) * 640 / 56) auto;
+    background-position:calc(var(--av) / 2 - var(--ax) * var(--av) / 56) calc(var(--av) / 2 - var(--ay) * var(--av) / 56);
+    box-shadow:0 0 0 1px var(--line);}
+  .av-ana{--ax:88; --ay:106;}
+  .av-joao{--ax:190; --ay:72;}
+  .av-maria{--ax:304; --ay:112;}
+  .av-paulo{--ax:414; --ay:92;}
+  .av-empregado{--ax:558; --ay:90;}
+  .dline > .av{margin:-3px 6px 0 0;}
+  .av-row{display:flex; flex:none;}
+  .av-row .av{--av:34px; box-shadow:0 0 0 2px var(--card);}
+  .av-row .av + .av{margin-left:-9px;}
+  .dg-who .av{--av:22px; margin-right:6px; vertical-align:-6px;}
+
+  /* Чип места в шапке темы: ведёт на точку карты квартала. */
+  .place-chips{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px;}
+  .place-chip{display:inline-flex; align-items:center; gap:5px; padding:3px 10px 3px 8px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--card); color:var(--ink); font-family:var(--font-pt); font-size:0.8rem; font-weight:600; cursor:pointer;}
+  .place-chip .ic{width:14px; height:14px; color:var(--base-ink);}
+  .place-chip:hover{border-color:var(--base-ink);}
+
+  /* Единый бордер карточек: белая карточка на тёплой канве держится hairline-ом. */
+  .mini-text, .qitem, .conjbox, .dg-scene, .dg-stage, .lt-card, .vocab-trainer, .vocab-stat, .vocab-row, .level-meter,
+  .topic-row:not(.rev-row), .next-card:not(.aside), .a1-hero, .a1-goal, .a1-skill, .a1-item, .a1-form, .lang-note,
+  .pane-rule table, .place-panel{border:1px solid var(--line); box-shadow:0 1px 2px rgba(24,32,28,0.04);}
+  body.dark .mini-text, body.dark .qitem, body.dark .topic-row:not(.rev-row){box-shadow:none;}
+  .pane-rule table{border-collapse:separate; border-spacing:0;}
+  @media (max-width:1023px){ .pane-rule table{border:none; box-shadow:none;} }
+
+  /* Табличные цифры у счётчиков и процентов — не прыгают при смене числа. */
+  .a1-pct, .a1-goal-n, .a1-skill-h span, .sblk-count, .vocab-stat b, .snum, .topic-num, .row-pct, .level-meter-pct, .progress-text,
+  .sdue, .row-vocab-due, .vocab-progress, .dg-step, .qnum, .start-minutes, .row-minutes, .mins, .shift-score, .quiz-result{font-variant-numeric:tabular-nums;}
+
+  /* Цвет блока для текста активной вкладки: --tint-ink по --tint-color экрана. */
+  [style*="--tint-color:var(--base)"]{--tint-ink:var(--base-ink);}
+  [style*="--tint-color:var(--presente)"]{--tint-ink:var(--presente-ink);}
+  [style*="--tint-color:var(--passado)"]{--tint-ink:var(--passado-ink);}
+  [style*="--tint-color:var(--expansao)"]{--tint-ink:var(--expansao-ink);}
+
+  @media (min-width:1024px){
+    .stool .sic, .side-home .sic{display:inline-flex; justify-content:center; color:var(--muted);}
+    .stool:hover .sic, .stool.cur .sic, .side-home.cur .sic, .side-home:hover .sic{color:var(--base-ink);}
+    .spill{display:inline-flex; align-items:center; gap:4px;}
+    .spill .ic{width:15px; height:15px;}
+    .side-brand b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    /* Подвал панели (язык, шрифт, звук, тема) всегда в зоне видимости. */
+    .side-foot{position:sticky; bottom:0; background:var(--side-bg); z-index:2;}
+    html body .topic-screen .subnav .subnav-btn.active{color:var(--tint-ink, var(--ink)); border-bottom-color:var(--tint-ink, var(--tint-color, var(--base)));}
+    .tcard{border:1px solid var(--line); box-shadow:0 1px 2px rgba(24,32,28,0.04);}
+    .tcard.rep{border:1.5px dashed var(--line-strong); box-shadow:none;}
+    .wbox, .words-hidden, .side-card{border:1px solid var(--line);}
+    .dialogue .dline > .av{margin-top:-2px;}
+  }
 </style>
 </head>
 <body>
+<!-- Иконки интерфейса — Lucide (lucide.dev), ISC License, © Lucide Contributors 2022
+     (часть — из Feather, MIT, © 2013–2022 Cole Bemis). Inline-символы:
+     одна линия 1.8, цвет currentColor, одинаково на всех системах (разбор 3.12, §4).
+     Только навигация, инструменты, подвал панели и шапка телефона — эмодзи
+     в тексте тем и в сценах не трогаем. Вставка: icon("map") в JS или
+     <svg class="ic"><use href="#i-map"/></svg> в разметке. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></symbol>
+  <symbol id="i-dict" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-dialog" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-phrase" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+</svg>
 
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-03.5";
+var APP_VERSION = "2026-12-03.6";
 </script>
 
 <script>
@@ -1620,8 +1756,8 @@ var APP_VERSION = "2026-12-03.5";
 <div class="settings-bar">
   <div class="lang-switch"><button type="button" data-lang="ru">РУ</button><button type="button" data-lang="en">EN</button></div>
   <button type="button" id="fontToggle" class="settings-btn">A</button>
-  <button type="button" id="speedToggle" class="settings-btn" title="Скорость звука">🔊 100%</button>
-  <button type="button" id="themeToggle" class="settings-btn">🌙 Тёмная</button>
+  <button type="button" id="speedToggle" class="settings-btn" title="Скорость звука"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg> 100%</button>
+  <button type="button" id="themeToggle" class="settings-btn"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> Тёмная</button>
 </div>
 
 <!-- Уровень CEFR тут намеренно не дублируется: он стоит в заголовке блока,
@@ -1665,11 +1801,17 @@ var APP_VERSION = "2026-12-03.5";
 
   <div class="start-block" id="startBlock" style="display:none;"></div>
 
-  <!-- Новичку: полоса героев под «Начать здесь» (над образцом она сдвинула бы
-       кнопку за первый экран 375×667, см. U11). Прячется вместе с образцом. -->
-  <button type="button" class="cast-strip" id="castStrip" data-open="bairro"><img src="assets/img/cast-640.webp" srcset="assets/img/cast-640.webp 640w, assets/img/cast.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="644" alt="" data-en-alt=""><span class="cast-cap" data-en="You&rsquo;ll live next door to them &mdash; in Ana&rsquo;s neighbourhood &rarr;">Ты будешь жить рядом с ними — в квартале Аны →</span></button>
+  <!-- Полоса героев (разбор 3.12): три круглых аватара из cast-640.webp и одна
+       строка — компактно (≈44px), поэтому видна всем, а не только новичку. Стоит
+       под «Начать здесь»: над образцом она сдвинула бы кнопку за первый экран
+       375×667 (U11). Ведёт в «O bairro da Ana». -->
+  <button type="button" class="cast-strip" id="castStrip" data-open="bairro"><span class="av-row" aria-hidden="true"><span class="av av-ana"></span><span class="av av-joao"></span><span class="av av-empregado"></span></span><span class="cast-cap" data-en="&lt;b&gt;Follow Ana &amp;amp; Jo&atilde;o in Lisbon&lt;/b&gt; &mdash; one neighbourhood, real caf&eacute;s and dialogues"><b>Ана и Жуан в Лиссабоне</b> — один квартал, настоящие кафе и диалоги</span></button>
 
   <p data-en="Reading, ser and estar, verb conjugation and tenses — every topic has a rule, texts to read, and checked exercises.">Чтение, ser и estar, спряжение глаголов и времена — в каждой теме правило, тексты для чтения и задания с проверкой.</p>
+  <!-- На телефоне это была стена из четырёх абзацев под «Начать» (разбор 3.12):
+       на виду остаётся один, остальное — под раскрывашкой. -->
+  <details class="hero-more">
+    <summary data-en="How the course works">Как устроен курс</summary>
   <p class="hero-note" data-en="A course in European Portuguese — the kind spoken in Lisbon. Brazilian differences are flagged with an &lsquo;in Brazil&rsquo; aside, but the base is local throughout: &lt;span class='pt'&gt;tu&lt;/span&gt;, &lt;span class='pt'&gt;estar a fazer&lt;/span&gt;, &lt;span class='pt'&gt;disse-me&lt;/span&gt;, &lt;span class='pt'&gt;autocarro&lt;/span&gt;.">Курс европейского португальского — того, на котором говорят в Лиссабоне. Бразильские отличия отмечаются врезкой «а в Бразилии», но основа везде местная: <span class="pt">tu</span>, <span class="pt">estar a fazer</span>, <span class="pt">disse-me</span>, <span class="pt">autocarro</span>.</p>
   <p class="hero-note" data-en="No prior vocabulary needed: words are introduced in small batches, and texts only use words already covered — you can start reading from day one.">Словарного запаса не требуется: слова вводятся порциями, и в текстах встречаются только те, что уже были — читать можно с первого дня.</p>
   <p class="hero-note" id="totalTimeNote"></p>
@@ -1678,6 +1820,7 @@ var APP_VERSION = "2026-12-03.5";
        стоит после строки про покрытие — сначала честная цифра, потом
        вопрос, который из неё следует. -->
   <p class="hero-note en-only">Which topic would you want in English next? That is what decides the order &mdash; tell me, or <a href="https://github.com/calceteiro/Portuguese/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
+  </details>
   <button type="button" class="about-link" data-open="about" data-en="About this app: what&rsquo;s inside and how to study →">О приложении: что внутри и как заниматься →</button>
   <!-- Курс работает без сети (sw.js), значит его место — на главном экране
        телефона. Строку рисует renderInstallNote, и только когда поставить
@@ -1712,19 +1855,19 @@ var APP_VERSION = "2026-12-03.5";
     <div class="tool-sub" data-en="Every day">Каждый день</div>
     <div class="topic-list">
       <button type="button" class="tool-row" data-open="fila">
-        <span class="tool-icon">🔁</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span>
         <span class="row-title" data-en="Repetição · phrase review&lt;span class='row-title-ru'&gt;phrases from the topics you have done, mixed together &mdash; you write them yourself, about 5 minutes&lt;/span&gt;">Repetição · повторение фраз<span class="row-title-ru">фразы из пройденных тем вперемешку: пишешь сам, около 5 минут</span></span>
         <span class="row-vocab-due" id="filaBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="vocab">
-        <span class="tool-icon">🗂</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-dict"/></svg></span>
         <span class="row-title" data-en="Dicionário · the dictionary&lt;span class='row-title-ru'&gt;every word in the course, with a spaced-repetition trainer&lt;/span&gt;">Dicionário · словарь<span class="row-title-ru">все слова курса и тренажёр с повторениями</span></span>
         <span class="row-vocab-due" id="vocabDueBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="srez">
-        <span class="tool-icon">🧭</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
         <span class="row-title" data-en="A1 check-in · where I stand&lt;span class='row-title-ru'&gt;how much of A1 you cover, what leads to your goals, and what the course doesn&rsquo;t teach yet&lt;/span&gt;">Срез A1 · где я сейчас<span class="row-title-ru">сколько A1 покрыто, что ведёт к твоим целям и чего курс пока не учит</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
@@ -1732,44 +1875,42 @@ var APP_VERSION = "2026-12-03.5";
     <div class="tool-sub" data-en="Practice">Практика</div>
     <div class="topic-list">
       <button type="button" class="tool-row" data-open="dialogos">
-        <span class="tool-icon">🗣</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-dialog"/></svg></span>
         <span class="row-title" data-en="Diálogos · a full conversation&lt;span class='row-title-ru'&gt;nine scenes: caf&eacute;, checkout, street, transport, meeting someone, pharmacy, restaurant, butcher&rsquo;s counter, tasca&lt;/span&gt;">Diálogos · разговор целиком<span class="row-title-ru">девять сцен: кафе, касса, улица, транспорт, знакомство, аптека, ресторан, мясной прилавок, таска</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="frases">
-        <span class="tool-icon">💬</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-phrase"/></svg></span>
         <span class="row-title" data-en="Frases · phrases you'll actually use&lt;span class='row-title-ru'&gt;what to say at a caf&eacute;, at checkout, and when you didn&rsquo;t understand&lt;/span&gt;">Frases · живые фразы<span class="row-title-ru">что говорить в кафе, на кассе и когда не понял собеседника</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="leituras">
-        <span class="tool-icon">📖</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
         <span class="row-title" data-en="Leituras · reading with questions&lt;span class='row-title-ru'&gt;one story in episodes, with comprehension questions after each; an episode opens once you pass its gate topic&lt;/span&gt;">Leituras · чтение с вопросами<span class="row-title-ru">одна история по эпизодам и вопросы на понимание; эпизод открывается после темы-ворот</span></span>
         <span class="row-vocab-due" id="ltBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="situacoes">
-        <span class="tool-icon">🧺</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span>
         <span class="row-title" data-en="Situações · vocabulary for real life&lt;span class='row-title-ru'&gt;words, chunks, a scene and a text for each everyday situation &mdash; groceries, caf&eacute;s and restaurants so far&lt;/span&gt;">Situações · словарь по ситуациям<span class="row-title-ru">слова, сочетания, сцена и текст на каждую бытовую ситуацию — пока продукты, кафе и ресторан</span></span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tool-row" data-open="bairro">
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span>
+        <span class="row-title" data-en="O bairro da Ana · Ana's neighbourhood&lt;span class='row-title-ru'&gt;who's who and a map: tap a place to see which topics happen there&lt;/span&gt;">O bairro da Ana · квартал Аны<span class="row-title-ru">кто есть кто и карта: нажми на место — увидишь, в каких темах оно встречается</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
     </div>
     <div class="tool-sub" data-en="Reference">Справка</div>
     <div class="topic-list">
       <button type="button" class="tool-row" data-open="tool-conjugador">
-        <span class="tool-icon">🎛</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span>
         <span class="row-title" data-en="Conjugador · the conjugator&lt;span class='row-title-ru'&gt;type in an infinitive &mdash; get every form, plus an explanation of where the verb breaks the rule&lt;/span&gt;">Conjugador · спрягатель<span class="row-title-ru">вводишь инфинитив — получаешь все формы и объяснение, где глагол ломает правило</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="cheat-sounds">
-        <span class="tool-icon">📋</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
         <span class="row-title" data-en="Cheat sheet · Leitura&lt;span class='row-title-ru'&gt;every letter and sound on one screen&lt;/span&gt;">Шпаргалка · Leitura<span class="row-title-ru">все буквы и звуки на одном экране</span></span>
-        <span class="row-arrow" aria-hidden="true">›</span>
-      </button>
-    </div>
-    <div class="topic-list tool-solo">
-      <button type="button" class="tool-row" data-open="bairro">
-        <span class="tool-icon">🗺</span>
-        <span class="row-title" data-en="O bairro da Ana · Ana's neighbourhood&lt;span class='row-title-ru'&gt;who's who and a map: tap a place to see which topics happen there&lt;/span&gt;">O bairro da Ana · квартал Аны<span class="row-title-ru">кто есть кто и карта: нажми на место — увидишь, в каких темах оно встречается</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
     </div>
@@ -2148,13 +2289,13 @@ var APP_VERSION = "2026-12-03.5";
     <div class="tip" data-en="&lt;b&gt;How to study.&lt;/b&gt; Fifteen minutes every day beats two hours on a Saturday. Open the dictionary and run through the reviews due &mdash; a word comes back right when it is about to be forgotten. Read the texts aloud: Portuguese on the page and Portuguese by ear are almost two different languages, and only your own voice closes that gap."><b>Как заниматься.</b> Пятнадцать минут каждый день лучше, чем два часа в субботу. Открывай словарь и прогоняй повторения — слово приходит ровно тогда, когда вот-вот забудется. Тексты читай вслух: португальский на письме и на слух — почти разные языки, и разрыв закрывается только собственным голосом.</div>
 
     <button type="button" class="tool-row" data-open="bairro" style="margin-bottom:14px;">
-      <span class="tool-icon">🗺</span>
+      <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span>
       <span class="row-title" data-en="O bairro da Ana · who&rsquo;s who and the map of the neighbourhood where the texts take place">O bairro da Ana · кто есть кто и карта квартала, где происходят тексты</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
 
     <p class="app-meta"><span data-en="Version">Версия</span> <span class="app-ver"></span> · <button type="button" id="updCheck" data-en="Check for updates">Проверить обновления</button><span class="upd-status" id="updStatus" role="status"></span></p>
-    <p class="hero-note" style="color:var(--muted); font-size:0.85rem;" data-en="Code &mdash; MIT, course content &mdash; CC BY-NC-SA 4.0, Golos Text and Manrope fonts &mdash; SIL OFL 1.1.">Код — MIT, учебное содержание — CC BY-NC-SA 4.0, шрифты Golos Text и Manrope — SIL OFL 1.1.</p>
+    <p class="hero-note" style="color:var(--muted); font-size:0.85rem;" data-en="Code &mdash; MIT, course content &mdash; CC BY-NC-SA 4.0, Golos Text and Manrope fonts &mdash; SIL OFL 1.1, Lucide icons &mdash; ISC (a permissive licence, like MIT).">Код — MIT, учебное содержание — CC BY-NC-SA 4.0, шрифты Golos Text и Manrope — SIL OFL 1.1, иконки Lucide — ISC (разрешительная, как MIT).</p>
     <p class="credit" style="text-align:left;" data-en="Created by &lt;a href='https://www.linkedin.com/in/stanislavsidorovich/' target='_blank' rel='noopener'&gt;Stanislav Sidorovich&lt;/a&gt;">Создано: <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></p>
   </div>
 </div>
@@ -2355,7 +2496,7 @@ var APP_VERSION = "2026-12-03.5";
     <div class="tip" data-en="&lt;b&gt;How to practise.&lt;/b&gt; Do not memorise the table — read a dozen words aloud and check yourself with the 🔊 button on the Textos tab. If your system has a voice installed, the app will say the word in Portuguese. Three or four passes and the table becomes unnecessary: eye and tongue remember it on their own."><b>Как тренировать.</b> Не заучивай таблицу — прочитай вслух десяток слов и проверь себя кнопкой 🔊 на вкладке «Textos». Если голос в системе есть, приложение произнесёт слово по-португальски. Три-четыре прохода, и таблица больше не понадобится: рука и язык запомнят сами.</div>
 
     <button type="button" class="tool-row" data-open="cheat-sounds" style="margin-top:4px;">
-      <span class="tool-icon">📋</span>
+      <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
       <span class="row-title" data-en="Cheat sheet · every letter and sound on one screen">Шпаргалка · все буквы и звуки на одном экране</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
@@ -2427,10 +2568,10 @@ var APP_VERSION = "2026-12-03.5";
 
   <div class="pane pane-quiz" data-topic="alfabeto">
     <p class="quiz-instruction" data-en="Type how the highlighted letters sound, or pick an option. One or two letters, no quotes.">Впиши, какой русской буквой звучит выделенное сочетание, или выбери вариант. Пиши одну букву или две, без кавычек.</p>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;1.&lt;/span&gt; How does ç sound in pra&lt;b&gt;ç&lt;/b&gt;a?&lt;input class='blank' data-answer='s' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">1.</span> <span class="ru-hint">Как звучит</span> ç <span class="ru-hint">в слове</span> pra<b>ç</b>a?<input class="blank" data-answer="с" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;2.&lt;/span&gt; How does ch sound in &lt;b&gt;ch&lt;/b&gt;ave?&lt;input class='blank' data-answer='sh' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">2.</span> <span class="ru-hint">Как звучит</span> ch <span class="ru-hint">в слове</span> <b>ch</b>ave?<input class="blank" data-answer="ш" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;3.&lt;/span&gt; How does nh sound in vi&lt;b&gt;nh&lt;/b&gt;o?&lt;input class='blank' data-answer='ny|ni' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">3.</span> <span class="ru-hint">Как звучит</span> nh <span class="ru-hint">в слове</span> vi<b>nh</b>o?<input class="blank" data-answer="нь" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;4.&lt;/span&gt; How does lh sound in traba&lt;b&gt;lh&lt;/b&gt;o?&lt;input class='blank' data-answer='ly|lli' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">4.</span> <span class="ru-hint">Как звучит</span> lh <span class="ru-hint">в слове</span> traba<b>lh</b>o?<input class="blank" data-answer="ль" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;1.&lt;/span&gt; How does ç sound in pra&lt;b&gt;ç&lt;/b&gt;a? &lt;input class='blank' data-answer='s' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">1.</span> <span class="ru-hint">Как звучит</span> ç <span class="ru-hint">в слове</span> pra<b>ç</b>a? <input class="blank" data-answer="с" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;2.&lt;/span&gt; How does ch sound in &lt;b&gt;ch&lt;/b&gt;ave? &lt;input class='blank' data-answer='sh' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">2.</span> <span class="ru-hint">Как звучит</span> ch <span class="ru-hint">в слове</span> <b>ch</b>ave? <input class="blank" data-answer="ш" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;3.&lt;/span&gt; How does nh sound in vi&lt;b&gt;nh&lt;/b&gt;o? &lt;input class='blank' data-answer='ny|ni' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">3.</span> <span class="ru-hint">Как звучит</span> nh <span class="ru-hint">в слове</span> vi<b>nh</b>o? <input class="blank" data-answer="нь" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;4.&lt;/span&gt; How does lh sound in traba&lt;b&gt;lh&lt;/b&gt;o? &lt;input class='blank' data-answer='ly|lli' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">4.</span> <span class="ru-hint">Как звучит</span> lh <span class="ru-hint">в слове</span> traba<b>lh</b>o? <input class="blank" data-answer="ль" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="qitem" data-en="&lt;span class='qnum'&gt;5.&lt;/span&gt; The letter s in &lt;span class='pt'&gt;casa&lt;/span&gt;:&lt;select class='mc' data-answer='z'&gt;&lt;option value=''&gt;—&lt;/option&gt;&lt;option value='s'&gt;s&lt;/option&gt;&lt;option value='z'&gt;z&lt;/option&gt;&lt;option value='sh'&gt;sh&lt;/option&gt;&lt;/select&gt;"><span class="qnum">5.</span> <span class="ru-hint">Буква</span> s <span class="ru-hint">в слове</span> <span class="pt">casa</span>:
       <select class="mc" data-answer="з">
         <option value="">—</option>
@@ -2650,7 +2791,7 @@ var APP_VERSION = "2026-12-03.5";
         <option value="gua">gua</option>
       </select>
     </div>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;5.&lt;/span&gt; How does the unstressed o sound in &lt;span class='pt'&gt;como&lt;/span&gt;?&lt;input class='blank' data-answer='oo|u' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">5.</span> <span class="ru-hint">Как звучит безударное</span> o <span class="ru-hint">в слове</span> <span class="pt">como</span>?<input class="blank" data-answer="у" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;5.&lt;/span&gt; How does the unstressed o sound in &lt;span class='pt'&gt;como&lt;/span&gt;? &lt;input class='blank' data-answer='oo|u' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">5.</span> <span class="ru-hint">Как звучит безударное</span> o <span class="ru-hint">в слове</span> <span class="pt">como</span>? <input class="blank" data-answer="у" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="qitem"><span class="qnum">6.</span> <span class="ru-hint" data-en="Which word sounds like shKOH-lah?">Какое слово звучит как «шкóла»?</span>
       <select class="mc" data-answer="escola">
         <option value="">—</option>
@@ -2980,7 +3121,7 @@ var APP_VERSION = "2026-12-03.5";
     <div class="tip" data-en="&lt;b&gt;How to drill it.&lt;/b&gt; Take three pairs and say them ten times through: &lt;span class='pt'&gt;caro &mdash; carro&lt;/span&gt;, &lt;span class='pt'&gt;vinho &mdash; vino&lt;/span&gt; (the second word does not exist in the language, but the difference is audible), &lt;span class='pt'&gt;baixo &mdash; táxi&lt;/span&gt;. The difference has to be heard, not understood; after ten runs the combinations stop needing thought."><b>Как тренировать.</b> Возьми три пары и произнеси их подряд десять раз: <span class="pt">caro — carro</span>, <span class="pt">vinho — vino</span> (второго слова в языке нет, но разница слышна), <span class="pt">baixo — táxi</span>. Разницу надо не понять, а услышать; после десятка повторов сочетания перестают требовать раздумья.</div>
 
     <button type="button" class="tool-row" data-open="cheat-sounds" style="margin-top:4px;">
-      <span class="tool-icon">📋</span>
+      <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
       <span class="row-title" data-en="Cheat sheet · every letter and sound on one screen">Шпаргалка · все буквы и звуки на одном экране</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
@@ -3043,9 +3184,9 @@ var APP_VERSION = "2026-12-03.5";
 
   <div class="pane pane-quiz" data-topic="digrafos">
     <p class="quiz-instruction" data-en="Type the sound in English letters, or pick an option. One or two letters, no quotes.">Впиши русскую запись звука или выбери вариант. Пиши одну-две буквы, без кавычек.</p>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;1.&lt;/span&gt; How does ch sound in &lt;b&gt;ch&lt;/b&gt;ave? &lt;input class='blank' data-answer='sh' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">1.</span> <span class="ru-hint">Как звучит</span> ch <span class="ru-hint">в слове</span> <b>ch</b>ave?<input class="blank" data-answer="ш" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;2.&lt;/span&gt; How does nh sound in cozi&lt;b&gt;nh&lt;/b&gt;a? &lt;input class='blank' data-answer='ny' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">2.</span> <span class="ru-hint">Как звучит</span> nh <span class="ru-hint">в слове</span> cozi<b>nh</b>a?<input class="blank" data-answer="нь" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
-    <div class="qitem" data-en="&lt;span class='qnum'&gt;3.&lt;/span&gt; How does lh sound in fi&lt;b&gt;lh&lt;/b&gt;o? &lt;input class='blank' data-answer='ly' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">3.</span> <span class="ru-hint">Как звучит</span> lh <span class="ru-hint">в слове</span> fi<b>lh</b>o?<input class="blank" data-answer="ль" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;1.&lt;/span&gt; How does ch sound in &lt;b&gt;ch&lt;/b&gt;ave? &lt;input class='blank' data-answer='sh' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">1.</span> <span class="ru-hint">Как звучит</span> ch <span class="ru-hint">в слове</span> <b>ch</b>ave? <input class="blank" data-answer="ш" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;2.&lt;/span&gt; How does nh sound in cozi&lt;b&gt;nh&lt;/b&gt;a? &lt;input class='blank' data-answer='ny' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">2.</span> <span class="ru-hint">Как звучит</span> nh <span class="ru-hint">в слове</span> cozi<b>nh</b>a? <input class="blank" data-answer="нь" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+    <div class="qitem" data-en="&lt;span class='qnum'&gt;3.&lt;/span&gt; How does lh sound in fi&lt;b&gt;lh&lt;/b&gt;o? &lt;input class='blank' data-answer='ly' style='width:4em;' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'&gt;"><span class="qnum">3.</span> <span class="ru-hint">Как звучит</span> lh <span class="ru-hint">в слове</span> fi<b>lh</b>o? <input class="blank" data-answer="ль" style="width:4em;" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="qitem" data-en="&lt;span class='qnum'&gt;4.&lt;/span&gt; The letter x in &lt;span class='pt'&gt;exame&lt;/span&gt;: &lt;select class='mc' data-answer='z'&gt;&lt;option value=''&gt;—&lt;/option&gt;&lt;option value='sh'&gt;sh&lt;/option&gt;&lt;option value='z'&gt;z&lt;/option&gt;&lt;option value='ks'&gt;ks&lt;/option&gt;&lt;/select&gt;"><span class="qnum">4.</span> <span class="ru-hint">Буква</span> x <span class="ru-hint">в слове</span> <span class="pt">exame</span>:
       <select class="mc" data-answer="з">
         <option value="">—</option>
@@ -3729,7 +3870,7 @@ var APP_VERSION = "2026-12-03.5";
     <div class="tip" data-en="&lt;b&gt;How to say ‘yes’.&lt;/b&gt; To the question &lt;span class='pt'&gt;És estudante?&lt;/span&gt;, a Portuguese speaker usually doesn’t answer &lt;span class='pt'&gt;sim&lt;/span&gt;, but echoes the verb back: &lt;span class='pt'&gt;&lt;span class='se'&gt;Sou&lt;/span&gt;&lt;/span&gt;. Just saying ‘yes’ sounds a bit abrupt; echoing the verb sounds natural. This works with every verb and immediately marks you out as someone who has actually heard the language, not just studied it."><b>Как отвечать «да».</b> На вопрос <span class="pt">És estudante?</span> португалец обычно отвечает не <span class="pt">sim</span>, а повтором глагола: <span class="pt"><span class="se">Sou</span></span>. «Да» звучит суховато, повтор — естественно. Это работает со всеми глаголами и сразу выдаёт человека, который язык слышал, а не только учил.</div>
 
     <button type="button" class="tool-row" data-open="tool-conjugador" style="margin-top:4px;">
-      <span class="tool-icon">🔁</span>
+      <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span>
       <span class="row-title" data-en="Conjugador · conjugate ser and any other verb">Conjugador · проспрягать ser и любой другой глагол</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
@@ -10137,7 +10278,7 @@ var APP_VERSION = "2026-12-03.5";
     var btn = document.getElementById("themeToggle");
     if(!btn) return;
     var dark = document.body.classList.contains("dark");
-    btn.textContent = dark ? L("☀️ Светлая", "☀️ Light") : L("🌙 Тёмная", "🌙 Dark");
+    btn.innerHTML = dark ? icon("sun") + " " + L("Светлая", "Light") : icon("moon") + " " + L("Тёмная", "Dark");
   }
 
   function applyLang(){
@@ -10185,6 +10326,8 @@ var APP_VERSION = "2026-12-03.5";
     relabelImages();
     relabelChrome();
     renderBairro();
+    decorateSpeakers();
+    renderPlaceChips();
     if(SH){ SH.h.trs = null; shRender(); }
     relabelHints();
   }
@@ -10892,7 +11035,7 @@ var APP_VERSION = "2026-12-03.5";
       // проценты дают в сумме ровно 100%, и три зазора gap:3px вылезают
       // за контейнер на 9px. С basis 0 флексбокс делит уже оставшееся место.
       segHtml += '<div class="level-seg" style="flex:'+b.planned+' 1 0"><span style="width:'+fillPct.toFixed(1)+'%;background:var('+b.color+')"></span></div>';
-      legHtml += '<span><b style="color:var('+b.color+')">'+b.label+'</b> '+done+'/'+b.planned+'</span>';
+      legHtml += '<span><b style="color:var('+b.color+'-ink)">'+b.label+'</b> '+done+'/'+b.planned+'</span>';
     });
 
     track.innerHTML = segHtml;
@@ -10957,8 +11100,6 @@ var APP_VERSION = "2026-12-03.5";
     var title = last ? topicTitleMap()[last] : null;
     var sample = document.getElementById("heroSample");
     if(sample) sample.hidden = !!(last && title && (LANG !== "en" || EN_READY_TOPICS.indexOf(last) !== -1));
-    var strip = document.getElementById("castStrip");
-    if(strip) strip.hidden = sample ? sample.hidden : false;
     if(!last || !title){ box.style.display = "none"; return; }
     // Тот, кто листал курс по-русски, а потом переключился на EN, получал
     // «Continue → 0.7 Ser» — то есть кнопку в тему, которой по-английски
@@ -10967,13 +11108,13 @@ var APP_VERSION = "2026-12-03.5";
     // приглашению начать (renderStartBlock ниже проверяет тот же ключ).
     if(LANG === "en" && EN_READY_TOPICS.indexOf(last) === -1){ box.style.display = "none"; return; }
     var th = sceneThumb(last);
-    box.innerHTML = '<button type="button" class="review-item'+(th ? ' has-thumb' : '')+'" data-open="'+last+'" style="border-color:#DAE1DE;margin:0;">' + th +
+    box.innerHTML = '<button type="button" class="review-item'+(th ? ' has-thumb' : '')+'" data-open="'+last+'" style="border-color:var(--line-strong);margin:0;">' + th +
                     '<span class="th-text"><span class="review-why">'+L("Продолжить", "Continue")+'</span>' +
                     '<span class="review-title">'+title+'</span></span></button>';
     // Тема на «Узнаю» или «Собираю» ждёт диалога — ссылка ведёт прямо в него.
     var lastStage = topicStage(last);
     if((lastStage === 1 || lastStage === 2) && topicHasPart(last)){
-      box.innerHTML += '<button type="button" class="review-item" data-dlg="'+last+'" style="border-color:#DAE1DE;margin:8px 0 0;">' +
+      box.innerHTML += '<button type="button" class="review-item" data-dlg="'+last+'" style="border-color:var(--line-strong);margin:8px 0 0;">' +
                        '<span class="review-why">'+L("Следующая ступень", "Next step")+'</span>' +
                        '<span class="review-title">'+(lastStage === 1 ? L("Участвовать в диалоге", "Take part in the dialogue")
                                                                      : L("Написать диалог самому", "Write the dialogue yourself"))+'</span></button>';
@@ -11800,14 +11941,16 @@ var APP_VERSION = "2026-12-03.5";
     try{ var v = parseFloat(localStorage.getItem(SPEED_KEY)); if(SPEED_STEPS.indexOf(v) !== -1) return v; }catch(e){}
     return 1;
   })();
-  function speedLabel(){ return "🔊 " + Math.round(userSpeed * 100) + "%"; }
+  function speedLabel(){ return icon("volume") + " " + Math.round(userSpeed * 100) + "%"; }
+  // Иконка Lucide из спрайта в начале <body> (разбор 3.12, §4).
+  function icon(k){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + k + '"/></svg>'; }
   function speedTitle(){ return L("Скорость звука: сколько от обычной", "Sound speed: share of normal"); }
   function cycleSpeed(){
     userSpeed = SPEED_STEPS[(SPEED_STEPS.indexOf(userSpeed) + 1) % SPEED_STEPS.length];
     try{ localStorage.setItem(SPEED_KEY, String(userSpeed)); }catch(e){}
     if(curAudio && curAudio._base) curAudio.playbackRate = curAudio._base * userSpeed;
     var b = document.getElementById("speedToggle");
-    if(b){ b.textContent = speedLabel(); b.title = speedTitle(); }
+    if(b){ b.innerHTML = speedLabel(); b.title = speedTitle(); }
     if(typeof renderSide === "function") renderSide();
   }
 
@@ -12307,6 +12450,10 @@ var APP_VERSION = "2026-12-03.5";
   function renderVocabTrainer(){
     var box = document.getElementById("vocabTrainer");
     if(!box) return;
+    // Пока идёт повторение, список словаря с переводами под карточкой
+    // подсказывал бы ответ (аудит 2.12) — прячем его до конца сессии.
+    var list = document.getElementById("vocabList");
+    if(list) list.hidden = !!(session && session.i < session.queue.length);
 
     if(!session){
       var n = vocabQueue(vocabPool()).length;
@@ -12329,7 +12476,9 @@ var APP_VERSION = "2026-12-03.5";
     }
 
     var card = session.queue[session.i];
-    var progress = '<div class="vocab-progress">'+(session.i+1)+' / '+session.queue.length+'</div>';
+    // «Закончить» — выйти из сессии в любой момент; отвеченное уже записано.
+    var progress = '<div class="vocab-top"><span class="vocab-progress">'+(session.i+1)+' / '+session.queue.length+'</span>' +
+      '<button type="button" class="vocab-stop" data-vocab="stop">'+L("Закончить", "Finish")+'</button></div>';
     var dirRu = session.dir === "ru-pt";
 
     if(session.mode === "mc"){
@@ -13452,8 +13601,15 @@ var APP_VERSION = "2026-12-03.5";
   function THEM(){ return L("Собеседник", "Them"); }
   function YOU(){ return L("Ты", "You"); }
 
+  // Аватар собеседника — только в сценах, где он из листа героев
+  // (официант кафе на площади); у прохожего, кассира, аптекаря — без аватара.
+  var DG_NPC_AV = { cafe:"empregado", restaurante:"empregado", tasca:"empregado" };
+  function dgWho(who){
+    var k = (who === THEM() && dgRun) ? DG_NPC_AV[dgRun.id] : "";
+    return (k ? '<span class="av av-' + k + '" aria-hidden="true"></span>' : "") + who;
+  }
   function dgBubble(who, cls, pt, say, ru, sayBtn, audio){
-    return '<div class="dg-turn '+cls+'"><div class="dg-who">'+who+'</div><div class="dg-bubble">' +
+    return '<div class="dg-turn '+cls+'"><div class="dg-who">'+dgWho(who)+'</div><div class="dg-bubble">' +
       '<div class="dg-pt">'+escapeHtml(pt)+(sayBtn ? dgSay(pt, audio) : "")+'</div>' +
       (say ? '<div class="dg-say">'+escapeHtml(say)+'</div>' : "") +
       (ru ? '<div class="dg-ru">'+escapeHtml(ru)+'</div>' : "") +
@@ -13554,7 +13710,7 @@ var APP_VERSION = "2026-12-03.5";
     var done = dgRun.answered;
     var now = done
       ? dgBubble(THEM(), "now", step.npc.pt, step.npc.say, L(step.npc.ru, step.npc.en), true, step.npc.audio)
-      : '<div class="dg-turn now"><div class="dg-who">'+THEM()+'</div><div class="dg-bubble">' +
+      : '<div class="dg-turn now"><div class="dg-who">'+dgWho(THEM())+'</div><div class="dg-bubble">' +
           '<div class="dg-pt dg-ear-hidden">• • •</div>' +
           earListenHtml(step.npc.pt, step.npc.audio, L("Послушать","Listen")) + '</div></div>';
     var opts = '<div class="dg-opts">' + dgRun.opts.map(function(o, idx){
@@ -17641,7 +17797,7 @@ var APP_VERSION = "2026-12-03.5";
   var whyEdit = false;
   function a1Why(){ var v = a1Load(WHY_KEY, null); return v && typeof v.text === "string" && v.text ? v : null; }
   function whyHtml(slot){
-    var w = a1Why(), ph = L("Поговорить в Nova о пилоте и устроить дочь в школу", "Talk to Nova about the pilot and get my daughter into school");
+    var w = a1Why(), ph = L("Например: заказать кофе и спросить дорогу без английского", "For example: order a coffee and ask the way without English");
     var h;
     if(whyEdit){
       h = '<div class="why-edit"><textarea class="why-ta" maxlength="160" rows="2" placeholder="' + escapeHtml(ph) + '" aria-label="' + L("Моё зачем", "My why") + '"></textarea>' +
@@ -18715,13 +18871,13 @@ var APP_VERSION = "2026-12-03.5";
   var sideOpen = {};          // блок → раскрыт ли; пока не трогали — раскрыт блок текущей темы
   var sideLastBlock = null;
   var BLOCK_KEYS = ["base","presente","passado","expansao"];
-  // Три группы и «одиночка» внизу; тот же порядок стоит в разметке главной
+  // Три группы (O bairro da Ana с 3.12 — в «Практике», а не «одиночкой» внизу);
+  // тот же порядок стоит в разметке главной
   // (#tools) — телефон и панель показывают инструменты одинаково.
   var TOOL_GROUPS = [
     { ru:"Каждый день", en:"Every day", ids:["fila","vocab","srez"] },
-    { ru:"Практика",    en:"Practice",  ids:["dialogos","frases","leituras","situacoes"] },
-    { ru:"Справка",     en:"Reference", ids:["tool-conjugador","cheat-sounds"] },
-    { ru:"", en:"", ids:["bairro"] }
+    { ru:"Практика",    en:"Practice",  ids:["dialogos","frases","leituras","situacoes","bairro"] },
+    { ru:"Справка",     en:"Reference", ids:["tool-conjugador","cheat-sounds"] }
   ];
   var TOOL_ORDER = [].concat.apply([], TOOL_GROUPS.map(function(g){ return g.ids; }));
 
@@ -18732,7 +18888,7 @@ var APP_VERSION = "2026-12-03.5";
     if(numEl) numEl.remove();
     var icon = row.querySelector(".tool-icon");
     return { id: row.dataset.open || "", num: num, title: clone.textContent.replace(/\s+/g," ").trim(),
-             disabled: !!row.disabled, icon: icon ? icon.textContent.trim() : "", rev: row.classList.contains("rev-row") };
+             disabled: !!row.disabled, icon: icon ? icon.innerHTML.trim() : "", rev: row.classList.contains("rev-row") };
   }
   function blockOfTopic(id){
     for(var i = 0; i < BLOCK_KEYS.length; i++) if(BLOCKS[BLOCK_KEYS[i]].topics.indexOf(id) !== -1) return BLOCK_KEYS[i];
@@ -18758,9 +18914,9 @@ var APP_VERSION = "2026-12-03.5";
       doneAll += BLOCKS[k].topics.filter(function(t){ return isPassed(t, p, pp); }).length;
     });
 
-    var h = '<div class="side-head"><button type="button" class="side-brand" data-sideact="home" title="' + L("На главный экран", "Back to the start screen") + '"><b><i class="brand-ic">⌂</i> Português europeu</b><span>' + L("грамматика · офлайн", "grammar · offline") + '</span></button>' +
+    var h = '<div class="side-head"><button type="button" class="side-brand" data-sideact="home" title="' + L("На главный экран", "Back to the start screen") + '"><b>Português europeu</b><span>' + L("грамматика · офлайн", "grammar · offline") + '</span></button>' +
       '<button type="button" class="side-ibtn" data-sideact="toggle" title="' + L("Свернуть панель (Ctrl+\\)", "Collapse the panel (Ctrl+\\)") + '" aria-label="' + L("Свернуть панель", "Collapse the panel") + '">' + (sideMin ? "⟩" : "⟨") + '</button></div>';
-    h += '<button type="button" class="side-home' + (act ? '' : ' cur') + '" data-sideact="home" title="' + L("Сегодня", "Today") + '"><span class="sic">⌂</span><span>' + L("Сегодня", "Today") + '</span></button>';
+    h += '<button type="button" class="side-home' + (act ? '' : ' cur') + '" data-sideact="home" title="' + L("Сегодня", "Today") + '"><span class="sic">' + icon("home") + '</span><span>' + L("Сегодня", "Today") + '</span></button>';
     var curNum = "";
     if(act){
       var cr = document.querySelector('#home .topic-row[data-open="' + act + '"]');
@@ -18821,8 +18977,8 @@ var APP_VERSION = "2026-12-03.5";
       '<button type="button" class="spill' + (LANG === "en" ? ' on' : '') + '" data-lang="en">EN</button>' +
       '<button type="button" class="spill" data-sideact="font" title="' + L("Размер шрифта", "Font size") + '">' + document.getElementById("fontToggle").textContent + '</button>' +
       '<button type="button" class="spill" data-sideact="speed" title="' + speedTitle() + '">' + speedLabel() + '</button>' +
-      '<button type="button" class="spill theme" data-sideact="colors" title="' + L("Цвета панели и фона", "Panel and background colours") + '">🎨</button>' +
-      '<button type="button" class="spill theme" data-sideact="theme" title="' + L("Тема оформления", "Theme") + '">' + (dark ? "☀️" : "🌙") + '</button>' +
+      '<button type="button" class="spill theme" data-sideact="colors" title="' + L("Цвета панели и фона", "Panel and background colours") + '" aria-label="' + L("Цвета панели и фона", "Panel and background colours") + '">' + icon("palette") + '</button>' +
+      '<button type="button" class="spill theme" data-sideact="theme" title="' + L("Тема оформления", "Theme") + '" aria-label="' + L("Тема оформления", "Theme") + '">' + icon(dark ? "sun" : "moon") + '</button>' +
       '<button type="button" class="side-reset" data-sideact="reset">' + L("Сбросить прогресс", "Reset progress") + '</button>' +
       '<div class="side-meta">' + L("Версия ", "Version ") + escapeHtml(APP_VERSION) + '<br>' + L("Создано: ", "Created by ") +
       '<a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">' + L("Станислав Сидорович", "Stanislav Sidorovich") + '</a></div></div>';
@@ -19087,8 +19243,8 @@ var APP_VERSION = "2026-12-03.5";
       '<label>' + L("Фон страницы", "Page background") + '<input type="color" data-ck="bg"></label>' +
       '<button type="button" data-ck="reset">' + L("Сбросить", "Reset") + '</button>';
     function fill(){
-      pop.querySelector('[data-ck="side"]').value = effectiveColor("--side-bg", dark ? "#0b100e" : "#e9efec");
-      pop.querySelector('[data-ck="bg"]').value = effectiveColor("--bg", dark ? "#101614" : "#f2f5f4");
+      pop.querySelector('[data-ck="side"]').value = effectiveColor("--side-bg", dark ? "#0c100e" : "#efece5");
+      pop.querySelector('[data-ck="bg"]').value = effectiveColor("--bg", dark ? "#111614" : "#f6f5f1");
     }
     fill();
     pop.addEventListener("input", function(e){
@@ -19272,7 +19428,9 @@ var APP_VERSION = "2026-12-03.5";
     document.querySelectorAll(".topic-screen[data-topic]").forEach(function(s){
       s.querySelectorAll(".reading-block").forEach(function(b){
         if(b.querySelector(".wordset")) b.classList.add("has-wordset");
-        if(b.closest(".pane-texts") && b.querySelector(".dialogue")) b.classList.add("has-dlg");
+        // Вкладка Diálogo — «собрать сам»; у диалогов 0.1–0.4 (data-no-part) сборки
+        // нет, и они остаются в Textos.
+        if(b.closest(".pane-texts") && b.querySelector(".dialogue:not([data-no-part])")) b.classList.add("has-dlg");
       });
       var texts = s.querySelector(".subnav-btn[data-pane=\"texts\"]");
       if(texts && s.querySelector(".reading-block.has-dlg")){
@@ -19434,6 +19592,52 @@ var APP_VERSION = "2026-12-03.5";
     if(bairroSel) document.getElementById("bairroPanel").scrollIntoView({block:"nearest", behavior:"smooth"});
   });
 
+  /* Аватары героев у реплик (разбор 3.12, §5): круглый кружок из cast-640.webp
+     перед именем говорящего. Только для ролей из листа героев; Rita, Homem,
+     Senhora и Empregada (на листе героев её нет — официант мужчина) — без
+     аватара. Узел пустой и aria-hidden: текст реплики, озвучка и сборка
+     читают textContent и его не замечают. */
+  var SPEAKER_AV = { "Ana":"ana", "João":"joao", "Maria":"maria", "Paulo":"paulo", "Empregado":"empregado" };
+  function decorateSpeakers(root){
+    (root || document).querySelectorAll(".dline > .speaker").forEach(function(sp){
+      var k = SPEAKER_AV[sp.textContent.replace(/:s*$/, "").trim()];
+      if(!k || (sp.previousElementSibling && sp.previousElementSibling.classList.contains("av"))) return;
+      var av = document.createElement("span");
+      av.className = "av av-" + k; av.setAttribute("aria-hidden", "true");
+      sp.parentNode.insertBefore(av, sp);
+    });
+  }
+
+  /* Чип места в шапке темы → точка на карте квартала. Только если тема
+     встречается не больше чем в двух местах: у 0.14 «Preposições» мест восемь,
+     и ряд чипов превратился бы в список. Подпись — португальское название
+     места, она одна для РУ и EN. */
+  function placesOfTopic(id){
+    return PLACES.filter(function(p){ return p.g.some(function(g){ return g[2].indexOf(id) !== -1; }); });
+  }
+  function renderPlaceChips(){
+    document.querySelectorAll(".topic-screen[data-topic], .topic-screen[data-rev]").forEach(function(scr){
+      var id = scr.dataset.topic || scr.dataset.rev, ps = placesOfTopic(id);
+      var box = scr.querySelector(".place-chips");
+      if(!ps.length || ps.length > 2){ if(box) box.remove(); return; }
+      if(!box){
+        box = document.createElement("div"); box.className = "place-chips";
+        var head = scr.querySelector(".topic-header");
+        if(!head) return;
+        head.parentNode.insertBefore(box, head.nextSibling);
+      }
+      box.innerHTML = ps.map(function(p){
+        return '<button type="button" class="place-chip" data-open="bairro" data-place-go="' + p.id + '" title="' +
+          escapeHtml(L("На карте квартала: ", "On the neighbourhood map: ") + L(p.ru, p.en)) + '">' + icon("pin") + escapeHtml(p.pt) + '</button>';
+      }).join("");
+    });
+  }
+  // Capture: выбрать точку раньше, чем общий обработчик data-open откроет экран.
+  document.addEventListener("click", function(e){
+    var c = e.target.closest("[data-place-go]");
+    if(c) bairroSel = c.dataset.placeGo;
+  }, true);
+
   // alt у картинок — атрибут, innerHTML-обмен data-en его не трогает.
   function relabelImages(){
     document.querySelectorAll("img[data-en-alt]").forEach(function(im){
@@ -19447,7 +19651,7 @@ var APP_VERSION = "2026-12-03.5";
   (function init(){
     updateThemeToggleText();
     var spB = document.getElementById("speedToggle");
-    spB.textContent = speedLabel(); spB.title = speedTitle();
+    spB.innerHTML = speedLabel(); spB.title = speedTitle();
     var root = document.documentElement;
     document.getElementById("fontToggle").textContent =
       root.classList.contains("font-plus-plus") ? "A++" : (root.classList.contains("font-plus") ? "A+" : "A");

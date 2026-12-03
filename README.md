@@ -343,3 +343,4 @@ tools/audiolesson/.venv/Scripts/python.exe tools/audiolesson/build.py lessons/co
 * Учебное содержание (правила, тексты, задания, словарь) — CC BY-NC-SA 4.0,
   см. `LICENSE-CONTENT`.
 * Шрифты Golos Text и Manrope — SIL OFL 1.1, см. `assets/fonts/OFL-*.txt`.
+* Иконки интерфейса — [Lucide](https://lucide.dev), ISC License, © Lucide Contributors 2022 (часть иконок восходит к Feather, MIT, © 2013–2022 Cole Bemis); встроены inline-символами в начале `<body>` `index.html`.
