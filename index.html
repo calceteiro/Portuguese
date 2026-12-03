@@ -1706,7 +1706,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-03.8";
+var APP_VERSION = "2026-12-03.10";
 </script>
 
 <script>
@@ -4386,6 +4386,11 @@ var APP_VERSION = "2026-12-03.8";
       <p data-en="&lt;span class='pt'&gt;A aula &lt;span class='se'&gt;é&lt;/span&gt; na sala dois.&lt;/span&gt; — the class &lt;b&gt;takes place&lt;/b&gt; in room two. An event happens in a place."><span class="pt">A aula <span class="se">é</span> na sala dois.</span> — занятие <b>проходит</b> в аудитории два. Событие случается в месте.</p>
       <p data-en="The test is simple: if you can touch the subject, use &lt;span class='es'&gt;estar&lt;/span&gt;. If it takes place (a lesson, party, match, meeting, wedding), use &lt;span class='se'&gt;ser&lt;/span&gt;. That’s exactly what Ana said back in topic 0.2: &lt;span class='pt'&gt;A aula é na sala dois&lt;/span&gt; — and now you know why.">Проверка простая: если подлежащее можно потрогать — <span class="es">estar</span>. Если оно происходит (урок, праздник, матч, встреча, свадьба) — <span class="se">ser</span>. Именно так говорила Ана ещё в теме 0.2: <span class="pt">A aula é na sala dois</span>, и теперь понятно почему.</p>
     </div>
+    <!-- Только в шпаргалке: правило выше, в блоке «Событие или предмет». -->
+    <table data-cheat hidden>
+      <tr><th data-en="Where — with &lt;span class='se'&gt;ser&lt;/span&gt;">Где — с <span class="se">ser</span></th><th data-en="Where — with &lt;span class='es'&gt;estar&lt;/span&gt;">Где — с <span class="es">estar</span></th></tr>
+      <tr><td class="pt" data-en="o concerto &lt;span class='se'&gt;é&lt;/span&gt; na praça&lt;br&gt;a aula &lt;span class='se'&gt;é&lt;/span&gt; na sala dois&lt;br&gt;&lt;span style='font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)'&gt;where an event takes place&lt;/span&gt;">o concerto <span class="se">é</span> na praça<br>a aula <span class="se">é</span> na sala dois<br><span style="font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)">где проходит событие</span></td><td class="pt" data-en="o livro &lt;span class='es'&gt;está&lt;/span&gt; na mesa&lt;br&gt;a Ana &lt;span class='es'&gt;está&lt;/span&gt; na cozinha&lt;br&gt;&lt;span style='font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)'&gt;where a thing or a person is&lt;/span&gt;">o livro <span class="es">está</span> na mesa<br>a Ana <span class="es">está</span> na cozinha<br><span style="font-family:var(--font-ru); font-size:0.8rem; color:var(--muted)">где находится предмет или человек</span></td></tr>
+    </table>
 
     <p data-en="Now here’s the best part. The same adjective with the two verbs gives &lt;b&gt;two different meanings&lt;/b&gt;, and both are right:">А теперь самое интересное. Одно и то же прилагательное с двумя глаголами даёт <b>два разных смысла</b>, и оба верны:</p>
 
@@ -15560,11 +15565,86 @@ var APP_VERSION = "2026-12-03.8";
     var ids = rv ? rv.covers : [scr.id.replace(/^screen-/, "")];
     return ids.map(function(id){ var s = document.getElementById("screen-" + id); return s && s.querySelector(".pane-rule"); }).filter(Boolean);
   }
+  // Ответ — одна форма глагола темы (data-conj на экране темы или охваченных
+  // главой)? Тогда лишние — формы того же времени: то же лицо парного глагола
+  // темы (é → está) и другие лица своего (é → são). Целые фразы из соседних
+  // заданий для такого поля бессмысленны: выбор угадывается без мысли.
+  // Слова, которые ученик уже видел на экране темы и охваченных главой.
+  function bankScreens(inp){
+    var scr = inp.closest(".topic-screen");
+    var screens = cheatRulePanes(scr).map(function(p){ return p.closest(".topic-screen"); });
+    if(scr) screens.push(scr);
+    return screens.filter(Boolean);
+  }
+  function bankMet(screens){
+    var met = {};
+    screens.forEach(function(s){ norm(s.textContent).split(/[^a-zà-ÿ]+/).forEach(function(w){ met[w] = 1; }); });
+    return met;
+  }
+  var BANK_TENSES = ["presente", "preterito", "imperfeito", "futuro", "condicional"];
+  function bankVerbForms(inp, rn, all){
+    if(rn.indexOf(" ") >= 0) return null;
+    var verbs = [], seen = {}, screens = bankScreens(inp);
+    screens.forEach(function(s){
+      s.querySelectorAll("[data-conj]").forEach(function(e){
+        var v = e.getAttribute("data-conj").split(":")[0].trim();
+        if(v && !seen[v]){ seen[v] = 1; verbs.push(v); if(all) all[norm(v)] = 1; }
+      });
+    });
+    if(!verbs.length) return null;
+    var tables = {}, hit = null;
+    verbs.forEach(function(v){
+      BANK_TENSES.forEach(function(t){
+        var c = conjugate(v, t);
+        if(!c || !c.forms) return;
+        tables[v + ":" + t] = c.forms;
+        if(all) c.forms.forEach(function(f){ all[norm(f)] = 1; });
+        if(!hit) c.forms.forEach(function(f, i){ if(!hit && norm(f) === rn) hit = { v: v, t: t, i: i }; });
+      });
+    });
+    if(!hit) return null;
+    // По одному из двух классов: то же лицо другого глагола (é → está) и
+    // своё лицо в паре ед. ↔ мн. (é → são); дальше другие лица своего
+    // глагола, и только потом — чужого.
+    var PAIR = [3, 4, 4, 0, 2];
+    var A = [], B = [], C = [], D = [];
+    verbs.forEach(function(v){
+      var forms = tables[v + ":" + hit.t];
+      if(!forms) return;
+      forms.forEach(function(f, i){
+        if(v === hit.v && i === hit.i) return;
+        (v === hit.v ? (i === PAIR[hit.i] ? B : C) : (i === hit.i ? A : D)).push(f);
+      });
+    });
+    // Только формы, которые ученик уже встречал на этих экранах: движок
+    // знает все пять лиц, а давать в банк форму, которой в теме нет, —
+    // проверять не правило, а память на таблицы.
+    var met = bankMet(screens);
+    function seenOnly(arr){ return arr.filter(function(f){ return met[norm(f)]; }); }
+    A = partShuffle(seenOnly(A)); B = seenOnly(B); C = partShuffle(seenOnly(C)); D = partShuffle(seenOnly(D));
+    return A.slice(0, 1).concat(B, A.slice(1), C, D);
+  }
   // Верная форма + две близкие лишние: из соседних заданий и таблиц правила
   // той же темы (у главы — охваченных тем), ближе всего по написанию.
   function bankOptions(inp){
     var right = (inp.dataset.answer || "").split("|")[0].trim();
     var rn = norm(right), taken = {}, cands = [];
+    var vforms = {}, vf = bankVerbForms(inp, rn, vforms);
+    if(vf){
+      // Свой неверный ответ ученик видел, но среди форм глагола он и есть
+      // главная развилка (é или está), поэтому здесь его не выкидываем.
+      var vt = {}, pick = [];
+      variants(inp.dataset.answer).forEach(function(v){ vt[v] = 1; });
+      var typed = norm(inp.value);
+      if(typed && !vt[typed] && vf.some(function(f){ return norm(f) === typed; })) vf.unshift(inp.value.trim());
+      var cap = right.charAt(0) !== right.charAt(0).toLowerCase();
+      vf.forEach(function(f){
+        var k = norm(f);
+        if(cap) f = f.charAt(0).toUpperCase() + f.slice(1);
+        if(pick.length < 2 && !vt[k]){ vt[k] = 1; pick.push(f); }
+      });
+      if(pick.length === 2) return partShuffle([right].concat(pick));
+    }
     variants(inp.dataset.answer).forEach(function(v){ taken[v] = 1; });
     if(norm(inp.value)) taken[norm(inp.value)] = 1;   // свой неверный ответ ученик уже видел
     var lower = right.charAt(0) === right.charAt(0).toLowerCase();
@@ -15578,13 +15658,15 @@ var APP_VERSION = "2026-12-03.8";
       if(lower) s = s.charAt(0).toLowerCase() + s.slice(1);
       var k = norm(s);
       if(!k || taken[k] || (noPron && PRON.test(k))) return;
+      if(vforms[k] && !vforms[rn]) return;   // ответ не форма глагола темы — формы глагола ему не пара
       taken[k] = 1; cands.push(s);
       if(weak) far[k] = 1;
     }
     var pane = inp.closest(".pane-quiz");
     if(pane){
       pane.querySelectorAll("input.blank").forEach(function(i){ if(i !== inp && !inShift(i)) add((i.dataset.answer || "").split("|")[0], true); });
-      pane.querySelectorAll("select.mc option").forEach(function(o){ add(o.value); });
+      // Варианты в переводимых заданиях (data-en) — на языке ученика, не на португальском.
+      pane.querySelectorAll("select.mc option").forEach(function(o){ if(!o.closest("[data-en]")) add(o.value); });
     }
     cheatRulePanes(inp.closest(".topic-screen")).forEach(function(pr){
       pr.querySelectorAll("td.pt, td .pt").forEach(function(c){
@@ -15601,15 +15683,26 @@ var APP_VERSION = "2026-12-03.8";
       d += Math.abs(k.length - rn.length) / Math.max(k.length, rn.length) * 0.3;
       return { s: c, d: d };
     }).sort(function(a, b){ return a.d - b.d; });
-    var near = partShuffle(cands.slice(0, 3)).slice(0, 2).map(function(x){ return x.s; });
+    // Варианты другой длины (фраза к одному слову) выдают ответ сами — они
+    // идут только после замены окончания, в самом конце.
+    var same = cands.filter(function(x){ return norm(x.s).split(" ").length === rw; });
+    var other = cands.filter(function(x){ return norm(x.s).split(" ").length !== rw; });
+    var near = partShuffle(same.slice(0, 3)).slice(0, 2).map(function(x){ return x.s; });
     // Запас на случай пустой парадигмы: то же слово с другим окончанием.
     var SWAP = [["o","a"],["a","o"],["os","as"],["as","os"],["s",""],["ão","ões"],["es","em"],["e","es"],["amos","am"],["mos","m"]];
+    // Сначала замены, которые встречаются на экране (engenheiro → engenheira),
+    // выдуманные (cama → camo) — только если больше совсем нечего дать.
+    var met = rw === 1 ? bankMet(bankScreens(inp)) : {}, unmet = [];
     for(var i = 0; near.length < 2 && i < SWAP.length; i++){
       var a = SWAP[i][0];
       if(right.slice(-a.length) !== a) continue;
       var alt = right.slice(0, right.length - a.length) + SWAP[i][1];
-      if(alt && !taken[norm(alt)]){ taken[norm(alt)] = 1; near.push(alt); }
+      if(!alt || taken[norm(alt)]) continue;
+      taken[norm(alt)] = 1;
+      if(rw !== 1 || met[norm(alt)]) near.push(alt); else unmet.push(alt);
     }
+    for(var j = 0; near.length < 2 && j < other.length; j++) near.push(other[j].s);
+    for(var u = 0; near.length < 2 && u < unmet.length; u++) near.push(unmet[u]);
     return partShuffle([right].concat(near));
   }
 
@@ -15714,6 +15807,7 @@ var APP_VERSION = "2026-12-03.8";
     scr.querySelectorAll(".pane-rule [data-cheat]").forEach(function(el){
       var c = el.cloneNode(true);
       c.removeAttribute("data-cheat");
+      c.removeAttribute("hidden");   // data-cheat hidden — строка только для шпаргалки
       c.querySelectorAll(".speak, .rule-all, button").forEach(function(x){ x.remove(); });
       c.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); });
       if(el.tagName === "LI"){
@@ -16092,12 +16186,36 @@ var APP_VERSION = "2026-12-03.8";
   /* ================= НАВИГАЦИЯ ================= */
 
   var floatBack = document.getElementById("floatBack");
+  // Пилюля прячется, когда на её месте внизу экрана оказалось нажимаемое
+  // (Показать ответы, Подсказка, строка списка тем): иначе она перехватывает
+  // нажатие. Место считаем по CSS (bottom:18px, по центру), а не по самой
+  // пилюле — спрятанная, она уезжает вниз.
+  var FB_TAP = "button, a[href], input, select, textarea, label, summary, [role=button], [data-open], [tabindex]:not([tabindex=\"-1\"])";
+  function floatBackBlocks(){
+    var w = floatBack.offsetWidth || 150, h = floatBack.offsetHeight || 40;
+    var cx = window.innerWidth / 2, bottom = window.innerHeight - 18, pad = 8;
+    var xs = [cx - w / 2 - pad, cx, cx + w / 2 + pad], ys = [bottom - h - pad, bottom - h / 2, bottom];
+    for(var i = 0; i < xs.length; i++) for(var j = 0; j < ys.length; j++){
+      var els = document.elementsFromPoint(xs[i], ys[j]);
+      for(var k = 0; k < els.length; k++){
+        var e = els[k];
+        if(e === floatBack || floatBack.contains(e)) continue;
+        if(e.closest(FB_TAP)) return true;
+        break;   // верхний элемент под точкой не нажимаемый — дальше вглубь не смотрим
+      }
+    }
+    return false;
+  }
+  var fbRaf = 0;
   function updateFloatBack(){
     if(!floatBack) return;
-    floatBack.classList.toggle("show",
-      document.body.classList.contains("topic-open") && window.scrollY > 260);
+    var on = document.body.classList.contains("topic-open") && window.scrollY > 260;
+    floatBack.classList.toggle("show", on && !floatBackBlocks());
   }
-  window.addEventListener("scroll", updateFloatBack, {passive:true});
+  window.addEventListener("scroll", function(){
+    if(fbRaf) return;
+    fbRaf = requestAnimationFrame(function(){ fbRaf = 0; updateFloatBack(); });
+  }, {passive:true});
 
   /* Куда прокручена главная в момент ухода в тему. Возврат «назад» должен
      вернуть на то же место списка, а не в самое начало.
