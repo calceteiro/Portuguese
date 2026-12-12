@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Курс переехал · The course has moved · pt.simexio.com</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F2F5F4;color:#1c2b26;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:30rem;margin:1.5rem;padding:1.75rem;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(20,82,63,.12)}
+  h1{margin:0 0 .75rem;font-size:1.35rem;color:#14523F}
+  p{margin:.5rem 0}
+  .en{color:#4a5b55;font-size:.95rem}
+  a.go{display:inline-block;margin-top:.9rem;padding:.7rem 1.2rem;border-radius:10px;background:#14523F;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Курс переехал на pt.simexio.com</h1>
+  <p>Переходим на новый адрес, твой прогресс переносится вместе с тобой. Если страница не открылась сама — нажми кнопку.</p>
+  <p class="en">The course has moved to pt.simexio.com. We're taking you there and carrying your progress along. If nothing happens, tap the button.</p>
+  <a class="go" id="go" href="https://pt.simexio.com/">Открыть · Open pt.simexio.com</a>
+</main>
+<script>
+/* Пересылка с переносом прогресса. localStorage привязан к адресу, поэтому
+   собираем ключи курса (pt + заглавная) и несём их в ФРАГМЕНТЕ #ptm=<JSON>:
+   фрагмент не уходит на сервер. Новый адрес сам читает его, не затирает своё
+   и убирает фрагмент из строки (скрипт в index.html курса). */
+(function(){
+  var NEW = "https://pt.simexio.com/";
+  var k = {};
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var key = localStorage.key(i);
+      if(/^pt[A-Z]/.test(key)) k[key] = localStorage.getItem(key);
+    }
+  }catch(e){}
+  var url = NEW + (location.search || "");
+  if(Object.keys(k).length || location.hash){
+    url += "#ptm=" + encodeURIComponent(JSON.stringify({k: k, h: location.hash}));
+  }
+  document.getElementById("go").href = url;
+  /* Старый воркер и кэши больше не нужны. */
+  try{
+    if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+    if(window.caches) caches.keys().then(function(ks){ ks.forEach(function(x){ caches.delete(x); }); });
+  }catch(e){}
+  setTimeout(function(){ location.replace(url); }, 1500);
+})();
+</script>
+</body>
+</html>
